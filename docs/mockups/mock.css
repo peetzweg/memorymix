@@ -1,0 +1,91 @@
+/*
+ * Four looks for the app, as still pictures. Open index.html in a browser.
+ * This file is the design itself. The comparison sheet around it is review.css and review.js.
+ *
+ * The page text uses the system font. Everything inside a screen (.s) is the design itself:
+ * true white, ink, Cooper, and one flat splot of colour per person.
+ *
+ * Screens are drawn at their real size (a TV at 1920 x 1080, a phone at 390 x 844) and scaled
+ * down by review.js, so every number in here is a real pixel.
+ *
+ * Font: Cooper* by indestructible type*, SIL Open Font License (fonts/OFL.txt).
+ */
+@font-face { font-family: "Cooper"; src: url("fonts/Cooper-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Cooper"; src: url("fonts/Cooper-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Cooper"; src: url("fonts/Cooper-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+
+.mock {
+  --ink: #201D1D;
+  --red: #BB3102;
+  --yellow: #F5CC47;
+  --blue: #4B72B0;
+  --green: #1C9063;
+  /* Not Big Walk's: more colours so a big family doesn't run out. */
+  --orange: #E2702F;
+  --teal: #2B9A98;
+  --plum: #8C3A6B;
+  --pink: #EFA3B5;
+  /* Hand-cut splots, as percent polygons so they scale with the element. Generated once; not meant to be edited by hand. */
+  --blob1: polygon(97.8% 51.0%,99.0% 53.6%,99.7% 56.2%,100.0% 58.8%,100.0% 61.5%,100.0% 64.2%,99.8% 66.9%,99.5% 69.7%,98.8% 72.4%,97.9% 75.0%,96.8% 77.6%,95.5% 80.1%,93.9% 82.4%,92.1% 84.5%,90.1% 86.5%,88.0% 88.4%,85.9% 90.2%,83.6% 91.8%,81.0% 93.0%,78.5% 94.2%,76.0% 95.4%,73.7% 96.7%,71.2% 97.9%,68.6% 98.8%,65.9% 99.3%,63.2% 99.6%,60.5% 99.8%,57.8% 100.0%,55.2% 100.0%,52.6% 99.8%,50.0% 99.5%,47.4% 99.2%,44.8% 98.8%,42.3% 98.2%,39.9% 97.4%,37.5% 96.6%,35.1% 95.8%,32.8% 95.0%,30.5% 93.9%,28.4% 92.6%,26.3% 91.3%,24.1% 90.1%,21.7% 89.2%,19.3% 88.2%,17.0% 86.9%,15.0% 85.3%,13.0% 83.7%,11.1% 81.9%,9.2% 80.1%,7.5% 78.1%,6.0% 75.9%,4.7% 73.7%,3.4% 71.4%,2.3% 69.0%,1.5% 66.5%,1.0% 63.9%,0.6% 61.3%,0.2% 58.8%,0.0% 56.2%,0.2% 53.6%,0.8% 51.0%,1.5% 48.5%,1.9% 46.1%,2.2% 43.6%,2.5% 41.1%,2.9% 38.7%,3.6% 36.3%,4.4% 33.9%,5.2% 31.5%,6.0% 29.1%,7.0% 26.7%,8.2% 24.4%,9.4% 22.1%,10.7% 19.8%,12.1% 17.6%,13.8% 15.5%,15.6% 13.6%,17.5% 11.7%,19.4% 9.8%,21.5% 8.1%,23.9% 6.7%,26.4% 5.7%,29.0% 4.9%,31.6% 4.1%,34.1% 3.1%,36.6% 2.2%,39.2% 1.5%,41.9% 1.0%,44.5% 0.6%,47.2% 0.2%,50.0% 0.0%,52.7% 0.0%,55.4% 0.2%,58.1% 0.4%,60.9% 0.7%,63.6% 1.2%,66.2% 2.0%,68.7% 3.1%,71.2% 4.2%,73.7% 5.3%,76.1% 6.6%,78.2% 8.4%,79.9% 10.6%,81.4% 13.0%,82.8% 15.3%,84.2% 17.5%,85.4% 19.7%,86.5% 22.0%,87.4% 24.3%,88.3% 26.6%,89.1% 28.8%,89.9% 31.0%,90.6% 33.3%,91.3% 35.4%,92.1% 37.6%,93.1% 39.7%,94.0% 41.8%,94.8% 44.1%,95.6% 46.3%,96.6% 48.6%);
+  --blob2: polygon(100.0% 48.5%,99.9% 51.3%,99.6% 54.0%,99.1% 56.8%,98.5% 59.4%,97.6% 62.0%,96.4% 64.5%,95.1% 66.9%,94.0% 69.3%,92.9% 71.7%,91.6% 73.9%,89.9% 75.9%,88.0% 77.7%,86.0% 79.4%,84.2% 81.1%,82.4% 82.8%,80.5% 84.4%,78.6% 85.8%,76.6% 87.3%,74.8% 88.8%,72.9% 90.3%,70.9% 91.8%,68.8% 93.1%,66.7% 94.5%,64.6% 95.8%,62.4% 97.0%,60.0% 97.8%,57.6% 98.3%,55.1% 98.7%,52.6% 99.3%,50.1% 99.8%,47.6% 100.0%,45.1% 99.7%,42.6% 98.9%,40.3% 97.9%,37.9% 96.9%,35.7% 95.7%,33.6% 94.3%,31.7% 92.6%,29.8% 91.0%,27.9% 89.4%,26.1% 87.8%,24.4% 86.2%,22.7% 84.5%,20.9% 83.0%,19.1% 81.5%,17.3% 79.9%,15.7% 78.2%,14.2% 76.3%,12.6% 74.4%,10.8% 72.7%,8.8% 70.9%,6.9% 69.0%,5.3% 66.8%,3.9% 64.5%,2.7% 62.0%,1.6% 59.5%,0.8% 56.8%,0.2% 54.1%,0.0% 51.3%,0.0% 48.5%,0.1% 45.7%,0.5% 43.0%,1.1% 40.2%,1.9% 37.6%,2.7% 35.0%,3.5% 32.4%,4.5% 29.9%,5.9% 27.6%,7.5% 25.4%,9.0% 23.3%,10.4% 21.1%,11.6% 18.8%,13.0% 16.5%,14.5% 14.4%,16.2% 12.5%,18.0% 10.5%,19.8% 8.7%,21.7% 6.9%,23.8% 5.4%,26.1% 4.2%,28.3% 3.0%,30.7% 2.1%,33.1% 1.3%,35.6% 0.9%,38.1% 0.6%,40.5% 0.3%,42.9% 0.0%,45.3% 0.0%,47.8% 0.5%,50.1% 1.2%,52.4% 2.0%,54.7% 2.6%,56.9% 3.0%,59.1% 3.5%,61.3% 4.1%,63.5% 4.8%,65.7% 5.5%,67.9% 6.0%,70.2% 6.7%,72.4% 7.6%,74.5% 8.6%,76.7% 9.6%,78.9% 10.7%,81.0% 12.1%,83.0% 13.6%,84.9% 15.2%,87.0% 16.8%,89.1% 18.4%,91.0% 20.3%,92.5% 22.5%,93.7% 24.9%,94.8% 27.4%,95.9% 29.8%,97.0% 32.3%,97.9% 34.9%,98.6% 37.6%,99.1% 40.3%,99.5% 43.0%,99.9% 45.7%);
+  --blob3: polygon(99.5% 50.7%,99.9% 53.1%,100.0% 55.5%,99.9% 58.0%,99.7% 60.4%,99.5% 62.9%,99.2% 65.4%,98.7% 67.9%,98.1% 70.4%,97.4% 72.9%,96.6% 75.4%,95.5% 77.8%,94.1% 80.0%,92.4% 82.0%,90.6% 83.9%,88.8% 85.8%,86.8% 87.6%,84.6% 89.0%,82.1% 90.1%,79.7% 91.1%,77.4% 92.2%,75.2% 93.4%,72.9% 94.6%,70.5% 95.5%,68.0% 96.3%,65.6% 97.0%,63.1% 97.6%,60.6% 98.2%,58.1% 98.6%,55.5% 98.9%,52.9% 99.4%,50.3% 99.8%,47.6% 100.0%,45.0% 99.8%,42.3% 99.5%,39.7% 99.1%,37.0% 98.7%,34.4% 98.0%,31.9% 96.8%,29.7% 95.3%,27.5% 93.8%,25.3% 92.3%,23.1% 90.9%,20.9% 89.4%,18.9% 87.7%,17.0% 85.9%,15.1% 84.0%,13.4% 82.1%,11.7% 80.0%,10.3% 77.8%,8.8% 75.6%,7.2% 73.5%,5.7% 71.3%,4.3% 69.0%,3.3% 66.5%,2.4% 64.0%,1.5% 61.4%,0.6% 58.8%,0.0% 56.1%,0.0% 53.4%,0.5% 50.7%,1.1% 48.0%,1.8% 45.4%,2.5% 42.9%,3.4% 40.4%,4.6% 38.0%,5.9% 35.7%,7.3% 33.5%,8.8% 31.5%,10.6% 29.6%,12.4% 27.8%,14.2% 26.1%,15.8% 24.3%,17.4% 22.5%,19.1% 20.9%,20.9% 19.3%,22.6% 17.8%,24.2% 16.0%,25.8% 14.2%,27.5% 12.4%,29.4% 10.8%,31.5% 9.6%,33.6% 8.3%,35.8% 7.0%,38.0% 5.7%,40.3% 4.5%,42.6% 3.4%,45.1% 2.4%,47.6% 1.4%,50.2% 0.7%,52.9% 0.3%,55.6% 0.2%,58.3% 0.1%,61.1% 0.0%,63.9% 0.0%,66.7% 0.4%,69.4% 1.1%,72.1% 1.9%,74.8% 2.6%,77.6% 3.3%,80.3% 4.2%,82.8% 5.7%,85.0% 7.4%,87.1% 9.4%,89.1% 11.4%,90.9% 13.5%,92.5% 15.8%,93.9% 18.2%,95.2% 20.6%,96.4% 23.1%,97.3% 25.6%,97.9% 28.3%,98.2% 31.0%,98.5% 33.6%,98.9% 36.1%,99.2% 38.6%,99.2% 41.1%,99.0% 43.6%,98.9% 46.0%,99.1% 48.3%);
+  --blob4: polygon(98.7% 50.6%,99.5% 53.0%,100.0% 55.5%,100.0% 58.0%,99.8% 60.5%,99.4% 63.0%,98.9% 65.5%,98.1% 67.9%,96.9% 70.2%,95.5% 72.3%,94.0% 74.4%,92.3% 76.4%,90.4% 78.2%,88.4% 79.8%,86.3% 81.3%,84.3% 82.9%,82.2% 84.3%,80.0% 85.5%,77.6% 86.5%,75.2% 87.3%,73.0% 88.3%,70.9% 89.6%,68.9% 90.9%,66.7% 92.2%,64.5% 93.4%,62.2% 94.5%,59.8% 95.7%,57.4% 96.9%,54.8% 97.9%,52.2% 98.6%,49.5% 99.2%,46.7% 99.7%,43.9% 100.0%,41.0% 100.0%,38.2% 99.6%,35.4% 99.1%,32.6% 98.6%,29.9% 97.8%,27.4% 96.6%,25.1% 95.0%,23.0% 93.1%,21.0% 91.2%,19.0% 89.4%,17.1% 87.7%,15.3% 85.8%,13.7% 83.8%,12.2% 81.7%,10.6% 79.8%,9.1% 77.8%,7.8% 75.7%,6.5% 73.6%,5.4% 71.4%,4.2% 69.3%,3.2% 67.0%,2.5% 64.7%,1.9% 62.4%,1.3% 60.1%,0.6% 57.8%,0.1% 55.4%,0.0% 53.0%,0.4% 50.6%,1.2% 48.2%,1.9% 46.0%,2.6% 43.7%,3.3% 41.5%,4.3% 39.4%,5.3% 37.3%,6.4% 35.3%,7.3% 33.2%,8.3% 31.2%,9.4% 29.2%,10.6% 27.2%,11.7% 25.2%,12.8% 23.1%,14.1% 21.0%,15.5% 19.1%,17.0% 17.1%,18.4% 15.1%,19.8% 12.8%,21.4% 10.5%,23.2% 8.5%,25.4% 6.8%,27.8% 5.4%,30.2% 4.1%,32.7% 2.8%,35.4% 1.7%,38.1% 1.0%,40.9% 0.5%,43.8% 0.2%,46.6% 0.0%,49.5% 0.0%,52.3% 0.4%,55.1% 0.9%,57.9% 1.5%,60.6% 2.3%,63.2% 3.3%,65.6% 4.6%,67.9% 6.1%,70.2% 7.5%,72.5% 8.7%,74.9% 9.9%,77.0% 11.3%,78.9% 13.1%,80.6% 14.9%,82.3% 16.8%,83.9% 18.7%,85.5% 20.6%,86.8% 22.6%,88.0% 24.6%,89.2% 26.7%,90.4% 28.7%,91.6% 30.7%,92.6% 32.8%,93.6% 34.9%,94.6% 37.0%,95.7% 39.1%,96.5% 41.3%,97.0% 43.6%,97.4% 45.9%,98.0% 48.2%);
+  --blob5: polygon(98.0% 50.2%,98.5% 52.6%,99.0% 55.1%,99.5% 57.7%,100.0% 60.4%,100.0% 63.1%,99.5% 65.7%,98.7% 68.2%,97.8% 70.6%,96.9% 73.1%,95.9% 75.6%,94.5% 77.8%,92.8% 79.9%,91.1% 81.9%,89.3% 83.8%,87.5% 85.8%,85.5% 87.5%,83.5% 89.1%,81.3% 90.6%,79.2% 92.1%,76.9% 93.4%,74.5% 94.5%,72.1% 95.5%,69.8% 96.6%,67.4% 97.8%,65.0% 98.9%,62.5% 99.7%,59.9% 100.0%,57.2% 100.0%,54.6% 99.8%,52.0% 99.6%,49.4% 99.1%,47.0% 98.3%,44.6% 97.1%,42.3% 95.8%,40.2% 94.5%,38.1% 93.1%,36.2% 91.5%,34.3% 89.9%,32.6% 88.4%,30.9% 86.8%,29.3% 85.3%,27.8% 83.6%,26.2% 82.1%,24.5% 80.8%,22.5% 79.7%,20.3% 78.8%,18.1% 77.7%,16.0% 76.4%,14.0% 74.9%,11.8% 73.4%,9.6% 71.8%,7.5% 70.1%,5.6% 68.0%,4.1% 65.8%,2.7% 63.4%,1.5% 60.9%,0.6% 58.3%,0.2% 55.6%,0.0% 52.9%,0.1% 50.2%,0.6% 47.5%,1.4% 44.9%,2.8% 42.4%,4.4% 40.0%,5.9% 37.8%,7.2% 35.6%,8.4% 33.4%,9.8% 31.3%,11.3% 29.4%,12.9% 27.5%,14.2% 25.6%,15.5% 23.6%,16.8% 21.6%,18.2% 19.6%,19.6% 17.7%,21.1% 15.7%,22.5% 13.7%,24.1% 11.7%,25.8% 9.8%,27.7% 7.9%,29.6% 6.1%,31.7% 4.4%,33.9% 3.0%,36.4% 2.2%,39.0% 1.6%,41.6% 1.1%,44.2% 0.6%,46.8% 0.1%,49.4% 0.0%,52.0% 0.3%,54.6% 0.7%,57.2% 1.1%,59.7% 1.6%,62.2% 2.3%,64.6% 3.3%,66.9% 4.4%,69.1% 5.5%,71.3% 6.8%,73.4% 8.1%,75.4% 9.6%,77.4% 11.1%,79.4% 12.5%,81.3% 14.0%,82.9% 15.7%,84.3% 17.8%,85.5% 20.0%,86.6% 22.1%,87.8% 24.1%,89.0% 26.1%,90.1% 28.2%,90.9% 30.3%,91.7% 32.5%,92.7% 34.5%,93.7% 36.6%,94.6% 38.8%,95.4% 40.9%,96.1% 43.2%,96.8% 45.5%,97.5% 47.8%);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  color: var(--foreground, #201D1D);
+  margin: 0 0 8px;
+}
+
+/* ---- The frames a screen sits in. --ar is width over height, for the large view. ---- */
+.mock .tv, .mock .ph, .mock .strip { position: relative; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--border, #dcd8d0); }
+.mock .tv { --ar: 1.7778; aspect-ratio: 16 / 9; border-radius: 4px; }
+.mock .ph { --ar: 0.4621; aspect-ratio: 390 / 844; border-radius: 22px; }
+/* A strip is a slice of a TV, for showing a row of people. */
+.mock .strip { --ar: 3.6923; aspect-ratio: 1920 / 520; border-radius: 4px; }
+
+/* ---- Inside a screen: real pixels ---- */
+.s { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; box-sizing: border-box; background: #fff; color: var(--ink); font-family: Cooper, Georgia, serif; font-weight: 400; line-height: 1.15; -webkit-font-smoothing: antialiased; }
+.s * { box-sizing: border-box; }
+.tv .s { width: 1920px; height: 1080px; }
+.ph .s { width: 390px; height: 844px; }
+.strip .s { width: 1920px; height: 520px; }
+.s h1, .s h2, .s p { margin: 0; }
+.s h1, .s h2, .s b { font-weight: 600; }
+.s i { font-style: normal; }
+.s em { font-style: italic; }
+.s img { display: block; }
+.s .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s .abs { position: absolute; }
+.s .row { display: flex; align-items: center; }
+.s .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; }
+.s .quiet { opacity: 0.62; }
+/* A photo that fills the screen and moves slowly, so its cut strips come into view. */
+.s .drift { animation: drift 10s ease-in-out infinite alternate; }
+@keyframes drift { from { object-position: 50% 0%; } to { object-position: 50% 100%; } }
+@media (prefers-reduced-motion: reduce) { .s .drift { animation: none; } }
+
+/* A person: a dot, a hand-cut splot, or their picture. Always flat. */
+.s .dot { display: inline-block; flex: none; border-radius: 50%; background: var(--who, var(--ink)); }
+.s .blob { display: grid; place-items: center; flex: none; background: var(--who, var(--ink)); clip-path: var(--shape, var(--blob1)); color: #fff; font-weight: 600; text-align: center; }
+.s .pic { display: block; flex: none; border-radius: 50%; background: #efede8 center / cover no-repeat; }
+.s .pic.cut { border-radius: 0; clip-path: var(--shape, var(--blob2)); }
+/* Direction D: the colour sits behind the picture as a second flat disc. */
+.s .pic.disc { box-shadow: var(--off, 14px) var(--off, 14px) 0 0 var(--who); }
+.s .ini { display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--who); color: #fff; font-weight: 600; }
+
+/* Phone pieces */
+.ph .s { font-size: 20px; }
+.s .name-line { display: flex; align-items: center; margin-top: 6px; padding: 6px 0 8px; border-bottom: 3px solid var(--ink); font-size: 44px; font-weight: 600; line-height: 1.1; }
+.s .caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; background: var(--blue); }
+.s .label { font-size: 16px; font-weight: 600; }
+.s .go { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 26px; font-weight: 600; line-height: 1.05; text-align: center; }
+.s .go.cut { border-radius: 0; clip-path: var(--blob5); width: 146px; height: 140px; }
+.s .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 28px; font-weight: 600; }
+.s .word { display: inline-block; font-weight: 600; border-bottom: 3px solid var(--ink); padding-bottom: 2px; }
+.s .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.s .tiles img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.s .tiles .add { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 16px; font-weight: 600; text-align: center; }
+.s .tiles .add small { font-size: 14px; font-weight: 400; opacity: 0.62; }
+.s .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: start; }
+.s .cols > div { display: grid; gap: 6px; }
+.s .cols img { width: 100%; }

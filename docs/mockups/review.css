@@ -1,0 +1,122 @@
+/*
+ * The comparison sheet around the mockups: codes, picking, the large view.
+ * None of this is the app's design. The design lives in mock.css, inside each screen (.s).
+ * Every class here starts with "r-" so nothing leaks into a screen.
+ */
+html { background: #f1f0ec; }
+body.mock { max-width: 2200px; margin: 0 auto; padding: 36px clamp(16px, 3vw, 48px) 150px; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---- Top: how to read the page ---- */
+.r-top h1 { margin: 0 0 12px; font: 600 42px/1.05 Cooper, Georgia, serif; }
+.r-top p { margin: 0 0 10px; max-width: 72ch; }
+.r-top ul { margin: 0; padding-left: 1.15em; max-width: 72ch; }
+.r-top li { margin: 2px 0; }
+.r-top .r-note { margin-top: 10px; color: #5e5955; }
+.r-top .r-jump { display: flex; flex-wrap: wrap; gap: 4px 18px; max-width: none; margin: 20px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.r-top .r-jump li { margin: 0; }
+.r-jump a { color: inherit; text-underline-offset: 3px; }
+.r-jump b { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+/* ---- The four looks, and hiding one ---- */
+.r-looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.r-look { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-content: start; padding: 14px; border-radius: 10px; background: #fff; }
+.r-letter { grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: #201D1D; color: #fff; font: 700 20px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.r-look h3 { margin: 0; font: 600 21px/1.2 Cooper, Georgia, serif; }
+.r-look p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; color: #5e5955; }
+.r-hide { grid-column: 2; justify-self: start; margin-top: 6px; padding: 4px 0; border: 0; background: none; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.hide-a .r-look[data-dir="a"] > :not(.r-hide),
+.hide-b .r-look[data-dir="b"] > :not(.r-hide),
+.hide-c .r-look[data-dir="c"] > :not(.r-hide),
+.hide-d .r-look[data-dir="d"] > :not(.r-hide) { opacity: 0.35; }
+.hide-a .r-cell[data-dir="a"],
+.hide-b .r-cell[data-dir="b"],
+.hide-c .r-cell[data-dir="c"],
+.hide-d .r-cell[data-dir="d"] { display: none; }
+@media (max-width: 1100px) { .r-looks { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .r-looks { grid-template-columns: 1fr; } }
+
+/* ---- What is already decided ---- */
+.r-top a { color: inherit; text-underline-offset: 3px; }
+.r-settled { max-width: 1100px; margin-top: 28px; padding: 18px 20px; border-radius: 10px; background: #fff; }
+.r-settled h2 { margin: 0 0 8px; font: 600 21px/1.2 Cooper, Georgia, serif; }
+.r-settled ul { margin: 0; padding-left: 1.15em; }
+.r-settled li { margin: 3px 0; }
+
+/* ---- One section: the same screen in every look, or one question ---- */
+.r-sec { margin-top: 68px; scroll-margin-top: 20px; }
+.r-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+.r-num { flex: none; font: 700 30px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.r-head h2 { margin: 0; font: 600 30px/1.1 Cooper, Georgia, serif; }
+.r-head p { margin: 5px 0 0; max-width: 84ch; color: #5e5955; }
+.r-cells { display: grid; gap: 26px 16px; align-items: start; }
+.r-cells.r-tvs { grid-template-columns: repeat(var(--tv-cols, 4), minmax(0, 1280px)); }
+.r-cells.r-phs { grid-template-columns: repeat(var(--ph-cols, 4), minmax(0, 390px)); }
+.r-cells.r-opts { grid-template-columns: repeat(var(--q-cols, 4), minmax(0, 1280px)); }
+.r-cells.r-three { grid-template-columns: repeat(var(--three, 3), minmax(0, 1280px)); }
+.r-cells.r-two { grid-template-columns: repeat(var(--two, 2), minmax(0, 1280px)); }
+.r-cells.r-stack { grid-template-columns: minmax(0, 1100px); }
+.r-cells.r-words { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); max-width: 1500px; }
+.r-cell { min-width: 0; }
+.r-tag { display: flex; align-items: center; gap: 10px; min-height: 38px; margin-bottom: 8px; }
+.r-name { font-size: 14px; font-weight: 600; }
+.r-sug { margin-left: auto; font-size: 12.5px; font-style: italic; color: #5e5955; white-space: nowrap; }
+.r-cap { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: #5e5955; }
+.r-tag + .r-cap { margin-top: 0; }
+
+/* The code: the thing to quote back. Click to pick. */
+.r-code { flex: none; min-width: 50px; min-height: 38px; padding: 0 10px; border: 2px solid #201D1D; border-radius: 8px; background: #fff; font: 700 16px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.02em; white-space: nowrap; }
+.r-code[aria-pressed="true"] { background: #201D1D; color: #fff; }
+.r-code[aria-pressed="true"]::after { content: " \2713"; }
+.r-code:focus-visible, .r-hide:focus-visible, .r-tray button:focus-visible { outline: 3px solid #4B72B0; outline-offset: 2px; }
+
+.r-cell[data-code] :is(.tv, .ph, .strip) { cursor: zoom-in; }
+.r-cell.is-picked :is(.tv, .ph, .strip) { box-shadow: 0 0 0 4px #201D1D; }
+.r-cell :is(.tv, .ph, .strip):focus-visible { outline: 3px solid #4B72B0; outline-offset: 4px; }
+
+/* Things shown at page size rather than inside a scaled screen. */
+.r-card { padding: 20px; border-radius: 10px; background: #fff; }
+.r-type b { display: block; font: 600 46px/1.05 Cooper, Georgia, serif; }
+.r-type span { display: block; margin-top: 8px; font: 400 25px/1.3 Cooper, Georgia, serif; }
+.r-type em { font-style: italic; }
+.r-palette { display: flex; flex-wrap: wrap; gap: 20px 44px; max-width: 1100px; margin-bottom: 22px; }
+.r-palette h3 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+.r-swatches { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.r-sw { display: grid; justify-items: center; gap: 5px; font-size: 12.5px; }
+.r-sw i { width: 58px; height: 58px; border-radius: 50%; background: var(--c); }
+.r-sw code { font: 11.5px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #5e5955; }
+
+/* ---- The picks, always in reach ---- */
+.r-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px clamp(16px, 3vw, 48px) calc(12px + env(safe-area-inset-bottom)); background: #201D1D; color: #fff; }
+.r-tray > b { font-weight: 600; white-space: nowrap; }
+.r-list { flex: 1 1 280px; min-width: 0; font: 700 16px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.r-list.is-empty { font: 400 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; opacity: 0.7; user-select: none; }
+.r-tray button { min-height: 38px; padding: 0 14px; border: 1.5px solid #fff; border-radius: 8px; background: none; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.r-tray button.r-main { background: #fff; color: #201D1D; }
+
+/* ---- One screen large, on a dark room ---- */
+.r-stage { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #141212; color: #fff; }
+.r-stage[open] { display: flex; flex-direction: column; }
+.r-stage::backdrop { background: #141212; }
+.r-stage-head { flex: none; display: flex; align-items: center; gap: 14px; box-sizing: border-box; height: 68px; padding: 0 20px; }
+.r-stage-head .r-code { border-color: #fff; background: none; color: #fff; }
+.r-stage-head .r-code[aria-pressed="true"] { background: #fff; color: #141212; }
+.r-stage-text { flex: 1; min-width: 0; }
+.r-stage-text b, .r-stage-text span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-stage-text b { font-weight: 600; }
+.r-stage-text span { font-size: 13.5px; opacity: 0.7; }
+.r-keys { font-size: 13px; opacity: 0.6; white-space: nowrap; }
+.r-close { min-height: 38px; padding: 0 14px; border: 1.5px solid #fff; border-radius: 8px; background: none; font-size: 14px; font-weight: 600; }
+.r-stage-body { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0 72px 28px; outline: none; }
+.mock .r-stage-body > * { width: min(calc(100vw - 144px), calc((100dvh - 96px) * var(--ar))); box-shadow: none; cursor: default; }
+.r-step { position: absolute; top: calc(50% - 30px); width: 64px; height: 120px; border: 0; background: none; font-size: 40px; line-height: 1; opacity: 0.65; }
+.r-step:hover { opacity: 1; }
+.r-step.r-prev { left: 4px; }
+.r-step.r-next { right: 4px; }
+@media (max-width: 800px) {
+  .r-keys { display: none; }
+  .r-stage-body { padding: 0 12px 20px; }
+  .mock .r-stage-body > * { width: min(calc(100vw - 24px), calc((100dvh - 88px) * var(--ar))); }
+  .r-step { top: auto; bottom: 0; height: 56px; }
+}

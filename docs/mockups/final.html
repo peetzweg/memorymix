@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The show, final review</title>
+<!-- mock.css, round-2.css and final.css are the design (inside each screen). review.css and review.js are only this comparison sheet. -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="round-2.css">
+<link rel="stylesheet" href="final.css">
+<link rel="stylesheet" href="review.css">
+</head>
+<body class="mock" data-sheet="final">
+
+<header class="r-top">
+  <h1>The show, final review</h1>
+  <p>Your answers to <a href="round-2.html">round 2</a>, put together. This is what is being built. Codes start with <b>F</b>. The thin line under a moving screen shows where its loop is.</p>
+  <ul>
+    <li><b>Click a screen</b> to see it large, from its start. There, ← → moves along the row and ↑ ↓ changes the row.</li>
+    <li>Tell me a code and what to change: “F3a: map bigger”, “F5a: fade slower”. Anything you don't mention gets built as shown.</li>
+  </ul>
+  <ul class="r-jump">
+    <li><a href="#f1"><b>F1</b> The opening</a></li>
+    <li><a href="#f2"><b>F2</b> Hello</a></li>
+    <li><a href="#f3"><b>F3</b> Something to say</a></li>
+    <li><a href="#f4"><b>F4</b> Nothing to say</a></li>
+    <li><a href="#f5"><b>F5</b> Upright</a></li>
+    <li><a href="#f6"><b>F6</b> Three in a row</a></li>
+  </ul>
+</header>
+
+<section class="r-settled" aria-label="How the show runs">
+  <h2>How the show runs</h2>
+  <ul>
+    <li><b>The order:</b> the opening, then a hello from everyone who wrote one, then the photos, then the end (all photos at once, the map of where everyone was).</li>
+    <li><b>A photo fills the screen</b> when little of it is lost, like a phone photo held sideways. It drifts slowly, so all of it comes into view. <b>Anything else is shown whole on black</b>, like an upright photo.</li>
+    <li><b>The white part</b> comes first when a photo has a title or was taken somewhere new. Otherwise the photo comes straight in.</li>
+    <li><b>The person</b> who added it is in the bottom left corner for two seconds. After that nothing is on the photo.</li>
+    <li><b>The map</b> now lives in the white part. The full-screen globe between photos goes away.</li>
+    <li><b>The colours stay</b> as they are (P0).</li>
+  </ul>
+</section>
+
+<section class="r-sec" id="f1">
+  <div class="r-head"><span class="r-num">F1</span><div><h2>The opening</h2><p>R2a, as you chose it. The outlines now really move a little, all the time.</p></div></div>
+  <div class="r-cells r-stack">
+    <article class="r-cell" data-code="F1a" data-title="The opening">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F1a">F1a</button><span class="r-name">Arrive, then gather</span></div>
+      <div class="tv"><div class="s">
+        <h1 class="abs o12" style="left:0;right:0;top:415px;text-align:center;font-size:250px;line-height:1;animation-name:o12-title">Our 2026</h1>
+        <div class="p o12" style="left:225px;top:520px;--who:var(--red);--shape:var(--blob1);--far:translate(-925px,-1200px) scale(2.067);--big:translate(-345px,-720px) scale(2.067);--big2:translate(-327px,-706px) scale(2.067);--nx:8%;--ny:12%">
+          <i class="rim wob"></i><i class="pic o12" style="background-image:url(photos/f-woman.jpg)"></i><b class="in o12">Anna</b><span class="out o12">Anna</span>
+        </div>
+        <div class="p plain o12" style="left:615px;top:520px;animation-delay:0.45s;--who:var(--green);--shape:var(--blob4);--far:translate(-595px,620px) scale(1.733);--big:translate(-445px,260px) scale(1.733);--big2:translate(-433px,244px) scale(1.733);--ny:-13%">
+          <i class="rim wob" style="animation-duration:6.2s"></i><b class="in o12">Mum</b>
+        </div>
+        <div class="p o12" style="left:1005px;top:520px;animation-delay:0.3s;--who:var(--blue);--shape:var(--blob3);--far:translate(295px,620px) scale(2);--big:translate(175px,210px) scale(2);--big2:translate(163px,194px) scale(2);--nx:-4%;--ny:-13%">
+          <i class="rim wob" style="animation-duration:4.4s"></i><i class="pic o12" style="background-image:url(photos/f-cow.jpg)"></i><b class="in o12">Ben</b><span class="out o12">Ben</span>
+        </div>
+        <div class="p o12" style="left:1395px;top:520px;animation-delay:0.15s;--who:var(--yellow);--on:var(--ink);--shape:var(--blob2);--far:translate(605px,-840px) scale(1.867);--big:translate(65px,-640px) scale(1.867);--big2:translate(47px,-628px) scale(1.867);--nx:-8%;--ny:10%">
+          <i class="rim wob" style="animation-duration:5.6s"></i><i class="pic o12" style="background-image:url(photos/f-flowers.jpg)"></i><b class="in o12" style="font-size:29px">Grandma<br>Inge</b><span class="out o12">Grandma Inge</span>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:12s"></i>
+      <p class="r-cap">Everyone drifts in, then gathers under the name of the mix. With eight people it ends in two rows, as in R2c.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="f2">
+  <div class="r-head"><span class="r-num">F2</span><div><h2>Hello</h2><p>Your idea: after everyone has gathered, the people who wrote a message step forward one by one. Whoever wrote nothing is skipped; they were in the row. Nobody wrote anything: straight to the first photo.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="F2a" data-title="Hello · Ben steps forward">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F2a">F2a</button><span class="r-name">Ben steps forward</span></div>
+      <div class="tv"><div class="s">
+        <div class="abs h12" style="inset:0;animation-name:h12-rest">
+          <h1 class="abs" style="left:0;right:0;top:225px;text-align:center;font-size:200px;line-height:1">Our 2026</h1>
+          <div class="p" style="animation:none;left:225px;top:520px;--who:var(--red);--shape:var(--blob1)"><i class="rim"></i><i class="pic" style="animation:none;background-image:url(photos/f-woman.jpg)"></i><span class="out" style="animation:none">Anna</span></div>
+          <div class="p" style="animation:none;left:615px;top:520px;--who:var(--green);--shape:var(--blob4)"><i class="rim"></i><b class="in" style="animation:none;font-size:51px">Mum</b></div>
+          <div class="p" style="animation:none;left:1395px;top:520px;--who:var(--yellow);--shape:var(--blob2)"><i class="rim"></i><i class="pic" style="animation:none;background-image:url(photos/f-flowers.jpg)"></i><span class="out" style="animation:none">Grandma Inge</span></div>
+          <span class="abs" style="left:1005px;top:850px;width:300px;text-align:center;font-size:52px">Ben</span>
+        </div>
+        <i class="blob abs h12" style="--who:var(--blue);--shape:var(--blob3);left:-170px;top:50px;width:1180px;height:1020px;--small:translate(735px,110px) rotate(38deg) scale(0.2847,0.3294);animation-name:h12-grow"></i>
+        <span class="pic cut abs h12" style="--shape:var(--blob3);left:1010px;top:96px;width:390px;height:376px;transform-origin:0 0;--small:translate(-5px,424px) scale(0.769,0.798);background-image:url(photos/f-cow.jpg);animation-name:h12-grow"></span>
+        <p class="abs h12" style="left:120px;top:330px;width:760px;font-size:80px;font-weight:600;line-height:1.14;color:#fff;animation-name:h12-say">Merry Christmas everyone, sad I could not make it!</p>
+        <h1 class="abs h12" style="left:1100px;top:520px;font-size:240px;line-height:1;animation-name:h12-say">Ben</h1>
+        <p class="abs h12" style="left:1112px;top:786px;font-size:52px;animation-name:h12-say"><em style="opacity:0.62">11 photos</em></p>
+      </div></div>
+      <i class="r-loop" style="--t:12s"></i>
+      <p class="r-cap">His splot grows out of the row and holds his greeting. His picture moves out beside it. After a moment to read, it shrinks back and the next person with a message steps forward.</p>
+    </article>
+
+    <article class="r-cell" data-code="F2b" data-title="Hello · no picture">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F2b">F2b</button><span class="r-name">No picture</span></div>
+      <div class="tv"><div class="s">
+        <i class="blob abs" style="--who:var(--blue);--shape:var(--blob3);left:-170px;top:50px;width:1180px;height:1020px"></i>
+        <p class="abs" style="left:120px;top:330px;width:760px;font-size:80px;font-weight:600;line-height:1.14;color:#fff">Merry Christmas everyone, sad I could not make it!</p>
+        <h1 class="abs" style="left:1100px;top:390px;font-size:240px;line-height:1">Ben</h1>
+        <p class="abs quiet" style="left:1112px;top:656px;font-size:52px"><em>11 photos</em></p>
+      </div></div>
+      <p class="r-cap">A still picture. Without a picture the name sits in the middle.</p>
+    </article>
+
+    <article class="r-cell" data-code="F2c" data-title="Hello · the longest greeting">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F2c">F2c</button><span class="r-name">Worst case</span></div>
+      <div class="tv"><div class="s">
+        <i class="blob abs" style="--who:var(--yellow);--shape:var(--blob2);left:-170px;top:40px;width:1200px;height:1030px"></i>
+        <p class="abs" style="left:110px;top:260px;width:800px;font-size:62px;font-weight:600;line-height:1.16">Merry Christmas, my dears! I am so proud of every one of you. Sorry for the blurry ones, I never know which button is the right one.</p>
+        <span class="pic cut abs" style="--shape:var(--blob2);left:1080px;top:70px;width:360px;height:348px;background-image:url(photos/f-flowers.jpg)"></span>
+        <h1 class="abs" style="left:1100px;top:470px;font-size:158px;line-height:1">Grandma<br>Inge</h1>
+        <p class="abs quiet" style="left:1108px;top:822px;font-size:52px"><em>9 photos</em></p>
+      </div></div>
+      <p class="r-cap">A still picture. The longest greeting the app allows, a long name, and yellow.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="f3">
+  <div class="r-head"><span class="r-num">F3</span><div><h2>A photo with something to say</h2><p>A photo gets the white part when it has a title, or when it was taken somewhere new. The map shows only for a new place: it rests on a wide view first, then moves in gently over three seconds. Ten photos from the same afternoon do not zoom ten times.</p></div></div>
+  <div class="r-cells r-opts">
+    <article class="r-cell" data-code="F3a" data-title="A photo · title, place and map">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F3a">F3a</button><span class="r-name">Title, place and map</span></div>
+      <div class="tv"><div class="s">
+        <div class="slide s18" style="animation-name:s18-slide">
+          <img class="shot s18" style="animation-name:m18-shot" src="photos/tram.jpg" alt="">
+          <div class="side s18" style="animation-name:m18-side">
+            <div class="map"><img class="s18" style="--x:1117px;--y:2005px;animation-name:m18-zoom;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--red);--shape:var(--blob1)"></i></div>
+            <div class="words"><h1>The yellow tram</h1><p class="place">Lisbon, in May</p><p class="who">Anna</p></div>
+          </div>
+          <span class="face mark s18" style="animation-name:m18-mark;--who:var(--red);--shape:var(--blob1)"><i style="background-image:url(photos/f-woman.jpg)"></i></span>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:18s"></i>
+      <p class="r-cap">R1a with your map. The map rests on its wide view first, so you see where you are, then moves in on Lisbon and rests again. Then the photo takes the screen, Anna stays two seconds, and it is only the photo, drifting.</p>
+    </article>
+
+    <article class="r-cell" data-code="F3b" data-title="A photo · only a title">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F3b">F3b</button><span class="r-name">Only a title</span></div>
+      <div class="tv"><div class="s">
+        <img class="shot whole" src="photos/jump.jpg" alt="">
+        <div class="side"><div class="words"><h1>The big jump</h1><p class="who">Ben</p></div></div>
+        <span class="face mark" style="--who:var(--blue);--shape:var(--blob3)"><i style="background-image:url(photos/f-cow.jpg)"></i></span>
+      </div></div>
+      <p class="r-cap">A still picture of the white part. No place, so no map.</p>
+    </article>
+
+    <article class="r-cell" data-code="F3c" data-title="A photo · only a new place">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F3c">F3c</button><span class="r-name">Only a new place</span></div>
+      <div class="tv"><div class="s">
+        <img class="shot whole" src="photos/canal.jpg" alt="">
+        <div class="side"><div class="map"><img style="--x:1596px;--y:1317px;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--green);--shape:var(--blob4)"></i></div><div class="words"><p class="place" style="margin-top:0">Bruges, in April</p><p class="who"></p></div></div>
+        <i class="blob mark" style="--who:var(--green);--shape:var(--blob4)">Mum</i>
+      </div></div>
+      <p class="r-cap">A still picture, with the map already moved in. Mum has no picture, so her splot carries her name.</p>
+    </article>
+
+    <article class="r-cell" data-code="F3d" data-title="A photo · the longest words">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F3d">F3d</button><span class="r-name">Worst case</span></div>
+      <div class="tv"><div class="s">
+        <img class="shot whole" src="photos/canal.jpg" alt="">
+        <div class="side"><div class="map" style="width:300px;height:300px"><img style="--x:1596px;--y:1317px;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--yellow);--shape:var(--blob2)"></i></div><div class="words"><h1 style="font-size:46px;line-height:1.1">The afternoon we rented the little white boat and nobody knew how to steer it</h1><p class="place" style="font-size:33px;line-height:1.2;margin-top:18px">Rozenhoedkaai, Bruges, Belgium, on the one sunny day of the whole trip in April</p><p class="who" style="font-size:42px;margin-top:30px">Grandma Inge</p></div></div>
+        <span class="face mark" style="--who:var(--yellow);--shape:var(--blob2)"><i style="background-image:url(photos/f-flowers.jpg)"></i></span>
+      </div></div>
+      <p class="r-cap">A still picture. The longest title and place the app allows. The map gets smaller and the letters shrink.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="f4">
+  <div class="r-head"><span class="r-num">F4</span><div><h2>A photo with nothing to say</h2><p>No title, and the same place as the photo before. This will be most photos. R1b, unchanged.</p></div></div>
+  <div class="r-cells r-stack">
+    <article class="r-cell" data-code="F4a" data-title="A photo · nothing to say">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F4a">F4a</button><span class="r-name">Straight in</span></div>
+      <div class="tv"><div class="s">
+        <div class="slide s16" style="animation-name:s16-slide">
+          <img class="shot s16" style="animation-name:s16-shot-full" src="photos/jump.jpg" alt="">
+          <span class="face mark s16" style="animation-name:s16-mark-full;--who:var(--blue);--shape:var(--blob3)"><i style="background-image:url(photos/f-cow.jpg)"></i></span>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:16s"></i>
+      <p class="r-cap">It comes in filling the screen. Ben stays two seconds. Then only the photo.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="f5">
+  <div class="r-head"><span class="r-num">F5</span><div><h2>An upright photo</h2><p>Your idea: it follows the same steps as a photo that fills. White first when there is something to say, then the white turns black and the person stays two more seconds.</p></div></div>
+  <div class="r-cells r-two">
+    <article class="r-cell" data-code="F5a" data-title="An upright photo · with something to say">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F5a">F5a</button><span class="r-name">With something to say</span></div>
+      <div class="tv"><div class="s">
+        <div class="slide night s18" style="animation-name:s18-slide">
+          <div class="sheet s18" style="animation-name:u18-sheet">
+            <div class="side wide">
+              <div class="map" style="width:440px;height:440px"><img class="s18" style="--x:1835px;--y:1532px;animation-name:m18-zoom;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--red);--shape:var(--blob1)"></i></div>
+              <div class="words" style="width:430px"><h1>First day of summer</h1><p class="place">Lake Constance, in June</p><p class="who">Anna</p></div>
+            </div>
+          </div>
+          <img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+          <span class="face mark s18" style="animation-name:m18-mark;--who:var(--red);--shape:var(--blob1)"><i style="background-image:url(photos/f-woman.jpg)"></i></span>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:18s"></i>
+      <p class="r-cap">White on both sides, the map and the words on the left. Then everything white goes in one step: the white, the map and the words together. Anna stays two seconds on black, then only the photo.</p>
+    </article>
+
+    <article class="r-cell" data-code="F5b" data-title="An upright photo · nothing to say">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F5b">F5b</button><span class="r-name">Nothing to say</span></div>
+      <div class="tv"><div class="s">
+        <div class="slide night s12" style="animation-name:s12-slide">
+          <img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-forest.jpg" alt="">
+          <i class="blob mark s12" style="animation-name:s12-fade;--who:var(--green);--shape:var(--blob4)">Mum</i>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:12s"></i>
+      <p class="r-cap">R5b, unchanged. Straight in on black, the person for a moment.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="f6">
+  <div class="r-head"><span class="r-num">F6</span><div><h2>Three in a row</h2><p>F3a, F5a and F4a one after the other: the hand-over between photos, and white, black and a full photo next to each other.</p></div></div>
+  <div class="r-cells r-stack">
+    <article class="r-cell" data-code="F6a" data-title="Three photos in a row">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F6a">F6a</button><span class="r-name">With a map, upright, nothing to say</span></div>
+      <div class="tv"><div class="s">
+        <div class="slide f30" style="animation-name:f30-a">
+          <img class="shot f30" style="animation-name:f30-a-shot" src="photos/tram.jpg" alt="">
+          <div class="side f30" style="animation-name:f30-a-side">
+            <div class="map"><img class="f30" style="--x:1117px;--y:2005px;animation-name:f30-a-zoom;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--red);--shape:var(--blob1)"></i></div>
+            <div class="words"><h1>The yellow tram</h1><p class="place">Lisbon, in May</p><p class="who">Anna</p></div>
+          </div>
+          <span class="face mark f30" style="animation-name:f30-a-mark;--who:var(--red);--shape:var(--blob1)"><i style="background-image:url(photos/f-woman.jpg)"></i></span>
+        </div>
+        <div class="slide night f30" style="animation-name:f30-b">
+          <div class="sheet f30" style="animation-name:f30-b-sheet">
+            <div class="side wide">
+              <div class="map" style="width:440px;height:440px"><img class="f30" style="--x:1835px;--y:1532px;animation-name:f30-b-zoom;" src="photos/map-europe.svg" alt=""><i class="pin" style="--who:var(--green);--shape:var(--blob4)"></i></div>
+              <div class="words" style="width:430px"><h1>First day of summer</h1><p class="place">Lake Constance, in June</p><p class="who"></p></div>
+            </div>
+          </div>
+          <img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+          <i class="blob mark f30" style="animation-name:f30-b-mark;--who:var(--green);--shape:var(--blob4)">Mum</i>
+        </div>
+        <div class="slide f30" style="animation-name:f30-c">
+          <img class="shot f30" style="animation-name:f30-c-shot" src="photos/jump.jpg" alt="">
+          <span class="face mark f30" style="animation-name:f30-c-mark;--who:var(--blue);--shape:var(--blob3)"><i style="background-image:url(photos/f-cow.jpg)"></i></span>
+        </div>
+      </div></div>
+      <i class="r-loop" style="--t:30s"></i>
+      <p class="r-cap">30 seconds.</p>
+    </article>
+
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest" hidden>Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">← → along the row · ↑ ↓ other rows · P picks · Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous in the row">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next in the row">›</button>
+</dialog>
+
+<script src="review.js"></script>
+</body>
+</html>

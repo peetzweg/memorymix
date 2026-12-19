@@ -1,0 +1,59 @@
+{
+  "name": "memory-mix",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Memory Mix: a few photos per friend, made into a slideshow you watch together. Offline-first PWA on spaces-kit; a mix expires.",
+  "license": "MIT",
+  "author": "peetzweg",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "pnpm typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --import spaces-kit/testing/register --test --test-force-exit src/core/*.test.ts src/map/*.test.ts src/places/*.test.ts src/photos/*.test.ts worker/*.test.ts",
+    "deploy": "pnpm build && wrangler deploy",
+    "deploy:pages": "./pages/deploy.sh",
+    "site:dev": "vite --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts"
+  },
+  "dependencies": {
+    "@spaces-kit/install-guide": "0.1.0",
+    "d3-geo": "^3.1.2",
+    "exifr": "^7.1.3",
+    "mediabunny": "1.66.5",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "spaces-kit": "1.1.0",
+    "topojson-client": "^3.1.0",
+    "uqr": "^0.1.3",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.67.0",
+    "@cloudflare/workers-types": "^5.20261109.1",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.2.1",
+    "playwright-core": "^1.65.0",
+    "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.158.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd",
+      "sharp"
+    ]
+  }
+}

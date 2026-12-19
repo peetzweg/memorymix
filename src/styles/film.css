@@ -1,0 +1,16 @@
+/*
+ * "Save as a video" (src/app/Film.tsx): the tray of "Save the photos" (save.css), with a choice of shape drawn as
+ * the shape itself, and the video showing in the tray while it is made. Flat: ink lines on white.
+ */
+.film-shapes { display: flex; justify-content: center; align-items: flex-end; gap: 36px; }
+.film-shape { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 4px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 17px; cursor: pointer; }
+.film-shape:not(.on) > span:last-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.film-shape.on > span:last-child { font-weight: 600; }
+.film-frame { display: block; border: 2.5px solid var(--ink); }
+.film-shape.on .film-frame { background: var(--ink); }
+.film-wide { width: 80px; height: 45px; }
+.film-upright { width: 40px; height: 71px; }
+.film-shape:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* The video being made, small: the canvas is its full size inside, scaled down. */
+.film-preview { position: relative; align-self: center; overflow: hidden; background: #fff; outline: 1.5px solid var(--empty); }
+.film-preview > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }

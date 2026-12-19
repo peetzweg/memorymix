@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How close the place map goes</title>
+<!-- mock.css is the design (Cooper, the colours); review.css and review.js are only this comparison sheet.
+     Every picture is a screenshot of the real place map (src/map/SpotMap.tsx through src/map/demo.html?spot=…),
+     at rest, 440 px wide (its size beside a photo on a 1920 x 1080 TV), taken at device scale 2. -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="review.css">
+<style>
+  .z-shot { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+  .r-cell.is-picked .z-shot { box-shadow: 0 0 0 4px #201D1D; }
+  .r-cells.r-three { grid-template-columns: repeat(3, minmax(0, 440px)); }
+  .z-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 330px)); gap: 16px; margin: 0; }
+  .z-step { margin: 0; }
+  .z-step figcaption { margin-top: 8px; font-size: 13.5px; color: #5e5955; }
+  @media (max-width: 760px) { .r-cells.r-three, .z-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body class="mock" data-sheet="map-zoom">
+
+<header class="r-top">
+  <h1>How close the place map goes</h1>
+  <p>The map beside a photo taken in a new place opens on 4,500 km, so you see where in the world you are, zooms in, and rests. It used to rest on 750 km, about a country. Here are five kinds of place at three widths at rest, with the names of the bigger towns nearby that now fade in once it has settled (at most four, never under the splot, never cut by the edge).</p>
+  <ul>
+    <li><b>Z1</b> 200 km, <b>Z2</b> 300 km, <b>Z3</b> 400 km across. Z2 is what the app does now.</li>
+    <li><b>Click a code</b> to pick it, or write it in the chat: “Z3”, “Z2 but more names”.</li>
+    <li>The towns come from the same table as the closing map, biggest first, spaced so they don't crowd.</li>
+  </ul>
+  <ul class="r-jump">
+    <li><a href="#lisbon">Lisbon</a></li>
+    <li><a href="#tofino">Tofino, Canada</a></li>
+    <li><a href="#lampedusa">Lampedusa, Italy</a></li>
+    <li><a href="#zermatt">Zermatt, Switzerland</a></li>
+    <li><a href="#yulara">Yulara, Australia</a></li>
+    <li><a href="#zoom">The zoom at Z2</a></li>
+  </ul>
+  <div class="r-settled">
+    <h2>Why Z2</h2>
+    <ul>
+      <li>At 300 km the names are the region's cities (Santarém, Évora; Geneva, Milan, Turin): places a family recognises. At 200 km they are smaller towns (Torres Vedras; Thun, Biella).</li>
+      <li>It is clearly closer than before (2.5 times) and shows the area around the place, not the whole country.</li>
+      <li>Under 400 km the coast is drawn from the finest data (Natural Earth 1:10m); at 400 km it would be the 1:50m coast, which blurs the Tagus into a blob.</li>
+      <li>Where nothing is near (an island, the outback) no width helps: the map is sea or plain land, and the wide start does the work.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="r-sec" id="lisbon">
+  <div class="r-head"><span class="r-num">1</span><div><h2>Lisbon</h2><p>A big city. Z1 names the towns around it (Cascais, Torres Vedras, Setúbal), Z2 the region's cities (Santarém, Évora, Beja), Z3 reaches Leiria. Lisbon itself is under the splot, so it is not named; the words beside the map already say it.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="Lisbon Z1" data-title="Lisbon at 200 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z1 for Lisbon">Z1</button><span class="r-name">200 km across</span></div>
+      <img class="z-shot" src="map-zoom/lisbon-200.webp" alt="The place map of Lisbon at rest, 200 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Lisbon Z2" data-sug data-title="Lisbon at 300 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z2 for Lisbon">Z2</button><span class="r-name">300 km across</span><span class="r-sug">recommended, in the app now</span></div>
+      <img class="z-shot" src="map-zoom/lisbon-300.webp" alt="The place map of Lisbon at rest, 300 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Lisbon Z3" data-title="Lisbon at 400 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z3 for Lisbon">Z3</button><span class="r-name">400 km across</span></div>
+      <img class="z-shot" src="map-zoom/lisbon-400.webp" alt="The place map of Lisbon at rest, 400 km across" width="880" height="880">
+    </article>
+  </div>
+</section>
+<section class="r-sec" id="tofino">
+  <div class="r-head"><span class="r-num">2</span><div><h2>Tofino, Canada</h2><p>A small coastal village, far from any big town. The inlets need the finest coast, which all three have. One or two names at every width: there are only small towns around.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="Tofino Z1" data-title="Tofino, Canada at 200 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z1 for Tofino, Canada">Z1</button><span class="r-name">200 km across</span></div>
+      <img class="z-shot" src="map-zoom/tofino-200.webp" alt="The place map of Tofino, Canada at rest, 200 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Tofino Z2" data-sug data-title="Tofino, Canada at 300 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z2 for Tofino, Canada">Z2</button><span class="r-name">300 km across</span><span class="r-sug">recommended, in the app now</span></div>
+      <img class="z-shot" src="map-zoom/tofino-300.webp" alt="The place map of Tofino, Canada at rest, 300 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Tofino Z3" data-title="Tofino, Canada at 400 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z3 for Tofino, Canada">Z3</button><span class="r-name">400 km across</span></div>
+      <img class="z-shot" src="map-zoom/tofino-400.webp" alt="The place map of Tofino, Canada at rest, 400 km across" width="880" height="880">
+    </article>
+  </div>
+</section>
+<section class="r-sec" id="lampedusa">
+  <div class="r-head"><span class="r-num">3</span><div><h2>Lampedusa, Italy</h2><p>A small island. The island (11 km) is smaller than the person's splot at every width, so the map shows open sea. Z2 just reaches the coast of Tunisia; Z3 has Sfax and Malta.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="Lampedusa Z1" data-title="Lampedusa, Italy at 200 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z1 for Lampedusa, Italy">Z1</button><span class="r-name">200 km across</span></div>
+      <img class="z-shot" src="map-zoom/lampedusa-200.webp" alt="The place map of Lampedusa, Italy at rest, 200 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Lampedusa Z2" data-sug data-title="Lampedusa, Italy at 300 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z2 for Lampedusa, Italy">Z2</button><span class="r-name">300 km across</span><span class="r-sug">recommended, in the app now</span></div>
+      <img class="z-shot" src="map-zoom/lampedusa-300.webp" alt="The place map of Lampedusa, Italy at rest, 300 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Lampedusa Z3" data-title="Lampedusa, Italy at 400 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z3 for Lampedusa, Italy">Z3</button><span class="r-name">400 km across</span></div>
+      <img class="z-shot" src="map-zoom/lampedusa-400.webp" alt="The place map of Lampedusa, Italy at rest, 400 km across" width="880" height="880">
+    </article>
+  </div>
+</section>
+<section class="r-sec" id="zermatt">
+  <div class="r-head"><span class="r-num">4</span><div><h2>Zermatt, Switzerland</h2><p>A place in the mountains. Z1: smaller towns (Thun, Biella, Novara, Varese). Z2: Lausanne, Geneva, Milan, Turin, the cities a family knows. Z3 adds Zürich.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="Zermatt Z1" data-title="Zermatt, Switzerland at 200 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z1 for Zermatt, Switzerland">Z1</button><span class="r-name">200 km across</span></div>
+      <img class="z-shot" src="map-zoom/zermatt-200.webp" alt="The place map of Zermatt, Switzerland at rest, 200 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Zermatt Z2" data-sug data-title="Zermatt, Switzerland at 300 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z2 for Zermatt, Switzerland">Z2</button><span class="r-name">300 km across</span><span class="r-sug">recommended, in the app now</span></div>
+      <img class="z-shot" src="map-zoom/zermatt-300.webp" alt="The place map of Zermatt, Switzerland at rest, 300 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Zermatt Z3" data-title="Zermatt, Switzerland at 400 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z3 for Zermatt, Switzerland">Z3</button><span class="r-name">400 km across</span></div>
+      <img class="z-shot" src="map-zoom/zermatt-400.webp" alt="The place map of Zermatt, Switzerland at rest, 400 km across" width="880" height="880">
+    </article>
+  </div>
+</section>
+<section class="r-sec" id="yulara">
+  <div class="r-head"><span class="r-num">5</span><div><h2>Yulara, Australia</h2><p>A place in a very large, empty country. No town in the table is within 200 km and no coast: plain land at every width. The wide start (all of Australia) is what tells where it is.</p></div></div>
+  <div class="r-cells r-three">
+    <article class="r-cell" data-code="Yulara Z1" data-title="Yulara, Australia at 200 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z1 for Yulara, Australia">Z1</button><span class="r-name">200 km across</span></div>
+      <img class="z-shot" src="map-zoom/yulara-200.webp" alt="The place map of Yulara, Australia at rest, 200 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Yulara Z2" data-sug data-title="Yulara, Australia at 300 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z2 for Yulara, Australia">Z2</button><span class="r-name">300 km across</span><span class="r-sug">recommended, in the app now</span></div>
+      <img class="z-shot" src="map-zoom/yulara-300.webp" alt="The place map of Yulara, Australia at rest, 300 km across" width="880" height="880">
+    </article>
+    <article class="r-cell" data-code="Yulara Z3" data-title="Yulara, Australia at 400 km">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Z3 for Yulara, Australia">Z3</button><span class="r-name">400 km across</span></div>
+      <img class="z-shot" src="map-zoom/yulara-400.webp" alt="The place map of Yulara, Australia at rest, 400 km across" width="880" height="880">
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="zoom">
+  <div class="r-head"><span class="r-num">→</span><div><h2>The zoom at Z2, Lisbon</h2><p>1.5 s on the wide view, then 4 s of zoom (it was 3 s to 750 km), eased in and out, even in how fast it feels. The names come after it has settled and stay about two seconds before the photo takes the screen.</p></div></div>
+  <div class="z-steps">
+    <figure class="z-step"><img class="z-shot" src="map-zoom/lisbon-300-zoom-0.webp" alt="" width="880" height="880"><figcaption>Start: 4,500 km, where in the world</figcaption></figure>
+    <figure class="z-step"><img class="z-shot" src="map-zoom/lisbon-300-zoom-0.35.webp" alt="" width="880" height="880"><figcaption>A third of the way</figcaption></figure>
+    <figure class="z-step"><img class="z-shot" src="map-zoom/lisbon-300-zoom-0.6.webp" alt="" width="880" height="880"><figcaption>Two thirds</figcaption></figure>
+    <figure class="z-step"><img class="z-shot" src="map-zoom/lisbon-300-zoom-0.85.webp" alt="" width="880" height="880"><figcaption>Nearly there; then the names fade in</figcaption></figure>
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest">Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous in the row">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next in the row">›</button>
+</dialog>
+
+<script src="review.js"></script>
+</body>
+</html>

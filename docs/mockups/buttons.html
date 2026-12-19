@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The button</title>
+<!-- mock.css is the design (Cooper, the colours); review.css and review.js are only this comparison sheet.
+     buttons.js cuts every shape with the generator of src/app/splot.ts (copied, unchanged) and builds the phone
+     screens after the real ones at 390 x 844 and 320 x 568. Everything in B, P and F is live and at real size. -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="review.css">
+<style>
+  :root { --ink: #201D1D; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+  /* ---- The button, everywhere on this page ---- */
+  .bt { position: relative; display: inline-grid; place-items: center; flex: none; align-self: center; padding: 0; border: 0; background: none; color: #fff; font: 600 24px/1.05 Cooper, Georgia, serif; text-align: center; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .bt > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .bt .ink { fill: var(--ink); }
+  .bt .ring-out, .bt .ring-gap { display: none; fill: none; stroke-linejoin: round; }
+  .bt .ring-out { stroke: var(--ink); stroke-width: 12px; }
+  .bt .ring-gap { stroke: #fff; stroke-width: 6px; }
+  .bt-in { position: relative; display: block; text-wrap: balance; }
+  .bt.k-round { aspect-ratio: 1; }
+  .bt.k-round .bt-in { max-width: 78%; }
+  .bt:focus { outline: none; }
+  /* F1, today's ring: the box's outline, rounded. */
+  .bt:focus-visible, .f1 .bt.show-focus { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 50%; }
+  /* F2: the ring follows the cut edge, 3 px of white then 3 px of ink. */
+  .f2 .bt:focus-visible, .f2 .bt.show-focus { outline: none; }
+  .f2 .bt:focus-visible .ring-out, .f2 .bt:focus-visible .ring-gap,
+  .f2 .bt.show-focus .ring-out, .f2 .bt.show-focus .ring-gap { display: inline; }
+
+  /* The press. P1 is today's (src/styles/platform.css): the whole button, 0.97 and a little lighter. */
+  .bt { transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out); }
+  .bt:active, .held .p1 .bt { transform: scale(0.97); opacity: 0.88; transition-duration: 60ms; }
+  /* P2: the ink gives under the thumb (a little wider, flatter); the word only shrinks a touch. */
+  .p2 .bt:active, .held .p2 .bt { transform: none; opacity: 1; }
+  .p2 .bt > svg, .p2 .bt .bt-in { transition: transform 200ms var(--ease-out); }
+  .p2 .bt:active > svg, .held .p2 .bt > svg { transform: scale(1.03, 0.93); transition-duration: 70ms; }
+  .p2 .bt:active .bt-in, .held .p2 .bt .bt-in { transform: scale(0.98); transition-duration: 70ms; }
+
+  /* B4: the ink swells; CSS only, on the compositor. Only with a mouse, and not for those who asked for less motion. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-hover="B4"] .bt > svg { transition: transform 160ms var(--ease-out); }
+    :root:not(.rm) [data-hover="B4"] .bt:hover > svg { transform: scale(1.04); transition-duration: 220ms; }
+  }
+
+  /* ---- The phones ---- */
+  .bt-grid { display: grid; grid-template-columns: 140px repeat(6, minmax(190px, 290px)); gap: 12px; align-items: start; }
+  .bt-scroll { overflow-x: auto; padding: 2px 4px 8px 2px; margin: -2px -4px 0 -2px; }
+  .bt-row-h { font-size: 13.5px; color: #5e5955; padding-top: 6px; }
+  .bt-row-h b { display: block; color: #201D1D; font-size: 15px; margin-bottom: 4px; }
+  .bt-opt .r-tag { flex-wrap: wrap; }
+  .bt-opt .r-sug { flex-basis: 100%; margin-left: 0; }
+  .bt-opt.is-picked { outline: 3px solid #201D1D; outline-offset: 6px; border-radius: 6px; }
+  .bt-text { margin: 0; font-size: 13.5px; color: #5e5955; }
+  .bt-ph figcaption { margin-top: 6px; font: 700 12.5px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #5e5955; }
+  .bt-ph figcaption span { font: 12.5px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bt-ph { margin: 0; }
+  .mock .ph320 { position: relative; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #dcd8d0; aspect-ratio: 320 / 568; border-radius: 18px; width: calc(100% * 320 / 390); }
+  .ph320 .s { width: 320px; height: 568px; }
+
+  /* Inside a phone: the app's own sizes (src/styles/app.css), under names that don't meet mock.css. */
+  .s.app { font-size: 20px; line-height: 1.35; --gutter: 24px; --quiet: #6e6b6b; }
+  .s.app.narrow { --gutter: 18px; }
+  .s.app .screen { position: absolute; top: 0; left: 0; right: 0; min-height: 100%; display: flex; flex-direction: column; padding: 12px var(--gutter) 32px; }
+  .s.app h1 { margin-top: 12px; font-size: 40px; line-height: 1.05; letter-spacing: -0.005em; }
+  .s.app.narrow h1 { margin-top: 4px; font-size: 36px; }
+  .s.app .top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin: 0 -10px; }
+  .s.app .brand { padding: 0 10px; font-size: 20px; font-weight: 600; }
+  .s.app .icon { display: inline-grid; place-items: center; min-width: 48px; min-height: 48px; }
+  .s.app .icon svg { display: block; }
+  .s.app .wd { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 20px/1.2 Cooper, Georgia, serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
+  .s.app .end { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: auto; padding-top: 28px; }
+  .s.app.narrow .end { padding-top: 16px; }
+  .s.app .end.first { margin-top: 0; padding-top: 20px; padding-bottom: 8px; }
+  .s.app .mixes { list-style: none; margin: 20px 0 0; padding: 0; }
+  .s.app .mix-row { display: flex; gap: 14px; align-items: center; min-height: 76px; padding: 12px 0; }
+  .s.app .mix-thumbs { display: flex; flex: none; gap: 2px; width: 108px; height: 56px; }
+  .s.app .mix-thumbs img { flex: none; width: 34.6px; height: 56px; object-fit: cover; }
+  .s.app .mix-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .s.app .mix-text strong { font-size: 22px; line-height: 1.15; font-weight: 600; }
+  .s.app .mix-text span { font-size: 17px; line-height: 1.3; font-style: italic; color: var(--quiet); }
+  .s.app .ps { position: relative; display: inline-grid; place-items: center; flex: none; font-weight: 600; line-height: 1; text-align: center; }
+  .s.app .ps > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .s.app .ps > span { position: relative; display: grid; place-items: center; }
+  .s.app .you { display: flex; align-items: center; gap: 14px; min-height: 60px; margin-top: 16px; }
+  .s.app .you-splot { font-size: 22px; }
+  .s.app .you-text { display: flex; flex-direction: column; gap: 2px; }
+  .s.app .you-name { font-size: 22px; line-height: 1.15; }
+  .s.app .you-ask { font-size: 17px; line-height: 1.3; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .s.app .people { display: flex; list-style: none; margin: 12px 0 0; padding: 0; }
+  .s.app .people li { display: grid; grid-template-rows: 54px auto; justify-items: center; align-items: center; gap: 4px; width: 72px; font-size: 15px; line-height: 1.15; }
+  .s.app .aside { margin-top: 6px; font-size: 17px; line-height: 1.35; font-style: italic; color: var(--quiet); }
+  .s.app .qt { color: var(--quiet); }
+  .s.app .mine-head { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+  .s.app .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 8px calc(-1 * var(--gutter)) 0; }
+  .s.app .grid > * { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f3f2f2; }
+  .s.app .tile.add { display: grid; place-items: center; align-content: center; gap: 2px; font-size: 16px; font-weight: 600; line-height: 1.1; }
+  .s.app .count { margin-top: 18px; }
+  .s.app .count + .aside { margin-top: 4px; }
+  /* The join screen. */
+  .s.app .join h1 { margin-top: 40px; font-size: 54px; line-height: 1; }
+  .s.app .join .lede { margin-top: 14px; font-size: 21px; }
+  .s.app .join-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px 0 23px; }
+  .s.app .join-under { display: flex; gap: 0 14px; align-items: baseline; font-size: 17px; line-height: 1.3; }
+  .s.app .join-under .wd { font-size: 17px; min-height: 40px; }
+  .s.app .join-stage .bt { margin-top: 4px; }
+  /* 320 x 568: Join sits beside your splot, as in the app's short layout. */
+  .s.app.narrow .join h1 { margin-top: 28px; font-size: 34px; }
+  .s.app.narrow .join .lede { margin-top: 8px; font-size: 17px; }
+  .s.app.narrow .join-stage { display: grid; grid-template-columns: auto auto; grid-template-areas: "you go" "under under"; justify-content: center; align-content: center; align-items: center; gap: 2px 12px; padding: 8px 0 24px; }
+  .s.app.narrow .join-splot { grid-area: you; }
+  .s.app.narrow .join-under { grid-area: under; justify-content: center; }
+  .s.app.narrow .join-stage .bt { grid-area: go; margin: 0; }
+  /* A tray. */
+  .s.app .behind { filter: none; }
+  .s.app .scrim { position: absolute; inset: 0; display: flex; align-items: flex-end; background: rgb(32 29 29 / 0.4); }
+  .s.app .tray { width: 100%; padding: 10px var(--gutter) 28px; background: #fff; }
+  .s.app .tray-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin: 0 -10px 10px 0; }
+  .s.app .tray-head h2 { padding-top: 10px; font-size: 26px; line-height: 1.2; }
+  .s.app .stack { display: flex; flex-direction: column; gap: 18px; }
+  .s.app .stack .bt { margin-top: 8px; }
+  .s.app .stack .wd { align-self: center; }
+  /* A word that touches its edge is marked, so it can't go unnoticed. */
+  .bt.is-tight { outline: 2px dashed #BB3102; outline-offset: 2px; }
+
+  /* ---- Live: a white page at real size ---- */
+  .bt-live { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 26px 18px; max-width: 1900px; }
+  .bt-stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 28px 36px; min-height: 200px; padding: 28px; border-radius: 10px; background: #fff; }
+  .bt-stage .bt-label { display: grid; grid-template-rows: 150px auto; justify-items: center; align-items: center; gap: 2px; font-size: 12.5px; color: #5e5955; }
+  .bt-values { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 13.5px; line-height: 1.45; }
+  .bt-values dt { font-weight: 600; }
+  .bt-values dd { margin: 0; color: #5e5955; }
+  .bt-switch { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; cursor: pointer; }
+  .bt-switch input { width: 18px; height: 18px; accent-color: #201D1D; }
+  .bt-note { max-width: 84ch; margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: #fff; font-size: 14px; }
+  .bt-film { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin-top: 12px; border-radius: 10px; overflow: hidden; }
+  .bt-film figure { display: grid; justify-items: center; gap: 2px; margin: 0; padding: 10px 6px 8px; background: #fff; }
+  .bt-film svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+  .bt-film text { fill: #fff; font: 600 22px Cooper, Georgia, serif; }
+  .bt-film .bt-cursor { fill: #201D1D; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+  .bt-film figcaption { font-size: 12.5px; color: #5e5955; }
+  .bt-q { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 26px 18px; max-width: 1500px; }
+  .bt-q .bt-stage { min-height: 180px; padding: 28px 20px; gap: 20px 24px; }
+  .bt-q .bt { font-size: 22px; }
+  .bt-mouse-only { display: none; font-size: 13.5px; font-style: italic; color: #5e5955; margin: 8px 0 0; }
+  @media (hover: none), (pointer: coarse) { .bt-mouse-only { display: block; } }
+</style>
+</head>
+<body class="mock" data-sheet="buttons">
+
+<header class="r-top">
+  <h1>The button</h1>
+  <p>You said the buttons are pretty big, asked whether they could be more of an oval than round, and whether on a computer the blob could move when the mouse is over it. Every shape here is cut by the app’s own splot generator, so A1 is exactly today’s button and the others have its hand-cut edge, stretched or sized to their word.</p>
+  <ul>
+    <li><b>A</b> the shape and size, on real phone screens. <b>B</b> what the mouse does, on a computer. <b>P</b> the press on a phone. <b>F</b> the keyboard’s ring. <b>Q1–Q3</b> three smaller questions.</li>
+    <li><b>Click a code</b> to pick it, or write the codes in the chat: “A6, B3, P2, F2”.</li>
+    <li>The phones are drawn at their real size and scaled to fit. Everything from B on is live and at real size: hover, press and tab to the buttons.</li>
+  </ul>
+  <ul class="r-jump">
+    <li><a href="#a">A: shape and size</a></li>
+    <li><a href="#b">B: the mouse</a></li>
+    <li><a href="#p">P: the press</a></li>
+    <li><a href="#f">F: the keyboard</a></li>
+    <li><a href="#q">Q1–Q3</a></li>
+    <li><a href="#build">What it takes</a></li>
+  </ul>
+  <div class="r-settled">
+    <h2>What I suggest: A6, B3, P2, F2</h2>
+    <ul>
+      <li><b>A6</b>, a pebble as wide as its word: 84 px tall instead of 140, so the screen’s one action is 56 px lower on every screen, and all but the two longest labels stay on one line. It keeps the splot’s cut, so it is plainly from the same hand, but it is wide where a person is round. On the join screen that matters: today your splot and Join are two round blobs, one blue, one ink, and Join reads like a second person. A4 is smaller still, but at 60 px tall the cut has no room to show and it reads as a pill, which the design rules out. A3 is the same size as today, only lying down.</li>
+      <li><b>B3</b>, the edge leans toward the mouse: it answers the hand and is still when the hand is, so it never moves on its own while you read the word. B1 (breathing) is lovely but keeps moving the whole time the mouse rests on it, which on the one thing you are about to press is a little restless. B2 bounces, and a hover has no momentum to justify a bounce.</li>
+      <li><b>P2</b> for the wide shapes: the ink flattens a little under the thumb, like pressing a soft pebble, and the word barely moves. Round shapes keep today’s press (P1).</li>
+      <li><b>F2</b>: the keyboard’s ring follows the cut edge. Today’s ring is a circle round the box; on a wide shape it becomes a stretched ellipse that cuts in near the ends.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="r-sec" id="a">
+  <div class="r-head"><span class="r-num">A</span><div><h2>The shape and size, on a phone</h2><p>The same three screens and the same tray in every option, at 390 x 844, then the join screen and the tray at 320 x 568 (an iPhone SE). The mix screen is shown scrolled to its end, where the button is. The tray holds the longest label the app has, “Yes, show the town”. A red dashed box marks a word that comes within 4 px of the edge: today’s tray button (A1) already does with this label, and A2 more so.</p></div></div>
+  <div class="bt-scroll">
+  <div class="bt-grid">
+    <div></div>
+    <article class="r-cell bt-opt" data-code="A1" data-one="A" data-title="A1: Today, round">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A1">A1</button><span class="r-name">Today, round</span></div>
+      <p class="bt-text">140 px across, 116 in a tray. The reference.</p>
+    </article>
+    <article class="r-cell bt-opt" data-code="A2" data-one="A" data-title="A2: Round, smaller">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A2">A2</button><span class="r-name">Round, smaller</span></div>
+      <p class="bt-text">108 px, 96 in a tray. Long words need three lines.</p>
+    </article>
+    <article class="r-cell bt-opt" data-code="A3" data-one="A" data-title="A3: A pebble">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A3">A3</button><span class="r-name">A pebble</span></div>
+      <p class="bt-text">168 x 112, 148 x 98 in a tray. One size for every word.</p>
+    </article>
+    <article class="r-cell bt-opt" data-code="A4" data-one="A" data-title="A4: A low oval, as wide as its word">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A4">A4</button><span class="r-name">A low oval, as wide as its word</span></div>
+      <p class="bt-text">60 px tall, always one line, with the cut edge.</p>
+    </article>
+    <article class="r-cell bt-opt" data-code="A5" data-one="A" data-title="A5: A3, tilted">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A5">A5</button><span class="r-name">A3, tilted</span></div>
+      <p class="bt-text">The pebble turned 5°, the word level.</p>
+    </article>
+    <article class="r-cell bt-opt" data-code="A6" data-one="A" data-sug data-title="A6: A pebble as wide as its word">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A6">A6</button><span class="r-name">A pebble as wide as its word</span><span class="r-sug">suggested</span></div>
+      <p class="bt-text">84 px tall, at least 1.45 times as wide; a long label goes to two lines and the pebble grows a little taller.</p>
+    </article>
+
+    <div class="bt-row-h"><b>Home</b>“New mix” at the bottom, “I have a link” under it.</div>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="home" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+
+    <div class="bt-row-h"><b>The mix, under your photos</b>“I’m finished”, then “Start the show”, scrolled to the end.</div>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="mix" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+
+    <div class="bt-row-h"><b>Joining</b>“Join” under your own splot: a person and the action, side by side.</div>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="join" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+
+    <div class="bt-row-h"><b>A tray, the longest label</b>“Yes, show the town”: today’s smaller tray button.</div>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph"><div class="s" data-screen="tray" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+
+    <div class="bt-row-h"><b>320 x 568, joining</b>Short: Join sits beside your splot, which gets what the button leaves.</div>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="join" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+
+    <div class="bt-row-h"><b>320 x 568, the longest label</b></div>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A1"></div></div><figcaption>A1</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A2"></div></div><figcaption>A2</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A3"></div></div><figcaption>A3</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A4"></div></div><figcaption>A4</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A5"></div></div><figcaption>A5</figcaption></figure>
+    <figure class="bt-ph"><div class="ph320"><div class="s" data-screen="tray" data-v="A6"></div></div><figcaption>A6</figcaption></figure>
+  </div>
+  </div>
+</section>
+
+<section class="r-sec" id="b">
+  <div class="r-head"><span class="r-num">B</span><div><h2>What the mouse does, on a computer</h2><p>Only where there is a mouse (<code>hover: hover</code> and <code>pointer: fine</code>), never on a phone, and nothing at all for someone who has asked their computer for less motion. Each is shown on A6 (“Play the mix”) and A4 (“Start the show”) at real size. The word never moves; only the ink’s edge does.</p></div></div>
+  <p class="bt-note">Hover over each one with the mouse. <label class="bt-switch"><input type="checkbox" data-rm> Try them as someone who asked for less motion (nothing should move)</label></p>
+  <div class="bt-live">
+    <article class="r-cell" data-code="B0" data-one="B" data-title="B0: Nothing">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B0">B0</button><span class="r-name">Nothing</span></div>
+      <div class="bt-stage p2" data-hover="B0">
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <dl class="bt-values">
+        <dt>Hover</dt><dd>Nothing moves. The pointer becomes a hand, as on any link.</dd>
+        <dt>Cost</dt><dd>None.</dd>
+      </dl>
+    </article>
+    <article class="r-cell" data-code="B1" data-one="B" data-title="B1: Breathing">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B1">B1</button><span class="r-name">Breathing</span></div>
+      <div class="bt-stage p2" data-hover="B1">
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <p class="bt-mouse-only">There is no mouse here; the frames below show it.</p>
+      <dl class="bt-values">
+        <dt>Hover</dt><dd>While the mouse is over it, the edge slowly sways: each of the four waves that make its shape swings up to 0.9 radians one way and back, at its own pace (one sway every 6 to 11 s, every other wave the other way), so it breathes round its own shape and never wanders off. The fine cut stays put.</dd>
+        <dt>Amplitude</dt><dd>Nothing is added to the shape’s own wobble; only where its bumps sit moves.</dd>
+        <dt>In and out</dt><dd>Fades in and out on a spring with no bounce (response 0.45 s): moving within half a second, back at rest about 0.6 s after leaving.</dd>
+        <dt>Leaving half-way</dt><dd>It glides back to its own shape from wherever it is; coming back before that picks up from there.</dd>
+        <dt>Smooth</dt><dd data-step></dd>
+      </dl>
+      <div class="bt-film" data-v="A6" role="img" aria-label="B1 on A6, frame by frame"></div>
+    </article>
+    <article class="r-cell" data-code="B2" data-one="B" data-title="B2: One wobble going in">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B2">B2</button><span class="r-name">One wobble going in</span></div>
+      <div class="bt-stage p2" data-hover="B2">
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <p class="bt-mouse-only">There is no mouse here; the frames below show it.</p>
+      <dl class="bt-values">
+        <dt>Hover</dt><dd>Going in nudges it once: the side the mouse came in from dips, the ends swell, and it settles.</dd>
+        <dt>Amplitude</dt><dd>3.2 px on the first swing.</dd>
+        <dt>Spring</dt><dd>Response 0.5 s, damping 0.5: about two visible swings, at rest in under a second.</dd>
+        <dt>Leaving half-way</dt><dd>Leaving does nothing: it finishes settling. Going in again before then adds to the motion it has, never more than 1.4 nudges.</dd>
+        <dt>Smooth</dt><dd data-step></dd>
+      </dl>
+      <div class="bt-film" data-v="A6" role="img" aria-label="B2 on A6, frame by frame"></div>
+    </article>
+    <article class="r-cell" data-code="B3" data-one="B" data-sug data-title="B3: Leans toward the mouse">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B3">B3</button><span class="r-name">Leans toward the mouse</span><span class="r-sug">suggested</span></div>
+      <div class="bt-stage p2" data-hover="B3">
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <p class="bt-mouse-only">There is no mouse here; the frames below show it.</p>
+      <dl class="bt-values">
+        <dt>Hover</dt><dd>The edge nearest the mouse swells out a little and the far side gives a little, following the mouse round. With the mouse in the middle, or still, nothing moves.</dd>
+        <dt>Amplitude</dt><dd>4 px at the edge, 1.4 px of give on the far side; the swell covers about a sixth of the edge.</dd>
+        <dt>Springs</dt><dd>No bounce. Where it leans: response 0.16 s. How much: response 0.3 s.</dd>
+        <dt>Leaving half-way</dt><dd>The swell goes back in about 0.35 s, from wherever it was.</dd>
+        <dt>Smooth</dt><dd data-step></dd>
+      </dl>
+      <div class="bt-film" data-v="A6" role="img" aria-label="B3 on A6, frame by frame"></div>
+    </article>
+    <article class="r-cell" data-code="B4" data-one="B" data-title="B4: Swells">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B4">B4</button><span class="r-name">Swells</span></div>
+      <div class="bt-stage p2" data-hover="B4">
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <dl class="bt-values">
+        <dt>Hover</dt><dd>The ink grows 4%, its shape the same; the word stays.</dd>
+        <dt>Timing</dt><dd>220 ms in, 160 ms out, on the app’s ease-out (cubic-bezier(0.23, 1, 0.32, 1)).</dd>
+        <dt>Leaving half-way</dt><dd>Turns back from where it is (a CSS transition).</dd>
+        <dt>Cost</dt><dd>CSS only, on the graphics chip: the cheapest of these, and not a morph.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="p">
+  <div class="r-head"><span class="r-num">P</span><div><h2>The press, on a phone</h2><p>A phone has no hover, so the press is the only thing a tap gets. Press and hold with the mouse or a finger, or tick “Hold them pressed” to compare them still. Both land in 60–70 ms and let go on the ease-out.</p></div></div>
+  <div class="bt-live">
+    <article class="r-cell" data-code="P1" data-one="P" data-title="P1: Today’s press">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick P1">P1</button><span class="r-name">Today’s press</span></div>
+      <div class="bt-stage p1">
+        <span class="bt-label"><i data-go="A1" data-seed="go:join">Join</i><span>A1</span></span>
+        <span class="bt-label"><i data-go="A3" data-seed="go:done">I’m finished</i><span>A3</span></span>
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <label class="bt-switch"><input type="checkbox" data-hold> Hold them pressed</label>
+      <dl class="bt-values">
+        <dt>Press</dt><dd>The whole button, word and all, to 0.97 and 88% opacity: 60 ms in, 140 ms back. Unchanged from today. Right for a round shape.</dd>
+      </dl>
+    </article>
+    <article class="r-cell" data-code="P2" data-one="P" data-sug data-title="P2: The ink gives">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick P2">P2</button><span class="r-name">The ink gives</span><span class="r-sug">suggested for the wide shapes</span></div>
+      <div class="bt-stage p2">
+        <span class="bt-label"><i data-go="A1" data-seed="go:join">Join</i><span>A1</span></span>
+        <span class="bt-label"><i data-go="A3" data-seed="go:done">I’m finished</i><span>A3</span></span>
+        <span class="bt-label"><i data-go="A6" data-seed="go:play">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start">Start the show</i><span>A4</span></span>
+      </div>
+      <label class="bt-switch"><input type="checkbox" data-hold> Hold them pressed</label>
+      <dl class="bt-values">
+        <dt>Press</dt><dd>The ink flattens: 3% wider, 7% lower, from its middle. The word only shrinks to 0.98 and keeps its colour: 70 ms in, 200 ms back. Transforms only, so it costs nothing. On a round shape it looks like a squashed ball; keep P1 there.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="f">
+  <div class="r-head"><span class="r-num">F</span><div><h2>The keyboard’s ring</h2><p>What someone moving with the Tab key sees on the button they are on. Shown on all of them here; press Tab to move through the live ones.</p></div></div>
+  <div class="bt-live">
+    <article class="r-cell" data-code="F1" data-one="F" data-title="F1: Today’s ring">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F1">F1</button><span class="r-name">Today’s ring</span></div>
+      <div class="bt-stage f1 p1">
+        <span class="bt-label"><i data-go="A1" data-seed="go:join" data-cls="show-focus">Join</i><span>A1</span></span>
+        <span class="bt-label"><i data-go="A6" data-seed="go:play" data-cls="show-focus">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start" data-cls="show-focus">Start the show</i><span>A4</span></span>
+      </div>
+      <dl class="bt-values">
+        <dt>Ring</dt><dd>3 px of ink, 3 px out from the box, rounded fully. A circle round a round splot; round a wide one, an ellipse that sits away from the cut at the sides and cuts close at the ends.</dd>
+      </dl>
+    </article>
+    <article class="r-cell" data-code="F2" data-one="F" data-sug data-title="F2: The ring follows the edge">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick F2">F2</button><span class="r-name">The ring follows the edge</span><span class="r-sug">suggested</span></div>
+      <div class="bt-stage f2 p2">
+        <span class="bt-label"><i data-go="A1" data-seed="go:join" data-cls="show-focus">Join</i><span>A1</span></span>
+        <span class="bt-label"><i data-go="A6" data-seed="go:play" data-cls="show-focus">Play the mix</i><span>A6</span></span>
+        <span class="bt-label"><i data-go="A4" data-seed="go:start" data-cls="show-focus">Start the show</i><span>A4</span></span>
+      </div>
+      <dl class="bt-values">
+        <dt>Ring</dt><dd>The same path drawn twice behind the ink: 3 px of white, then 3 px of ink, so the ring is the button’s own outline 3 px out. It follows the hover’s morph for free.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="q">
+  <div class="r-head"><span class="r-num">Q</span><div><h2>Three smaller questions</h2><p>Shown with A6.</p></div></div>
+  <div class="bt-q">
+    <article class="r-cell" data-code="Q1a" data-one="Q1" data-sug data-title="Q1: Every button its own cut">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q1a">Q1a</button><span class="r-name">Every button its own cut</span><span class="r-sug">suggested, as today</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6" data-seed="go:new">New mix</i></span><span><i data-go="A6" data-seed="go:done">I’m finished</i></span><span><i data-go="A6" data-seed="go:join">Join</i></span><span><i data-go="A6" data-seed="go:start">Start the show</i></span></div>
+      <p class="r-cap">Today every screen’s button has its own seed (go:new, go:done…), so the shape changes from screen to screen as a person’s does.</p>
+    </article>
+    <article class="r-cell" data-code="Q1b" data-one="Q1" data-title="Q1: One cut for every button">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q1b">Q1b</button><span class="r-name">One cut for every button</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6" data-seed="go">New mix</i></span><span><i data-go="A6" data-seed="go">I’m finished</i></span><span><i data-go="A6" data-seed="go">Join</i></span><span><i data-go="A6" data-seed="go">Start the show</i></span></div>
+      <p class="r-cap">The same pebble everywhere, only as wide as its word: the button becomes a thing you recognise.</p>
+    </article>
+    <article class="r-cell" data-code="Q2a" data-one="Q2" data-sug data-title="Q2: Trays: the same size">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q2a">Q2a</button><span class="r-name">In a tray: the same size</span><span class="r-sug">suggested</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6" data-seed="go:map">Yes, show the town</i></span><span><i data-go="A6" data-seed="go:you">Done</i></span></div>
+      <p class="r-cap">An A6 pebble is already sized to its word, so the tray’s smaller button (today 116 instead of 140) is no longer needed.</p>
+    </article>
+    <article class="r-cell" data-code="Q2b" data-one="Q2" data-title="Q2: Trays: a step smaller">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q2b">Q2b</button><span class="r-name">In a tray: a step smaller</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6s" data-seed="go:map">Yes, show the town</i></span><span><i data-go="A6s" data-seed="go:you">Done</i></span></div>
+      <p class="r-cap">76 px tall and 20 px type in a tray, as the app does today.</p>
+    </article>
+    <article class="r-cell" data-code="Q3a" data-one="Q3" data-sug data-title="Q3: A long label: two lines">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q3a">Q3a</button><span class="r-name">A long label: two lines</span><span class="r-sug">suggested</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6" data-seed="go:map">Yes, show the town</i></span><span><i data-go="A6" data-seed="go:play">Open the remote</i></span><span><i data-go="A6" data-seed="go:film">Make the video</i></span></div>
+      <p class="r-cap">Past 160 px of words the label breaks in two and the pebble grows a little taller, so it never stretches into a sausage.</p>
+    </article>
+    <article class="r-cell" data-code="Q3b" data-one="Q3" data-title="Q3: A long label: one line">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q3b">Q3b</button><span class="r-name">A long label: one line</span></div>
+      <div class="bt-stage p2"><span><i data-go="A6w" data-seed="go:map">Yes, show the town</i></span><span><i data-go="A6w" data-seed="go:play">Open the remote</i></span><span><i data-go="A6w" data-seed="go:film">Make the video</i></span></div>
+      <p class="r-cap">Always one line: easier to read at a glance, but the longest labels make a long, low shape.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="build">
+  <div class="r-head"><span class="r-num">→</span><div><h2>What it would take</h2><p>For A6, B3, P2 and F2.</p></div></div>
+  <div class="r-settled" style="margin-top:0">
+    <ul>
+      <li><b>The shape</b> (src/app/splot.ts): a pebble beside <code>splotShape</code>, the same seeded waves run along a superellipse’s edge instead of round a circle (about 100 lines, here in buttons.js as <code>Pebble</code> and <code>fitBox</code>). It has to know the button’s size, so <code>Go</code> measures its word (after Cooper has loaded, or it would be cut for the fallback font) and again only when the label changes, and cuts the shape for that box.</li>
+      <li><b>The button</b> (src/app/ui.tsx, <code>Go</code> and <code>GoLink</code>; src/styles/app.css <code>.go</code>, <code>.small-go</code> and the screen sizes in app.css and show.css): width and height from the word instead of 140 x 140, two more paths for the ring. Most screen-specific sizes (the short phone, the laptop, the join screen) go away. A label that changes while busy (“Join” to “Joining…”) changes the width; keeping the wider of the two, as the app’s <code>.swap</code> already does for words, keeps it still.</li>
+      <li><b>The hover</b>: one small hook that starts a requestAnimationFrame loop on <code>pointerenter</code> with a mouse and stops when the edge is back at rest, about 100 lines with its springs. Nothing runs on a phone, under reduced motion, or while the mouse is still.</li>
+      <li><b>Safari</b>: only the path’s <code>d</code> attribute is set each frame, which every browser redraws; no CSS <code>d</code> transition (Safari doesn’t animate that), no filters, nothing around the button re-laid out. Press and ring are plain transforms and strokes. Checked in WebKit 27.2 (Safari’s engine) as well as Chrome: 60 frames a second, the word still, nothing at all under reduced motion. A real Mac and iPhone still deserve a look before it ships.
+      <li><b>Speed</b>: one frame of B3 is 96 points, a few sines each, and one path string, well under a millisecond. Chrome re-lays out only that one path each frame (about 0.1 ms); the word and the page around it never move. Measured in Chrome on this page: a steady 60 frames a second while hovering, and the loop stops once the edge is home.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest">Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous in the row">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next in the row">›</button>
+</dialog>
+
+<script src="buttons.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light" />
+    <!-- PWA shell head (after opencostsplit/index.html). Placeholders filled from app.config.ts by vite.config.ts. -->
+    <!-- The page's colour before anything has loaded: true white, in dark mode too (the app is light only). -->
+    <style>
+      html { background: %THEME_LIGHT%; }
+      @media (prefers-color-scheme: dark) { html { background: %THEME_DARK%; } }
+    </style>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="%THEME_LIGHT%" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="%THEME_DARK%" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Installed on iOS the page reaches under the status bar (handbook pwa/ios-standalone.md). -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- Before iOS 26 a translucent bar always has white text, unreadable on a white page: keep the system's own there. -->
+    <script>
+      if (!CSS.supports("anchor-name: --a")) document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = "default";
+    </script>
+    <meta name="apple-mobile-web-app-title" content="%APP_NAME%" />
+    <meta name="application-name" content="%APP_NAME%" />
+    <meta name="description" content="%APP_DESCRIPTION%" />
+    <!-- Invite links carry a token: don't send the address anywhere, and keep it out of search. -->
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon-64.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Link previews: the same for every address, invite links included. Nothing about a mix is in them. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%APP_NAME%" />
+    <meta property="og:title" content="%APP_NAME%" />
+    <meta property="og:description" content="%APP_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%OG_IMAGE%" />
+    <meta property="og:image:type" content="%OG_IMAGE_TYPE%" />
+    <meta property="og:image:width" content="%OG_IMAGE_WIDTH%" />
+    <meta property="og:image:height" content="%OG_IMAGE_HEIGHT%" />
+    <meta property="og:image:alt" content="%OG_IMAGE_ALT%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="%OG_IMAGE_ALT%" />
+    <title>Memory Mix</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

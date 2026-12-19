@@ -1,0 +1,242 @@
+/*
+ * The show (docs/mockups/round-2.html). No interface around the pictures: true white, ink, Cooper, and one flat
+ * splot of colour per person. No shadows, gradients, blur, scrims, cards, pills, borders, progress or captions on
+ * photos. Sizes are design pixels on a 1920 x 1080 stage times `--u` (src/show/plan.ts), set on the root; the
+ * show's own moves are made in src/show/*.tsx as plain animations of transform and opacity.
+ *
+ * This file stands alone: /demo/show and the app both load it, and the show carries what it needs.
+ */
+.show-root {
+  --show-ink: #201d1d;
+  --show-quiet: #6e6b6b;
+  --u: 1px;
+  /* The maps' names (src/map/detail.ts): ink on a white halo, countries quieter. */
+  --globe-label: var(--show-ink);
+  --globe-label-halo: #fff;
+  --globe-label-country: var(--show-quiet);
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: #fff;
+  color: var(--show-ink);
+  color-scheme: light;
+  font-family: "Cooper", "Cooper Fallback", Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  z-index: 1000;
+}
+.show-root :is(h1, h2, p) { margin: 0; }
+.show-root :is(img, video) { -webkit-touch-callout: none; }
+.show-rest, .show-rest * { cursor: none; }
+.show-big, .show-big * { cursor: none !important; }
+
+.show-stage { position: absolute; inset: 0; }
+.show-layer { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.show-layer.show-leaving { pointer-events: none; }
+
+/* ---- A person ---- */
+.show-person { position: relative; display: grid; place-items: center; flex: none; font-weight: 600; text-align: center; }
+.show-person > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Their picture on their colour, turned a little: an uneven rim. */
+.show-person > .show-rim { transform: scale(1.12) rotate(38deg); }
+.show-person-name { position: relative; max-width: 76%; line-height: 1.02; overflow-wrap: anywhere; text-wrap: balance; }
+.show-blob, .show-cut { display: block; width: 100%; height: 100%; overflow: visible; }
+/* A big splot's outline moves a little the whole time: a slow turn and a breath (docs/mockups/final.css, wob). */
+.show-sway { rotate: 38deg; animation: show-sway 5s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+@keyframes show-sway { from { rotate: 32deg; scale: 1.02 0.985; } to { rotate: 44deg; scale: 0.985 1.02; } }
+
+/* ---- A photo ---- */
+.show-photo { position: absolute; inset: 0; background: #fff; }
+.show-photo.show-night { background: #000; }
+.show-shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.show-media { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.show-full { animation: show-fade 300ms ease-out both; }
+.show-video { opacity: 0; transition: opacity 300ms ease-out; }
+.show-video.show-ready { opacity: 1; }
+@keyframes show-fade { from { opacity: 0; } }
+.show-mark { position: absolute; }
+
+/* The words beside a photo that has just come in: from the bottom up, the person, the place, the title, the
+   day, a map. Everything in it scales with --k, which shrinks until it fits (src/show/Photo.tsx). */
+/* The white part: one sheet. Beside a photo that fills, the left of the screen (pushed out by the photo); under a
+   photo shown whole, the whole screen (it goes in one step, everything on it with it). */
+.show-sheet { position: absolute; left: 0; top: 0; bottom: 0; background: #fff; color: var(--show-ink); }
+.show-sheet-whole { right: 0; }
+.show-words { --k: 1; position: absolute; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
+.show-words-text { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
+.show-map-room { position: relative; flex: none; margin-bottom: calc(var(--k) * 44 * var(--u)); }
+.show-map { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--k)); }
+.spot-map { position: relative; overflow: hidden; }
+/* The place's own name at its mark: the place line's italic, ink on a white halo like the towns' names. */
+.spot-place { font-style: italic; color: var(--show-ink); -webkit-text-stroke: 0.3em #fff; paint-order: stroke fill; }
+.show-chapter { font-style: italic; font-size: calc(var(--k) * 34 * var(--u)); line-height: 1.2; color: var(--show-quiet); margin-bottom: calc(var(--k) * 14 * var(--u)) !important; }
+.show-title { font-weight: 600; line-height: 1.05; letter-spacing: -0.005em; overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
+.show-place { font-style: italic; line-height: 1.18; margin-top: calc(var(--k) * 12 * var(--u)) !important; overflow-wrap: anywhere; text-wrap: balance; max-width: 100%; }
+.show-who { display: flex; align-items: center; flex: none; margin-top: calc(var(--k) * 44 * var(--u)) !important; font-weight: 600; line-height: 1.05; overflow-wrap: anywhere; }
+.show-words-low .show-map-room { margin-bottom: calc(var(--k) * 30 * var(--u)); }
+
+/* ---- The opening ---- */
+.show-opening { position: absolute; inset: 0; background: #fff; }
+.show-op-title {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: calc(var(--fit, 1) * var(--fs));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transform-origin: 50% 50%;
+}
+.show-op-blob, .show-op-pic, .show-op-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.show-op-blob, .show-op-pic { will-change: transform; }
+.show-op-in { font-weight: 600; line-height: 1.02; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.show-op-out { position: absolute; font-weight: 600; line-height: 1.08; text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
+.show-op-greeting {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  font-weight: 600;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.show-op-right { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; }
+.show-op-right-mid { justify-content: safe center; }
+.show-op-name { font-weight: 600; line-height: 1; letter-spacing: -0.01em; overflow-wrap: anywhere; word-break: keep-all; text-wrap: balance; }
+.show-op-count { margin-top: calc(26 * var(--u)) !important; font-style: italic; line-height: 1.1; color: var(--show-quiet); }
+
+/* ---- Watching on the device itself: plain icons and words on the picture's corners, after a tap ---- */
+.show-controls { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: #fff; mix-blend-mode: difference; transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+/* Put away by a press (click, tap, key): gone at once, the step is what moves. After a rest they fade. */
+.show-root[data-snap] .show-controls { transition: none; }
+.show-rest .show-controls { opacity: 0; }
+.show-controls button { pointer-events: auto; }
+.show-rest .show-controls button { pointer-events: none; }
+.show-icon { display: inline-grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.show-icon svg { display: block; }
+.show-icon:focus-visible, .show-order-opt:focus-visible, .show-grid-item:focus-visible, .show-tile:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.show-close { position: absolute; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); }
+.show-controls-right { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); display: flex; gap: 4px; }
+/* Bottom right: the person who added a photo is at the bottom left. */
+.show-order { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: flex; gap: 22px; }
+.show-order-opt { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; opacity: 0.6; cursor: pointer; }
+.show-order-opt.show-on { opacity: 1; text-decoration: none; }
+.show-note { position: absolute; left: 50%; translate: -50% 0; z-index: 5; max-width: calc(100% - 140px); color: #fff; mix-blend-mode: difference; font-size: 18px; font-style: italic; line-height: 1.2; text-align: center; pointer-events: none; }
+.show-controls .show-note { top: max(20px, env(safe-area-inset-top)); }
+.show-with { top: max(20px, env(safe-area-inset-top)); }
+.show-tap-sound { bottom: max(24px, env(safe-area-inset-bottom)); font-size: max(18px, calc(28 * var(--u))); }
+
+/* ---- All the photos, picked from ---- */
+.show-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  align-content: start;
+  gap: 4px;
+  padding: max(64px, calc(env(safe-area-inset-top) + 56px)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  animation: show-fade 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.show-root[data-input="key"] .show-grid { animation: none; }
+.show-grid-item { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: #f3f2f2; cursor: pointer; }
+.show-grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.show-grid-item.show-current { outline: 3px solid var(--show-ink); outline-offset: 2px; }
+.show-grid-close { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); z-index: 1; }
+
+/* ---- The end: every photo, where it happened, the end card ---- */
+.show-closing { position: absolute; inset: 0; background: #fff; }
+.show-tiles { position: absolute; inset: calc(48 * var(--u)); }
+.show-tile { position: absolute; padding: 0; border: 0; background: #f3f2f2; overflow: hidden; cursor: pointer; animation: show-tile 500ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.show-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes show-tile { from { opacity: 0; transform: scale(0.94); } }
+.show-where {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  padding: max(calc(56 * var(--u)), 60px) calc(64 * var(--u)) calc(56 * var(--u));
+}
+.show-where-title { font-size: calc(72 * var(--u)); font-weight: 600; line-height: 1.05; text-align: center; }
+.show-worldmap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: block;
+  --globe-sea: #fff;
+  --globe-land: rgb(219 218 218);
+  --globe-coast: rgb(219 218 218);
+  --globe-line: transparent;
+  --globe-border: #fff;
+  --globe-dot-ring: #fff;
+  --globe-dot: #201d1d;
+  --globe-dot-quiet: #6e6b6b;
+  --label-halo: #fff;
+  --label-text: #201d1d;
+}
+.show-where-route { font-size: calc(36 * var(--u)); font-style: italic; color: var(--show-quiet); }
+.show-where-faces { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(14 * var(--u)) calc(36 * var(--u)); margin: 0; padding: 0; list-style: none; font-size: calc(32 * var(--u)); font-weight: 600; line-height: 1.1; max-width: 100%; }
+.show-where-faces li { display: flex; align-items: center; gap: calc(12 * var(--u)); min-width: 0; overflow-wrap: anywhere; }
+.show-where-n { font-weight: 400; font-style: italic; color: var(--show-quiet); }
+.show-where-many .show-where-faces { font-size: calc(26 * var(--u)); }
+.show-where-crowd .show-where-faces { font-size: calc(20 * var(--u)); gap: calc(8 * var(--u)) calc(22 * var(--u)); }
+.show-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28 * var(--u));
+  padding: max(24px, calc(96 * var(--u)));
+  text-align: center;
+  background: #fff;
+}
+.show-card-title { font-size: max(40px, calc(140 * var(--u))); font-weight: 600; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
+.show-card-line { font-size: max(18px, calc(40 * var(--u))); line-height: 1.3; text-wrap: balance; }
+.show-card-actions { display: flex; align-items: center; justify-content: center; gap: 32px; margin-top: 12px; }
+
+/* ---- The remote: the phone app's language ---- */
+.show-remote {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: max(8px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  touch-action: manipulation;
+}
+.show-remote-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0 -10px; }
+.show-remote-on { font-size: 17px; font-style: italic; color: var(--show-quiet); }
+.show-remote-top .word { font-size: 17px; padding: 0 10px; }
+.show-remote-now { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.show-remote-pic { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.show-remote-pic img, .show-remote-wait { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+.show-remote-wait { width: 70%; background: #f3f2f2; }
+.show-remote-people { flex-wrap: wrap; align-content: center; gap: 10px; }
+.show-remote-title { font-size: 24px; font-weight: 600; line-height: 1.15; text-align: center; text-wrap: balance; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.show-remote-meta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 26px; font-size: 17px; line-height: 1.2; }
+.show-remote-meta .show-person-name { display: none; }
+.show-remote-next { font-size: 16px; font-style: italic; color: var(--show-quiet); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.show-remote-words { display: flex; justify-content: space-between; gap: 12px; }
+.show-remote-words .word { font-size: 19px; }
+.show-remote-settings { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.show-remote-settings .show-order { position: static; }
+.show-remote-settings :is(.show-order-opt, .word) { font-size: 17px; }
+.show-remote .show-grid { position: fixed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .show-sway { animation: none; }
+  .show-tile, .show-grid, .show-full { animation: none; }
+}

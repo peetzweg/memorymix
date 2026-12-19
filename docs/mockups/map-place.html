@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The place, the map and the dot</title>
+<!-- mock.css is the design (Cooper, the colours); review.css and review.js are only this comparison sheet.
+     Every picture is a screenshot of the real show (src/show/demo.html?data=places&maps=…, the options switch of
+     src/show/mapOptions.ts), at 1920 x 1080 and device scale 1 unless it says otherwise, frozen 7.5 s after the photo
+     came in: the map at rest with its names, just before the photo takes the screen. The A and B pictures show the
+     left part of the screen (the words column and the edge of the photo). -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="review.css">
+<style>
+  .mp-grid { display: grid; grid-template-columns: 170px repeat(var(--mp-cols, 4), minmax(0, 300px)); gap: 14px 14px; align-items: start; }
+  .mp-grid.mp-3 { --mp-cols: 3; }
+  .mp-grid.mp-2 { --mp-cols: 2; grid-template-columns: 170px repeat(2, minmax(0, 320px)); }
+  .mp-grid.mp-5 { grid-template-columns: repeat(5, minmax(0, 260px)); }
+  .mp-row-h { font-size: 13.5px; color: #5e5955; padding-top: 6px; }
+  .mp-row-h b { display: block; color: #201D1D; font-size: 15px; margin-bottom: 4px; }
+  .mp-shot { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid #e8e4df; background: #fff; }
+  .mp-text { margin: 6px 0 0; font-size: 13.5px; color: #5e5955; }
+  .mp-opt .r-tag { flex-wrap: wrap; }
+  .mp-opt .r-sug { flex-basis: 100%; margin-left: 0; }
+  .mp-opt.is-picked { outline: 3px solid #201D1D; outline-offset: 6px; border-radius: 6px; }
+  .mp-wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr)); gap: 18px; max-width: 1900px; }
+  .mp-wide figure, .mp-q figure { margin: 0; }
+  .mp-wide figcaption, .mp-q figcaption, .mp-grid figcaption { margin-top: 6px; font-size: 13.5px; color: #5e5955; }
+  .mp-q { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .mp-q img { width: 480px; height: auto; display: block; border: 1px solid #e8e4df; }
+  .mp-q .mp-up img { width: 270px; }
+  @media (max-width: 900px) { .mp-grid, .mp-grid.mp-3, .mp-grid.mp-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mp-row-h { grid-column: 1 / -1; } }
+</style>
+</head>
+<body class="mock" data-sheet="map-place">
+
+<header class="r-top">
+  <h1>The place, the map and the dot</h1>
+  <p>You said the names on the maps must be read from the couch, that the map and the place’s name are far apart, and that the dot on the place map says nothing about what it marks. The names are now couch-sized on both maps (that is not a question; see the last two sections). Three questions are left, each with a code per answer. Every picture is a screenshot of the real show, with the same photos in every option.</p>
+  <ul>
+    <li><b>A</b> where the map sits and how it is tied to the place. <b>B</b> how the dot is marked. <b>C</b> how close the map ends.</li>
+    <li><b>Click a code</b> to pick it, or write the codes in the chat: “A4, B3, C1”. Click a picture to see the whole screen where there is one.</li>
+    <li>In the show now: <b>A4, B3, C1</b>. The others can be seen on the demo page with <code>?data=places&amp;maps=A2,B0,C2</code>; that switch goes once you have chosen.</li>
+  </ul>
+  <ul class="r-jump">
+    <li><a href="#a">A: where the map sits</a></li>
+    <li><a href="#b">B: the dot</a></li>
+    <li><a href="#c">C: how close</a></li>
+    <li><a href="#phone">On a phone</a></li>
+    <li><a href="#zoom">The zoom</a></li>
+    <li><a href="#closing">The closing map</a></li>
+  </ul>
+  <div class="r-settled">
+    <h2>Why A4, B3, C1</h2>
+    <ul>
+      <li><b>A4</b>: the map takes the place line’s spot, right under the title, as you suggested, and the place’s name is written on the map at the mark, so the map and its name are one thing and the name is not said twice. Title, map, person read as one block at the bottom, like every other photo’s words. A3 is the same map on top: it works, but leaves a gap between the map and the title it belongs to.</li>
+      <li><b>B3</b>: a plain ink “here” mark with a white rim (a bigger sibling of the towns’ marks) and the place’s name beside it. In the person’s colour the dot read as a person, right above that person’s own splot, and the light colours (Chiara’s yellow, Christopher’s pink) nearly vanish on the grey land. Without the name (B2) the mark is clear but the place line has to come back.</li>
+      <li><b>C1</b>: 300 km for every place. The rule (C2: as close as 200 km, wider until two towns of 50,000 people are in view) gives Lisbon the close view, but there the names are suburbs and a “Monsanto” nobody knows, where 300 km names Leiria, Setúbal and Beja; Zermatt gets Bern and Lausanne instead of Geneva and Milan. Lampedusa and Tofino are a little better at 360 km, but not enough to carry the rule.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="r-sec" id="a">
+  <div class="r-head"><span class="r-num">A</span><div><h2>Where the map sits, and how it is tied to the place</h2><p>Each with its own dot as described; the dot itself is question B. The marks are the person’s colour here so that only the arrangement differs.</p></div></div>
+  <div class="mp-grid">
+    <div></div>
+    <article class="r-cell mp-opt" data-code="A1" data-one="A" data-title="A1: As before, the mark labelled">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A1">A1</button><span class="r-name">As before, the mark labelled</span></div>
+      <p class="mp-text">Map on top, title and place at the bottom; the place’s name also at the person’s dot. The name is said twice.</p>
+    </article>
+    <article class="r-cell mp-opt" data-code="A2" data-one="A" data-title="A2: Your idea: the map under the place">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A2">A2</button><span class="r-name">Your idea: the map under the place</span></div>
+      <p class="mp-text">Title, the place line, the map right below it, the person. The dot as before (the person’s colour, no name).</p>
+    </article>
+    <article class="r-cell mp-opt" data-code="A3" data-one="A" data-title="A3: The map is the place line, on top">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A3">A3</button><span class="r-name">The map is the place line, on top</span></div>
+      <p class="mp-text">The place’s name written on the map at the dot, in the place line’s italic; no place line. Too long: on the map’s edge, below it.</p>
+    </article>
+    <article class="r-cell mp-opt" data-code="A4" data-one="A" data-sug data-title="A4: The map is the place line, in its place">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A4">A4</button><span class="r-name">The map is the place line, in its place</span><span class="r-sug">recommended, in the show now</span></div>
+      <p class="mp-text">Title, then the map with the place’s name on it, then the person: A3’s map in A2’s spot. Too long: on the map’s edge, below it.</p>
+    </article>
+    <div class="mp-row-h"><b>“First pastéis”, Lisbon</b>A short title and a short place; fills the screen (4:3).</div>
+    <img class="mp-shot" src="map-place/a1b1-lisbon.jpg" alt="A1, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-lisbon.jpg" alt="A2, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-lisbon.jpg" alt="A3, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-lisbon.jpg" alt="A4, “First pastéis”, Lisbon" loading="lazy">
+    <div class="mp-row-h"><b>A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”</b>Too long to sit on the map at couch size.</div>
+    <img class="mp-shot" src="map-place/a1b1-marinha.jpg" alt="A1, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-marinha.jpg" alt="A2, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-marinha.jpg" alt="A3, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-marinha.jpg" alt="A4, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <div class="mp-row-h"><b>No title, “Tofino”</b>Only a place.</div>
+    <img class="mp-shot" src="map-place/a1b1-tofino.jpg" alt="A1, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-tofino.jpg" alt="A2, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-tofino.jpg" alt="A3, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-tofino.jpg" alt="A4, No title, “Tofino”" loading="lazy">
+    <div class="mp-row-h"><b>“Above the clouds”, Zermatt</b>An upright photo: whole on white, the words column is wider.</div>
+    <img class="mp-shot" src="map-place/a1b1-zermatt.jpg" alt="A1, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-zermatt.jpg" alt="A2, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-zermatt.jpg" alt="A3, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-zermatt.jpg" alt="A4, “Above the clouds”, Zermatt" loading="lazy">
+    <div class="mp-row-h"><b>“The whole island from the lighthouse”, Lampedusa</b>A panorama (4:1): whole on white; the column is narrower, the words shrink a step (--k 0.92).</div>
+    <img class="mp-shot" src="map-place/a1b1-lampedusa.jpg" alt="A1, “The whole island from the lighthouse”, Lampedusa" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-lampedusa.jpg" alt="A2, “The whole island from the lighthouse”, Lampedusa" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-lampedusa.jpg" alt="A3, “The whole island from the lighthouse”, Lampedusa" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-lampedusa.jpg" alt="A4, “The whole island from the lighthouse”, Lampedusa" loading="lazy">
+    <div class="mp-row-h"><b>The longest title and place (80 letters each)</b>Everything shrinks to fit (--k 0.92) and the map is smaller.</div>
+    <img class="mp-shot" src="map-place/a1b1-porto.jpg" alt="A1, The longest title and place (80 letters each)" loading="lazy">
+    <img class="mp-shot" src="map-place/a2b0-porto.jpg" alt="A2, The longest title and place (80 letters each)" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b1-porto.jpg" alt="A3, The longest title and place (80 letters each)" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b1-porto.jpg" alt="A4, The longest title and place (80 letters each)" loading="lazy">
+  </div>
+</section>
+<section class="r-sec" id="b">
+  <div class="r-head"><span class="r-num">B</span><div><h2>How the dot is marked</h2><p>Shown on A4 (first four rows) and on A3 (last two). Keeping the person’s colour on the dot confuses more than it helps: with the person’s splot right below the map, it reads as that person, and the light colours are hard to see on the grey land (Tofino, Porto).</p></div></div>
+  <div class="mp-grid mp-3">
+    <div></div>
+    <article class="r-cell mp-opt" data-code="B1" data-one="B" data-title="B1: Their colour and the name">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B1">B1</button><span class="r-name">Their colour and the name</span></div>
+      <p class="mp-text">The person’s splot in their colour, the place’s name beside it.</p>
+    </article>
+    <article class="r-cell mp-opt" data-code="B2" data-one="B" data-title="B2: A plain “here”, no name">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B2">B2</button><span class="r-name">A plain “here”, no name</span></div>
+      <p class="mp-text">An ink splot with a white rim. With no name on the map, the place line stays (above the map in A4).</p>
+    </article>
+    <article class="r-cell mp-opt" data-code="B3" data-one="B" data-sug data-title="B3: A plain “here” and the name">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B3">B3</button><span class="r-name">A plain “here” and the name</span><span class="r-sug">recommended, in the show now</span></div>
+      <p class="mp-text">The ink mark and the place’s name beside it.</p>
+    </article>
+    <div class="mp-row-h"><b>A4 · “First pastéis”, Lisbon</b></div>
+    <img class="mp-shot" src="map-place/a4b1-lisbon.jpg" alt="A4 B1, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b2-lisbon.jpg" alt="A4 B2, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b3-lisbon.jpg" alt="A4 B3, “First pastéis”, Lisbon" loading="lazy">
+    <div class="mp-row-h"><b>A4 · No title, “Tofino”</b></div>
+    <img class="mp-shot" src="map-place/a4b1-tofino.jpg" alt="A4 B1, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b2-tofino.jpg" alt="A4 B2, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b3-tofino.jpg" alt="A4 B3, No title, “Tofino”" loading="lazy">
+    <div class="mp-row-h"><b>A4 · “Above the clouds”, Zermatt</b></div>
+    <img class="mp-shot" src="map-place/a4b1-zermatt.jpg" alt="A4 B1, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b2-zermatt.jpg" alt="A4 B2, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b3-zermatt.jpg" alt="A4 B3, “Above the clouds”, Zermatt" loading="lazy">
+    <div class="mp-row-h"><b>A4 · The longest title and place (80 letters each)</b></div>
+    <img class="mp-shot" src="map-place/a4b1-porto.jpg" alt="A4 B1, The longest title and place (80 letters each)" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b2-porto.jpg" alt="A4 B2, The longest title and place (80 letters each)" loading="lazy">
+    <img class="mp-shot" src="map-place/a4b3-porto.jpg" alt="A4 B3, The longest title and place (80 letters each)" loading="lazy">
+    <div class="mp-row-h"><b>A3 · “First pastéis”, Lisbon</b></div>
+    <img class="mp-shot" src="map-place/a3b1-lisbon.jpg" alt="A3 B1, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b2-lisbon.jpg" alt="A3 B2, “First pastéis”, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b3-lisbon.jpg" alt="A3 B3, “First pastéis”, Lisbon" loading="lazy">
+    <div class="mp-row-h"><b>A3 · No title, “Tofino”</b></div>
+    <img class="mp-shot" src="map-place/a3b1-tofino.jpg" alt="A3 B1, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b2-tofino.jpg" alt="A3 B2, No title, “Tofino”" loading="lazy">
+    <img class="mp-shot" src="map-place/a3b3-tofino.jpg" alt="A3 B3, No title, “Tofino”" loading="lazy">
+  </div>
+</section>
+<section class="r-sec" id="c">
+  <div class="r-head"><span class="r-num">C</span><div><h2>How close the map ends</h2><p>The five places of the first round, at rest, in A4 and B3, at device scale 2. C2 chooses per place: 200 km across, wider (250, 300, then 360 km, the widest that keeps the finest coast) until two towns of 50,000 people or more are in view, a city and its suburbs counting once and the city the photo is in counting too.</p></div></div>
+  <div class="mp-grid mp-5" style="grid-template-columns: 170px repeat(5, minmax(0, 240px));">
+    <div></div>
+    <div class="mp-row-h"><b>Lisbon</b>C2 picks 200 km</div>
+    <div class="mp-row-h"><b>Tofino</b>C2 picks 360 km</div>
+    <div class="mp-row-h"><b>Zermatt</b>C2 picks 250 km</div>
+    <div class="mp-row-h"><b>Lampedusa</b>C2 picks 360 km</div>
+    <div class="mp-row-h"><b>Yulara</b>C2 picks 360 km</div>
+    <article class="r-cell mp-opt mp-row-h" data-code="C1" data-one="C" data-sug data-title="C1: 300 km for every place">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C1">C1</button><span class="r-name">300 km for every place</span><span class="r-sug">recommended, in the show now</span></div>
+      <p class="mp-text">As before.</p>
+    </article>
+    <img class="mp-shot" src="map-place/c1-lisbon.jpg" alt="C1, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/c1-tofino.jpg" alt="C1, Tofino" loading="lazy">
+    <img class="mp-shot" src="map-place/c1-zermatt.jpg" alt="C1, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/c1-lampedusa.jpg" alt="C1, Lampedusa" loading="lazy">
+    <img class="mp-shot" src="map-place/c1-yulara.jpg" alt="C1, Yulara" loading="lazy">
+    <article class="r-cell mp-opt mp-row-h" data-code="C2" data-one="C" data-title="C2: Chosen per place">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C2">C2</button><span class="r-name">Chosen per place</span></div>
+      <p class="mp-text">As close as 200 km, wider until two known towns are in view.</p>
+    </article>
+    <img class="mp-shot" src="map-place/c2-lisbon.jpg" alt="C2, Lisbon" loading="lazy">
+    <img class="mp-shot" src="map-place/c2-tofino.jpg" alt="C2, Tofino" loading="lazy">
+    <img class="mp-shot" src="map-place/c2-zermatt.jpg" alt="C2, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/c2-lampedusa.jpg" alt="C2, Lampedusa" loading="lazy">
+    <img class="mp-shot" src="map-place/c2-yulara.jpg" alt="C2, Yulara" loading="lazy">
+  </div>
+</section>
+<section class="r-sec" id="phone">
+  <div class="r-head"><span class="r-num">→</span><div><h2>On an upright phone</h2><p>390 x 844, device scale 2, the words under the photo (the lower half of the screen shown). The names never go under 13 px there, the place’s name under 16 px. A4 is shown with B3, as it is in the show; the others with their dot from A.</p></div></div>
+  <div class="mp-grid">
+    <div></div>
+    <div class="mp-row-h"><b>A1</b>As before, the mark labelled</div>
+    <div class="mp-row-h"><b>A2</b>Your idea: the map under the place</div>
+    <div class="mp-row-h"><b>A3</b>The map is the place line, on top</div>
+    <div class="mp-row-h"><b>A4</b>The map is the place line, in its place</div>
+    <div class="mp-row-h"><b>“First pastéis”, Lisbon</b></div>
+    <a href="map-place/phone-full-a1b1.jpg" target="_blank"><img class="mp-shot" src="map-place/phone-a1b1-lisbon.jpg" alt="A1 on a phone, “First pastéis”, Lisbon" loading="lazy"></a>
+    <a href="map-place/phone-full-a2b0.jpg" target="_blank"><img class="mp-shot" src="map-place/phone-a2b0-lisbon.jpg" alt="A2 on a phone, “First pastéis”, Lisbon" loading="lazy"></a>
+    <a href="map-place/phone-full-a3b1.jpg" target="_blank"><img class="mp-shot" src="map-place/phone-a3b1-lisbon.jpg" alt="A3 on a phone, “First pastéis”, Lisbon" loading="lazy"></a>
+    <a href="map-place/phone-full-a4b3.jpg" target="_blank"><img class="mp-shot" src="map-place/phone-a4b3-lisbon.jpg" alt="A4 on a phone, “First pastéis”, Lisbon" loading="lazy"></a>
+    <div class="mp-row-h"><b>A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”</b></div>
+    <img class="mp-shot" src="map-place/phone-a1b1-marinha.jpg" alt="A1 on a phone, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a2b0-marinha.jpg" alt="A2 on a phone, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a3b1-marinha.jpg" alt="A3 on a phone, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a4b3-marinha.jpg" alt="A4 on a phone, A long title, “Praia da Marinha, Lagoa, Algarve, Portugal”" loading="lazy">
+    <div class="mp-row-h"><b>“Above the clouds”, Zermatt</b></div>
+    <img class="mp-shot" src="map-place/phone-a1b1-zermatt.jpg" alt="A1 on a phone, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a2b0-zermatt.jpg" alt="A2 on a phone, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a3b1-zermatt.jpg" alt="A3 on a phone, “Above the clouds”, Zermatt" loading="lazy">
+    <img class="mp-shot" src="map-place/phone-a4b3-zermatt.jpg" alt="A4 on a phone, “Above the clouds”, Zermatt" loading="lazy">
+  </div>
+</section>
+<section class="r-sec" id="zoom">
+  <div class="r-head"><span class="r-num">→</span><div><h2>The zoom, as it is in the show now</h2><p>A4, B3, C1, Lisbon. The place’s name is there from the first frame, so the wide view already says where in the world; the towns’ names fade in only once the map has settled. Then at device scale 2, the hard ones.</p></div></div>
+  <div class="mp-grid" style="grid-template-columns: repeat(4, minmax(0, 280px));">
+    <figure><img class="mp-shot" src="map-place/zoom-1300.jpg" alt="The wide view" loading="lazy"><figcaption>0.5 s after arriving: 4,500 km across</figcaption></figure>
+    <figure><img class="mp-shot" src="map-place/zoom-4000.jpg" alt="During the zoom" loading="lazy"><figcaption>1.7 s into the zoom</figcaption></figure>
+    <figure><img class="mp-shot" src="map-place/zoom-5300.jpg" alt="Nearly there" loading="lazy"><figcaption>3 s into the zoom: still no town names</figcaption></figure>
+    <figure><img class="mp-shot" src="map-place/zoom-7500.jpg" alt="At rest" loading="lazy"><figcaption>At rest, the towns’ names in</figcaption></figure>
+  </div>
+  <div class="mp-grid" style="grid-template-columns: repeat(3, minmax(0, 300px)); margin-top: 20px;">
+    <figure><a href="map-place/full-lisbon.jpg" target="_blank"><img class="mp-shot" src="map-place/x2-lisbon.jpg" alt="Lisbon at device scale 2" loading="lazy"></a><figcaption>Device scale 2 (click: the whole screen at scale 1)</figcaption></figure>
+    <figure><a href="map-place/full-marinha.jpg" target="_blank"><img class="mp-shot" src="map-place/x2-marinha.jpg" alt="The long place at device scale 2" loading="lazy"></a><figcaption>The long place: the map’s caption</figcaption></figure>
+    <figure><img class="mp-shot" src="map-place/x2-porto.jpg" alt="The longest at device scale 2" loading="lazy"><figcaption>The longest: shrunk to fit, still in order</figcaption></figure>
+  </div>
+</section>
+<section class="r-sec" id="closing">
+  <div class="r-head"><span class="r-num">→</span><div><h2>The closing map, from the couch</h2><p>Not a question: what the show does now. At 1080p town names are 30 px and country names 36 px (they were about 18 and 22), each person’s dot about 24 px across (was about 17), so it stays clearly bigger than a town’s mark. Bigger names mean fewer: first the places themselves, each by the town a person would name, beside its dots (they used to be left out, because their names would have covered the dots, so the map named suburbs and cities nobody went to); then a few big towns only while there are fewer than three names; then the countries. Each picture is shown here at a quarter of its size, as a check from the couch: every name still reads. Click for the full size.</p></div></div>
+  <div class="mp-q">
+    <figure><a href="map-place/closing-lisbon.jpg" target="_blank"><img src="map-place/closing-lisbon.jpg" alt="The closing map: Around one city" loading="lazy"></a><figcaption>Around one city, 1920 x 1080 at a quarter</figcaption></figure>
+    <figure><a href="map-place/closing-portugal.jpg" target="_blank"><img src="map-place/closing-portugal.jpg" alt="The closing map: A country" loading="lazy"></a><figcaption>A country, 1920 x 1080 at a quarter</figcaption></figure>
+    <figure><a href="map-place/closing-europe.jpg" target="_blank"><img src="map-place/closing-europe.jpg" alt="The closing map: Europe" loading="lazy"></a><figcaption>Europe, 1920 x 1080 at a quarter</figcaption></figure>
+    <figure><a href="map-place/closing-pacific.jpg" target="_blank"><img src="map-place/closing-pacific.jpg" alt="The closing map: Both sides of the Pacific" loading="lazy"></a><figcaption>Both sides of the Pacific, 1920 x 1080 at a quarter</figcaption></figure>
+    <figure><a href="map-place/closing-one.jpg" target="_blank"><img src="map-place/closing-one.jpg" alt="The closing map: One place" loading="lazy"></a><figcaption>One place, 1920 x 1080 at a quarter</figcaption></figure>
+    <figure class="mp-up"><a href="map-place/closing-up-europe.jpg" target="_blank"><img src="map-place/closing-up-europe.jpg" alt="The closing map upright: Europe" loading="lazy"></a><figcaption>Europe, upright 1080 x 1920, at a quarter</figcaption></figure>
+    <figure class="mp-up"><a href="map-place/closing-up-pacific.jpg" target="_blank"><img src="map-place/closing-up-pacific.jpg" alt="The closing map upright: Both sides of the Pacific" loading="lazy"></a><figcaption>Both sides of the Pacific, upright 1080 x 1920, at a quarter</figcaption></figure>
+    <figure class="mp-up"><a href="map-place/closing-up-portugal.jpg" target="_blank"><img src="map-place/closing-up-portugal.jpg" alt="The closing map upright: A country" loading="lazy"></a><figcaption>A country, upright 1080 x 1920, at a quarter</figcaption></figure>
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest">Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous in the row">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next in the row">›</button>
+</dialog>
+
+<script src="review.js"></script>
+</body>
+</html>

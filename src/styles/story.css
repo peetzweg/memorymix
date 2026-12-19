@@ -1,0 +1,120 @@
+/*
+ * The story before joining (src/app/Story.tsx). True white, ink, Cooper; colour only for people. Everything that
+ * moves is CSS: under reduced motion nothing animates, and the base styles are each picture's resting state.
+ * `.paused` (a hold, a hidden tab) stops every animation in it at once, the segment's fill with them.
+ */
+.story {
+  /* Leaving: things that go accelerate away (handbook, courses/whimsical-animations.md); only in the pictures. */
+  --st-ease-away: cubic-bezier(0.55, 0, 1, 0.45);
+  --st-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --st-empty: #f3f2f2;
+  /* A photo face down: a blank tile, a shade darker than an empty place so it reads on white. */
+  --st-back: #dedbdb;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #fff;
+  color: var(--ink);
+  height: var(--app-height, 100dvh);
+  overflow: hidden;
+  /* A press is a pause or a tap, never a selection, a callout or a scroll. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+.story.paused *, .story.paused *::before, .story.paused *::after { animation-play-state: paused !important; }
+.story-col {
+  height: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 10px) max(env(safe-area-inset-right), var(--gutter)) calc(env(safe-area-inset-bottom) + 12px) max(env(safe-area-inset-left), var(--gutter));
+  container-type: inline-size;
+}
+@media (max-width: 359px) { .story-col { --gutter: 18px; } }
+
+/* One segment a card: done ones full, the current one filling (linear: time passes linearly). */
+/* The chrome comes back quickly on release and steps aside more slowly while a hold settles in (asymmetric). */
+.story-top { flex: none; transition: opacity 140ms var(--ease-out); }
+.story-segs { display: flex; gap: 4px; padding-top: 6px; }
+.story-seg { flex: 1; height: 3px; border-radius: 2px; background: #e4e2e2; overflow: hidden; }
+.story-seg i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.story-seg.past i, .story-seg.on i { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-seg.on i { animation: story-fill var(--ms, 5000ms) linear both; }
+}
+@keyframes story-fill { from { transform: scaleX(0); } to { transform: none; } }
+.story-bar { display: flex; justify-content: flex-end; min-height: 44px; margin-right: -2px; }
+.story-skip { font-size: 18px; }
+/* A word answers the moment it is pressed, as the app's links do. */
+.story .word { transition: opacity 140ms var(--ease-out); }
+.story .word:active { opacity: 0.55; transition-duration: 60ms; }
+/* Holding clears the way to look, as on Instagram; the segments and Skip come back on release. */
+.story.holding .story-top, .story.holding .story-foot { opacity: 0; transition-duration: 200ms; }
+
+.story-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Three lines kept for every sentence, so a picture stays where it was from card to card (the TV on 4 and 5). */
+.story-say { flex: none; margin-top: 6px; min-height: 3.45em; font-size: clamp(25px, 8.2cqw, 34px); line-height: 1.15; font-weight: 400; text-wrap: pretty; letter-spacing: -0.005em; }
+.story-say b { font-weight: 600; }
+.story-pic { flex: 1; min-height: 0; padding-top: clamp(14px, 5cqw, 32px); container-type: size; display: grid; place-items: center; }
+.story-stage { position: relative; width: min(100cqw, calc(100cqh / var(--ar, 1)), 420px); aspect-ratio: 1 / var(--ar, 1); container-type: inline-size; }
+.story-foot { flex: none; min-height: 44px; display: flex; justify-content: flex-end; align-items: center; transition: opacity 140ms var(--ease-out); }
+.story-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- The pictures: every length a share of the stage's width (cqw) ---- */
+.st-shape { position: absolute; display: grid; place-items: center; }
+.st-shape > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-in { position: relative; max-width: 74%; text-align: center; font-weight: 600; line-height: 1.04; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.st-name { display: block; }
+.st-place, .st-card, .st-tv-person { position: absolute; aspect-ratio: 1; }
+.st-place > .st-shape, .st-card > .st-shape, .st-tv-person > .st-shape { left: 0; top: 0; width: 100%; }
+
+/* 3: the others' photos lie face down. */
+.st-flip .st-face { opacity: 0; }
+
+/* 4 and 5: the TV. */
+.st-tv { position: absolute; }
+.st-tv-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ink); overflow: visible; }
+.st-tv-foot { position: absolute; fill: var(--ink); }
+.st-screen { position: absolute; left: 2.6cqw; top: 2.6cqw; right: 2.6cqw; bottom: 2.6cqw; overflow: hidden; border-radius: 10cqw / 8cqw; }
+.st-tv-title { position: absolute; left: 8%; right: 8%; top: 9%; text-align: center; font-weight: 600; font-size: 6cqw; line-height: 1.05; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.st-gone .st-tv-title, .st-gone .st-tv-person { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1: their splot is there; yours comes in from the side to join it. */
+  .st-host { animation: st-pop 600ms var(--ease-out) both; }
+  .st-you-in { animation: st-arrive 1300ms var(--ease-out) 700ms both; }
+  /* 2: a few photos fly from you into your places, one after another. */
+  .st-drop { animation: st-drop 700ms var(--ease-out) both; }
+  /* 3: the others' turn over. */
+  /* Fastest edge-on, as a turning card is: speeding up into the turn, slowing out of it (timing per half in the keyframes). */
+  .st-flip { animation: st-flip 460ms linear both; }
+  .st-flip .st-face { animation: st-face-down 460ms linear both; }
+  /* 4: everyone drifts in and gathers under the name, as the show opens; the splots keep moving in shape. */
+  .st-gather .st-tv-title { animation: st-rise 600ms var(--ease-out) both; }
+  .st-gather .st-tv-person { animation: st-gather 1500ms var(--st-ease-sheet) both; }
+  .st-sway { animation: st-sway 5s ease-in-out infinite alternate; }
+  /* 5: they go, then the name: an empty screen. */
+  .st-gone .st-tv-person { animation: st-go 520ms var(--st-ease-away) both; }
+  .st-gone .st-tv-title { animation: fade-out 600ms var(--st-ease-away) 1600ms both; opacity: 1; }
+}
+@keyframes st-pop { from { opacity: 0; transform: scale(0.9); } }
+@keyframes st-arrive { from { transform: translateX(80cqw) rotate(18deg); } }
+@keyframes st-drop { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.5); } 30% { opacity: 1; } }
+@keyframes st-flip { from { animation-timing-function: var(--st-ease-away); } 50% { transform: scaleX(0); animation-timing-function: var(--ease-out); } }
+@keyframes st-face-down { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes st-rise { from { opacity: 0; transform: translateY(1cqw); } }
+@keyframes st-gather { from { transform: translate(var(--fx), var(--fy)) scale(1.8); } }
+@keyframes st-sway { from { rotate: -7deg; scale: 1.02 0.985; } to { rotate: 7deg; scale: 0.985 1.02; } }
+@keyframes st-go { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.3); } }
+
+/* The join screen, after the story: it comes in instead of being there (and plays the story again from "How it works"). */
+.join-how { align-self: flex-start; flex: none; font-size: 17px; min-height: 40px; margin-top: clamp(0px, 1cqh, 8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .join.after-story { animation: st-join-in 240ms var(--ease-out); }
+}
+@keyframes st-join-in { from { opacity: 0; transform: translateY(8px); } }

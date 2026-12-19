@@ -1,0 +1,10 @@
+# Added to the landing page at memorymix.pages.dev. The app's own addresses go to the app: links made while
+# the app itself was served here (2026-12-13) keep working. The part after # in a link survives a redirect.
+/join/*    https://app.memorymix.pages.dev/join/:splat   302
+/m/*       https://app.memorymix.pages.dev/m/:splat      302
+/tv        https://app.memorymix.pages.dev/tv            302
+/tv/*      https://app.memorymix.pages.dev/tv/:splat     302
+/pair      https://app.memorymix.pages.dev/pair          302
+/pair/*    https://app.memorymix.pages.dev/pair/:splat   302
+/transfer  https://app.memorymix.pages.dev/transfer      302
+/demo/*    https://app.memorymix.pages.dev/demo/:splat   302

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- True white and light only, like the app. -->
+    <meta name="color-scheme" content="light" />
+    <style>html { background: #ffffff; }</style>
+    <meta name="theme-color" content="#ffffff" />
+    <title>%APP_NAME%</title>
+    <meta name="description" content="%APP_DESCRIPTION%" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%APP_NAME%" />
+    <meta property="og:title" content="%APP_NAME%" />
+    <meta property="og:description" content="%APP_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%OG_IMAGE_ALT%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="%OG_IMAGE_ALT%" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <!-- Ko-fi's toast, the cup's wake and the quick trip to Donate. Async: nothing waits for it, and without it every link still works. -->
+    <script type="module" async src="./src/main.ts"></script>
+    <!-- Plausible analytics for the landing page. -->
+    <script defer data-domain="memorymix.pages.dev" src="https://analytics.466920160.xyz/js/script.js"></script>
+  </head>
+  <body>
+    <!--
+      The first screen, like the app's: the name, what it is, the app's mark (the ring of eight, its icon), three plain
+      sentences, and the one ink splot. The page opens as terrazzo; the big chips drift together into the ring and push
+      the rest out of the screen, once (site/art.ts draws it, styles.css times it). Under it, by scrolling, how it
+      goes, with pictures of the app (site/shots/, taken by scripts/site-shots.ts), what it costs and how to donate
+      (Ko-fi), and the action again.
+    -->
+    <main>
+      <p class="brand">%APP_NAME%</p>
+      <div class="middle">
+        <h1>%APP_TAGLINE%</h1>
+        %MARK%
+        <div class="say">
+          <p>Send a link to your family or friends. Each of you picks photos and short videos on your phone.</p>
+          <p>Nobody sees the others’ until you all watch together on the TV.</p>
+          <p>Afterwards, it disappears.</p>
+        </div>
+      </div>
+      <div class="end">
+        <a class="go" href="%APP_URL%">%SPLOT:go%<span>Start a mix</span></a>
+        <p class="aside">Nothing to install. No account.</p>
+      </div>
+      <!-- Last, so on a slow line the words arrive first; it is laid over the first screen and takes no room. -->
+      %SPECKS%
+    </main>
+    <!-- The intro video, peeking into the bottom of the first viewport so it invites a scroll or tap. -->
+    <section class="showcase" aria-label="How %APP_NAME% works">
+      <figure class="wide">
+        <div class="tv video-tv">
+          <video
+            class="intro-video"
+            poster="./media/intro-poster.webp"
+            width="1920"
+            height="1080"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="%APP_NAME% walkthrough video showing the Claus family sharing 12 memories each from their year and watching together on the big screen"
+          >
+            <source src="./media/intro.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>Two minutes, no sound needed — see how a mix comes together.</figcaption>
+      </figure>
+    </section>
+    <!--
+      Ko-fi, as on Open Cost Split's page and opendisplay.app: a slim link right after the video, down to Donate,
+      whose button goes on to Ko-fi. "Donate", not the siblings' "Support": it reads as a one-off gift, not a
+      subscription, and can't be taken for "get help" (the owner, 2026-12-14). The class names stay the siblings'. Narrower screens get a shorter sentence rather than a wrap. src/main.ts copies it
+      into the toast that comes up once it has scrolled away, so the two always match.
+    -->
+    <a class="kofi-pill support-nudge" href="#donate" data-toast="Donate to %APP_NAME% (swipe down or press Escape to hide)">
+      <span class="kofi-pill-text"><span class="kofi-pill-long">Free, and built by one person.</span><span class="kofi-pill-short">Built by one person.</span></span>
+      <span class="kofi-pill-cta">Buy Me a Coffee</span>
+      <span class="kofi-pill-cup kofi-mark">%KOFI_CUP%</span>
+    </a>
+    <!-- What it costs, how to donate, and the action again. -->
+    <div class="more">
+      <!-- What it costs comes from site/costs.ts, so the figures are in one place. -->
+      <section class="part support" id="donate" aria-labelledby="donate-title">
+        <h2 id="donate-title" tabindex="-1">Donate</h2>
+        <p>If %APP_NAME% made for a good evening, consider buying me a coffee.</p>
+        <p>One person builds it and keeps it running. It is not a company.</p>
+        %COSTS%
+        <p>A donation on Ko-fi helps keep it free for everyone, including the people who cannot chip in. Thank you.</p>
+        <a class="support-button" href="%KOFI_URL%"><span>Donate on</span>%KOFI_WORDMARK%</a>
+      </section>
+      <section class="part again">
+        <h2>Make one for the next time you are together</h2>
+        <div class="end">
+          <a class="go" href="%APP_URL%">%SPLOT:go-again%<span>Start a mix</span></a>
+          <p class="aside">Nothing to install. No account.</p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Made by the person behind <a href="%OCS_URL%">Open Cost Split</a>.</p>
+      <p><a href="%KOFI_URL%">Donate on Ko-fi</a>.</p>
+      <p>Place names from <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Map data from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Photos in the video from <a href="https://unsplash.com/license">Unsplash</a>.</p>
+    </footer>
+  </body>
+</html>

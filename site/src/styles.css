@@ -1,0 +1,454 @@
+/*
+ * The landing page, in the app's look (src/styles/app.css): true white, ink, Cooper, flat splots of colour. No
+ * shadows, gradients, blur, cards, badges or decorative borders. One action: the ink splot. The one picture is the
+ * app's mark, the ring of eight, and the one motion is terrazzo gathering into it (site/art.ts). Under the first
+ * screen, pictures of the app, standing still. Light only.
+ * The one exception is Ko-fi's (near the end of this file): a pill after the first screen, edged in a quiet hairline;
+ * its toast and the Support button, edged in ink like the pictures of the phone; and Ko-fi's own marks, the only
+ * colour that isn't the app's.
+ * Everything here works without the page's one script (src/main.ts); it only adds the toast and the cup's motion.
+ */
+/* The app's typeface and its measured fallback, so nothing moves when Cooper arrives. */
+@import "../../src/styles/font.css";
+:root {
+  --bg: #ffffff;
+  --ink: #201d1d;
+  /* Ink at 62 % on white, as a solid colour: 5.1:1. */
+  --quiet: #6e6b6b;
+  --font: "Cooper", "Cooper Fallback", Georgia, serif;
+  --gutter: 24px;
+  /* Ko-fi's pill: a hairline, and the pressed or hovered fill (ink at 10 % and 5 %, as solid colours). */
+  --line: #e9e8e8;
+  --fill: #f4f4f4;
+  /* The curves Ko-fi's toast moves on, Open Cost Split's (its src/styles/tokens.css). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: light;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+/* A trip to #donate (the Ko-fi pill, with or without the script) stops a little short, so the heading's focus ring shows. */
+html { scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 20px/1.35 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, p, ul { margin: 0; }
+a { color: inherit; }
+
+/* ---- One screen ---- */
+main {
+  /* The picture's lengths (site/art.ts): the terrazzo's unit, the ring's size as a part of it, the ring's middle. */
+  --U: calc(min(100vw, 100svh) * 1.2);
+  --k: 0.26;
+  --ry: 40svh;
+  position: relative;
+  /* The terrazzo reaches past the screen's edges: nothing it crosses may scroll the page. */
+  overflow: clip;
+  min-height: 82svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: max(env(safe-area-inset-top), 14px) max(env(safe-area-inset-right), var(--gutter)) 18px max(env(safe-area-inset-left), var(--gutter));
+}
+@media (max-width: 359px) { :root { --gutter: 18px; } }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, 0.052, 0.18, 0.346, 0.521, 0.686, 0.827, 0.938, 1.019, 1.071, 1.099, 1.108, 1.104, 1.091, 1.073, 1.054, 1.036, 1.02, 1.008, 0.999, 0.993, 0.989, 0.988, 0.989, 0.99, 0.992, 0.994, 0.996, 0.998, 0.999, 1); }
+}
+.brand { position: relative; z-index: 1; align-self: stretch; text-align: left; font-weight: 600; font-size: 20px; line-height: 48px; }
+.middle { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 820px; padding: 20px 0 8px; }
+/* Measures are in em, never ch: a ch is a tenth wider in the fallback, and lines would break anew when Cooper comes. */
+h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 6.5em;
+  font-size: clamp(36px, 11vw, 96px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.say { position: relative; z-index: 1; display: grid; gap: 10px; max-width: 15.4em; margin-top: 18px; font-size: 19px; line-height: 1.35; }
+.say p { text-wrap: balance; }
+
+/* ---- The mark: the ring of eight, the app icon. Laid out here at rest; site/art.ts and the end of this file bring it in ---- */
+.mark {
+  position: relative;
+  /* The pieces mix with each other and the white page, nothing else. */
+  isolation: isolate;
+  width: calc(var(--k) * var(--U));
+  aspect-ratio: 1;
+  margin-top: clamp(14px, 3.4vw, 28px);
+}
+.mark i { position: absolute; inset: 0; mix-blend-mode: multiply; transform-origin: var(--ox) var(--oy); }
+.mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---- Terrazzo: the chips that aren't the ring. Each is laid out where it starts and is unseen at rest; the end of this file pushes it out ---- */
+.specks { position: absolute; inset: 0 0 auto; height: 100svh; pointer-events: none; }
+/* A point where the chip's middle is: it turns about that point and travels from it. The chip itself hangs centred on it. */
+.specks i { position: absolute; width: 0; height: 0; opacity: 0; rotate: var(--r); }
+.specks svg { position: absolute; left: 0; top: 0; display: block; width: calc(var(--w) * var(--U)); height: auto; overflow: visible; transform: translate(-50%, -50%) scaleY(var(--hy)); }
+.specks .defs { position: absolute; width: 0; height: 0; }
+
+/* ---- The one action, the same ink splot as the app's first screen ---- */
+.end { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 16px; }
+.go {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  aspect-ratio: 1;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.05;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.go svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ink); overflow: visible; }
+.go span { position: relative; max-width: 74%; text-wrap: balance; }
+.go:active { transform: scale(0.96); transition-duration: 80ms; }
+.go:focus-visible { outline: none; }
+.go:focus-visible svg { fill: var(--ink); stroke: var(--bg); stroke-width: 3; outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 50%; }
+.aside { font-style: italic; font-size: 17px; line-height: 1.35; color: var(--quiet); }
+
+/* ---- Video showcase: peeks into the bottom of the first viewport ---- */
+.showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(6px, 1.4vh, 16px) var(--gutter) 0;
+  text-align: center;
+}
+.showcase .wide {
+  width: 100%;
+  max-width: 1060px;
+}
+.video-tv {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+  aspect-ratio: 16 / 9;
+}
+.intro-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+/* ---- Under the first screen: video, Donate, and the action again ---- */
+.more { display: grid; gap: clamp(72px, 12vw, 120px); padding: clamp(56px, 9vw, 96px) var(--gutter) 0; text-align: center; }
+.part { display: flex; flex-direction: column; align-items: center; }
+h2 { margin: 0; max-width: 11em; font-size: clamp(30px, 8.4vw, 56px); line-height: 1.05; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.part > p { max-width: 19em; margin-top: 16px; font-size: 19px; line-height: 1.4; text-wrap: pretty; }
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-style: italic; font-size: 17px; line-height: 1.35; color: var(--quiet); text-wrap: balance; }
+.part img { display: block; width: 100%; height: auto; }
+/* A white app on a white page needs an edge: a phone gets an ink hairline and its rounded corners, a TV a flat ink frame. */
+.phone { display: block; overflow: clip; border: 1.5px solid var(--ink); border-radius: 30px; }
+.tv { display: block; border: clamp(6px, 1.2vw, 12px) solid var(--ink); border-radius: 6px; background: var(--ink); }
+.part figure, .part .pair { margin-top: clamp(36px, 8vw, 64px); }
+.pair { display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 4vw, 48px); width: 100%; }
+.pair figure { margin-top: 0; }
+.pair .phone, .one .phone { width: min(42vw, 260px); }
+.one { width: min(62vw, 300px); }
+.one .phone { width: 100%; }
+.wide { width: 100%; max-width: 980px; }
+.tvs { max-width: 1160px; flex-direction: column; align-items: center; gap: 40px; }
+.tvs figure { width: 100%; max-width: 980px; }
+.gone > p { margin-top: 16px; }
+
+/* ---- Support: what it costs, then Ko-fi's button ---- */
+.support > p + p, .support > .costs + p { margin-top: 12px; }
+.support > p, .costs li { text-wrap: balance; }
+.costs { display: grid; gap: 8px; max-width: 19em; margin: 12px 0 0; padding: 0; list-style: none; font-size: 19px; line-height: 1.4; }
+.costs b { font-weight: 600; }
+/* Where the quick trip lands (src/kofi/goto.ts): a ring only when it came from the keyboard. */
+.support h2:focus { outline: none; }
+.support h2:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+/* "Support on" and Ko-fi's wordmark, as on Open Cost Split's page: white, edged in ink like the phones, so the
+   wordmark reads as Ko-fi draws it; even padding at both ends. */
+.support-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: clamp(28px, 6vw, 40px);
+  padding: 0 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-out);
+}
+.support-button:active { transform: scale(0.97); transition-duration: 80ms; }
+.support-button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+/* The name's letters about the label's cap height, on its baseline (the drawing has a little air above and below). */
+.support-wordmark { flex: none; width: 88px; height: 24px; transform: translateY(1px); }
+.again .end { padding-top: clamp(32px, 6vw, 48px); }
+
+/* ---- The small print, under the fold ---- */
+footer {
+  display: grid;
+  gap: 6px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) calc(env(safe-area-inset-bottom) + 40px);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--quiet);
+}
+footer a { text-underline-offset: 3px; }
+footer a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+
+/* ---- A small phone: tighter, so the ink splot starts on the first screen ---- */
+@media (max-width: 759px) and (max-height: 700px) {
+  .brand { line-height: 40px; }
+  .middle { padding: 6px 0 0; }
+  h1 { font-size: clamp(34px, 10.4vw, 44px); }
+  main { min-height: 86svh; --k: 0.21; --ry: 41svh; }
+  .mark { margin-top: 10px; }
+  .say { margin-top: 14px; gap: 8px; font-size: 17px; }
+  .end { padding-top: 14px; }
+  .go { width: 120px; font-size: 21px; }
+}
+
+/* ---- Laptop: the same page, bigger ---- */
+@media (min-width: 760px) {
+  .brand { font-size: 22px; padding-left: 8px; }
+  h1 { max-width: 10.3em; }
+  .say { max-width: 20.5em; font-size: 23px; gap: 12px; margin-top: 26px; }
+  .go { width: 156px; font-size: 26px; }
+  .aside { font-size: 19px; }
+}
+@media (min-width: 760px) and (max-height: 960px) {
+  h1 { font-size: clamp(44px, 7.2vh, 80px); }
+  .mark { margin-top: 1.8vh; }
+  .say { margin-top: 2vh; font-size: clamp(18px, 2.2vh, 22px); }
+  .end { padding-top: 14px; }
+  .go { width: clamp(124px, 15.5vh, 156px); font-size: clamp(22px, 2.6vh, 26px); }
+}
+@media (min-width: 760px) and (max-height: 820px) {
+  .brand { line-height: 36px; }
+  .middle { padding: 8px 0 4px; }
+  h1 { font-size: clamp(40px, 6.8vh, 64px); }
+  .mark { margin-top: 1.4vh; }
+  .say { margin-top: 1.6vh; gap: 6px; font-size: clamp(16px, 2.2vh, 19px); }
+  .end { padding-top: 10px; gap: 4px; }
+  .go { width: clamp(112px, 14.5vh, 136px); font-size: clamp(20px, 2.5vh, 23px); }
+  .aside { font-size: 16px; }
+}
+
+/* ---- Laptop: the pictures side by side where there is room ---- */
+@media (min-width: 900px) {
+  .part > p { font-size: 23px; max-width: 20.5em; margin-top: 20px; }
+  .costs { font-size: 23px; max-width: 20.5em; }
+  .support > p + p, .support > .costs + p, .costs { margin-top: 14px; }
+  figcaption { font-size: 19px; }
+  .tvs { flex-direction: row; align-items: flex-start; }
+  .tvs figure { max-width: none; flex: 1; }
+  .tvs .tv { border-width: 8px; }
+}
+
+/* ---- Laptop: a smaller ring for the wider screen, the same terrazzo ---- */
+@media (min-width: 760px) {
+  main { min-height: 82svh; --k: 0.17; --ry: 42svh; padding-bottom: 20px; }
+}
+@media (min-width: 760px) and (max-height: 960px) {
+  main { min-height: 82svh; --k: 0.15; --ry: 40svh; }
+}
+@media (min-width: 760px) and (max-height: 820px) {
+  main { min-height: 78svh; padding-top: 10px; padding-bottom: 12px; --k: 0.13; --ry: 37svh; }
+}
+
+/*
+ * Once, about three seconds: the page opens as terrazzo, holds a moment, then the big chips drift together into the
+ * ring (overlapping and mixing on the way) while the gathering pushes the other chips out of the screen. Only
+ * transform and opacity move (a chip's `translate` and `rotate` are transforms); every word is there from the first
+ * frame. `backwards`: before it starts each piece is where it starts, and once it ends nothing is left animating
+ * (Safari then draws the mixing as a still picture). With less motion the page is as it rests: the ring alone.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .mark i { animation: gather 2600ms calc(var(--d) + 250ms) cubic-bezier(0.55, 0, 0.2, 1) backwards; }
+  /* A push: it takes a moment to get going, the heavier the longer, then it flies; it is past the edge well before
+     it would slow down (the way out runs on beyond it), so nothing comes to rest at the edge. The turn starts with
+     the push and slows on its own time. The way out needs CSS's trigonometry: without it the chips aren't shown. */
+  @supports (translate: calc(1px * cos(1rad))) {
+    .specks i {
+      animation:
+        push var(--dur) var(--d) cubic-bezier(0.42, 0, 0.36, 1) backwards,
+        spin var(--dur) var(--d) cubic-bezier(0.3, 0.1, 0.4, 1) backwards;
+    }
+  }
+}
+@keyframes gather {
+  from {
+    transform: translate(calc(var(--sx) * 1vw - 50vw - var(--px) * var(--k) * var(--U)), calc(var(--sy) * 1svh - var(--ry) - var(--py) * var(--k) * var(--U))) rotate(var(--tr)) scale(calc(var(--cw) / var(--k)), calc(var(--ch) / var(--k)));
+  }
+}
+/*
+ * Out along the line from the ring's middle through the chip, turned by its own --j. How far: to whichever edge of
+ * the screen that line meets first, plus the chip's reach (--m) so none of it shows, worked out for this screen;
+ * then on about a third as far again, so it leaves at speed. (A distance over the cosine is how far along the line
+ * that edge is; the max picks the edge it faces, the min the nearer of the two it could meet.)
+ */
+.specks i {
+  --a: calc(atan2(calc(var(--sy) * 1svh - var(--ry)), calc((var(--sx) - 50) * 1vw)) + var(--j));
+  --reach: calc(var(--m) * var(--U) + 16px);
+  --to-x: max(calc((100vw - var(--sx) * 1vw + var(--reach)) / cos(var(--a))), calc((0px - var(--sx) * 1vw - var(--reach)) / cos(var(--a))));
+  --to-y: max(calc((100svh - var(--sy) * 1svh + var(--reach)) / sin(var(--a))), calc((0px - var(--sy) * 1svh - var(--reach)) / sin(var(--a))));
+  --way: calc(min(var(--to-x), var(--to-y)) * 1.3);
+}
+@keyframes push {
+  /* Out of sight by the end: it never fades into a tint on the way. */
+  from, to { opacity: 1; }
+  to { translate: calc(var(--way) * cos(var(--a))) calc(var(--way) * sin(var(--a))); }
+}
+@keyframes spin {
+  to { rotate: calc(var(--r) + var(--t)); }
+}
+
+/*
+ * ---- Ko-fi: the pill after the first screen, its toast, Ko-fi's marks ----
+ * As on Open Cost Split's page (its src/styles.css) and opendisplay.app, in this page's look. One markup for the pill
+ * and the toast, so they match: the sentence, the call, then Ko-fi's cup, one tight group, centred, with even padding
+ * at both ends, on one line.
+ */
+.kofi-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  /* A tap opens it at once: no double-tap-zoom wait. */
+  touch-action: manipulation;
+}
+.kofi-pill-text { color: var(--quiet); }
+.kofi-pill-cta { font-weight: 600; }
+.kofi-pill-cup svg { width: 25px; height: 20px; }
+.kofi-pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Narrower screens: a shorter sentence, then none; never a wrap. Cooper is wide, so the full one needs 460 px. */
+.kofi-pill-short { display: none; }
+@media (max-width: 459px) {
+  .kofi-pill-long { display: none; }
+  .kofi-pill-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .kofi-pill-text { display: none; }
+}
+
+/* The pill itself, right after the first screen: a quiet pill on a wide screen, on a phone a band between two
+   hairlines. It stays where it is; the toast takes over once it has scrolled away. */
+.support-nudge {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: clamp(40px, 7vw, 72px) auto 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 140ms ease, transform 140ms var(--ease-out);
+}
+.support-nudge:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .support-nudge:hover { background: var(--fill); }
+}
+@media (max-width: 599px) {
+  .support-nudge {
+    width: auto;
+    max-width: none;
+    min-height: 52px;
+    margin-top: 12px;
+    padding: 0 max(env(safe-area-inset-right), var(--gutter)) 0 max(env(safe-area-inset-left), var(--gutter));
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+  }
+  .support-nudge:active { transform: none; background: var(--fill); }
+  /* The band reaches both edges of the screen: its ring goes inside. */
+  .support-nudge:focus-visible { outline-offset: -4px; }
+}
+
+/*
+ * The toast (src/kofi/toast.ts makes it; it isn't in the HTML). Fixed at the bottom, clear of the home indicator and
+ * Safari's bottom bar, so it never moves the layout. White, edged in ink like the phones, so it reads over the
+ * pictures without a shadow. It comes up on the spring and leaves quickly downwards; transitions, so a change of
+ * mind mid-way retargets instead of restarting. Swipe it down and out: the drag owns the vertical axis on it.
+ */
+.support-toast {
+  position: fixed;
+  /* Centred by margins, not left: 50% (which would leave it only half the screen to size itself in). */
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  margin-inline: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom)));
+  transition: transform 280ms var(--ease-out), opacity 200ms ease, visibility 0s 280ms;
+}
+.support-toast[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform 560ms var(--spring), opacity 200ms ease, visibility 0s;
+}
+/* Less motion: it fades in place. */
+@media (prefers-reduced-motion: reduce) {
+  .support-toast, .support-toast[data-visible] { transform: none; }
+}
+/* The toast is the pill itself: its padding is the pill's, even at both ends. */
+.support-toast .kofi-pill {
+  min-height: 46px;
+  /* The drag owns the toast, link included; still no double-tap wait. */
+  touch-action: none;
+  border-radius: 999px;
+  transition: background-color 140ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .support-toast .kofi-pill:hover { background: var(--fill); }
+}
+
+/* Ko-fi's own drawings (src/kofi/marks.ts), inline, at their own proportions and colours. Their white sticker
+   outline is part of the drawing and doesn't show on white. Their parts may move a little past the edge (a leaning
+   cup, a hopping letter), so nothing clips them. */
+.kofi-mark { display: inline-flex; flex: none; }
+.kofi-mark svg, svg.support-wordmark { display: block; overflow: visible; }

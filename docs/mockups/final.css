@@ -1,0 +1,118 @@
+/*
+ * The final review of the show. Adds to mock.css and round-2.css; used by final.html only.
+ * As in round-2.css, every sequence is plain CSS that loops by itself, and the stops are
+ * percentages of the loop with the seconds written beside them.
+ */
+
+/* A big splot's outline moves a little, all the time. */
+.s .wob { animation: wob 5s ease-in-out infinite alternate; }
+@keyframes wob { from { transform: rotate(32deg) scale(1.02, 0.985); } to { transform: rotate(44deg) scale(0.985, 1.02); } }
+
+/* The white part beside a photo that has something to say: a map on top, the words at the bottom. */
+.s .side { position: absolute; left: 0; top: 0; bottom: 0; width: 480px; }
+.s .side.wide { width: 555px; }
+/* A map in a squarish hand-cut window, so there is more of it to see. The picture of the land is laid out at
+   its zoomed-in size, with the place (--x, --y on the picture) in the middle, and starts out scaled to a sixth. */
+.s .map { position: absolute; left: 48px; top: 48px; width: 384px; height: 384px; overflow: hidden; background: #F0EFEE; clip-path: var(--tile1); }
+.s .map img { position: absolute; left: calc(50% - var(--x)); top: calc(50% - var(--y)); width: 3019px; height: 3086px; max-width: none; transform-origin: var(--x) var(--y); }
+.s .map .pin { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; background: var(--who); clip-path: var(--shape, var(--blob1)); }
+.s .words .day { margin-bottom: 14px; font-size: 34px; font-style: italic; opacity: 0.62; }
+
+/* ---- A photo that fills, with something to say and a map: 18 seconds. 1 s = 5.556% ---- */
+.s .s18 { animation-duration: 18s; animation-iteration-count: infinite; animation-fill-mode: both; }
+/* in 0 to 0.8 s, out 17 to 17.8 s */
+@keyframes s18-slide {
+  0% { transform: translateX(1920px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  4.44% { transform: none; }
+  94.44% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  98.89%, 100% { transform: translateX(-1920px); }
+}
+/* the map rests on its wide view until 2.3 s, so you see where you are; moves in until 5.3 s; rests again */
+@keyframes m18-zoom {
+  0%, 12.78% { transform: scale(0.1667); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+  29.44%, 100% { transform: scale(1); }
+}
+/* whole until 6.2 s, takes the screen by 7.2 s, then drifts until it leaves */
+@keyframes m18-shot {
+  0%, 34.44% { transform: translate(480px, 0) scale(0.75); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40% { transform: translate(0, 0) scale(1); animation-timing-function: linear; }
+  94.44%, 100% { transform: translate(0, -360px) scale(1); }
+}
+/* the white part is pushed out to the left by the photo, 6.2 to 7.2 s */
+@keyframes m18-side {
+  0%, 34.44% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  40%, 100% { transform: translateX(-480px); }
+}
+/* the person stays two seconds more, then goes: 9.2 to 9.6 s */
+@keyframes m18-mark { 0%, 51.11% { opacity: 1; } 53.33%, 100% { opacity: 0; } }
+
+/* ---- A photo shown whole, with something to say: white, then black. 18 seconds ---- */
+/* The white is one sheet lying on the black, with the map and the words on it. It goes in one step, 6.2 to 7.2 s. */
+.s .sheet { position: absolute; inset: 0; background: #fff; color: var(--ink); }
+@keyframes u18-sheet { 0%, 34.44% { opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 40%, 100% { opacity: 0; } }
+
+/* ---- Hello: one person steps forward out of the row. 12 seconds. 1 s = 8.333% ---- */
+.s .h12 { animation-duration: 12s; animation-iteration-count: infinite; animation-fill-mode: both; }
+/* everyone else and the name of the mix leave 1.5 to 2 s, and are back 8.8 to 9.6 s */
+@keyframes h12-rest { 0%, 12.5% { opacity: 1; } 16.7%, 73.3% { opacity: 0; } 80%, 100% { opacity: 1; } }
+/* their splot grows 1.5 to 2.5 s and shrinks back 8.3 to 9.3 s; --small is where it sits in the row */
+@keyframes h12-grow {
+  0%, 12.5% { transform: var(--small); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  20.83% { transform: none; }
+  69.2% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  77.5%, 100% { transform: var(--small); }
+}
+/* the greeting, the name and the count: in 2.5 to 2.9 s, out 8 to 8.3 s */
+@keyframes h12-say { 0%, 20.83% { opacity: 0; } 24.2%, 66.7% { opacity: 1; } 69.2%, 100% { opacity: 0; } }
+
+/* ---- Three in a row: 30 seconds. 1 s = 3.333% ---- */
+.s .f30 { animation-duration: 30s; animation-iteration-count: infinite; animation-fill-mode: both; }
+/* first, fills, with words and a map: in 0 to 0.8 s, pushed out 12 to 12.8 s */
+@keyframes f30-a {
+  0% { transform: translateX(1920px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  2.67% { transform: none; }
+  40% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  42.67%, 100% { transform: translateX(-1920px); }
+}
+@keyframes f30-a-zoom {
+  0%, 7.67% { transform: scale(0.1667); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+  17.67%, 100% { transform: scale(1); }
+}
+@keyframes f30-a-shot {
+  0%, 20.67% { transform: translate(480px, 0) scale(0.75); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  24% { transform: translate(0, 0) scale(1); animation-timing-function: linear; }
+  42.67%, 100% { transform: translate(0, -260px) scale(1); }
+}
+@keyframes f30-a-side {
+  0%, 20.67% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  24%, 100% { transform: translateX(-480px); }
+}
+@keyframes f30-a-mark { 0%, 30.67% { opacity: 1; } 32%, 100% { opacity: 0; } }
+/* second, upright, with words: in 12 to 12.8 s, the white goes 18.2 to 19.2 s, out 23 to 23.8 s */
+@keyframes f30-b {
+  0%, 40% { transform: translateX(1920px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  42.67% { transform: none; }
+  76.67% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  79.33%, 100% { transform: translateX(-1920px); }
+}
+@keyframes f30-b-zoom {
+  0%, 47.67% { transform: scale(0.1667); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+  57.67%, 100% { transform: scale(1); }
+}
+@keyframes f30-b-sheet { 0%, 60.67% { opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 64%, 100% { opacity: 0; } }
+@keyframes f30-b-mark { 0%, 70.67% { opacity: 1; } 72%, 100% { opacity: 0; } }
+/* third, fills, nothing to say: in 23 to 23.8 s, out 29 to 29.8 s */
+@keyframes f30-c {
+  0%, 76.67% { transform: translateX(1920px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  79.33% { transform: none; }
+  96.67% { transform: none; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  99.33%, 100% { transform: translateX(-1920px); }
+}
+@keyframes f30-c-shot {
+  0%, 79.33% { transform: translate(0, 0); animation-timing-function: linear; }
+  96.67%, 100% { transform: translate(0, -300px); }
+}
+@keyframes f30-c-mark { 0%, 86% { opacity: 1; } 87.33%, 100% { opacity: 0; } }
+
+/* A squarish hand-cut shape for the map, so more of the map shows. Generated once (same idea as blobs.mjs, on a rounded square). */
+.mock { --tile1: polygon(100.0% 53.2%,99.9% 55.2%,99.7% 57.2%,99.4% 59.2%,99.2% 61.2%,98.9% 63.2%,98.6% 65.2%,98.2% 67.2%,97.7% 69.2%,97.1% 71.2%,96.5% 73.2%,95.9% 75.3%,95.3% 77.3%,94.5% 79.4%,93.7% 81.3%,92.7% 83.3%,91.7% 85.3%,90.7% 87.2%,89.5% 89.2%,88.1% 90.9%,86.6% 92.5%,84.7% 93.8%,82.7% 94.8%,80.7% 95.7%,78.7% 96.6%,76.7% 97.5%,74.7% 98.3%,72.7% 99.0%,70.6% 99.5%,68.4% 99.8%,66.3% 99.9%,64.1% 100.0%,62.0% 100.0%,60.0% 100.0%,57.9% 99.9%,55.9% 99.7%,53.9% 99.4%,51.9% 99.1%,50.0% 98.9%,48.1% 98.7%,46.2% 98.4%,44.3% 98.2%,42.5% 97.9%,40.6% 97.7%,38.7% 97.6%,36.7% 97.6%,34.7% 97.7%,32.6% 97.7%,30.5% 97.5%,28.5% 97.2%,26.5% 96.7%,24.4% 96.2%,22.3% 95.8%,20.1% 95.4%,17.9% 94.9%,15.6% 94.4%,13.4% 93.6%,11.3% 92.6%,9.4% 91.4%,7.6% 90.0%,5.9% 88.4%,4.4% 86.7%,3.2% 84.8%,2.1% 82.8%,1.4% 80.6%,0.8% 78.4%,0.4% 76.1%,0.1% 73.8%,0.0% 71.5%,0.1% 69.2%,0.3% 66.9%,0.5% 64.7%,0.7% 62.6%,0.7% 60.6%,0.8% 58.6%,0.8% 56.6%,1.0% 54.7%,1.4% 52.8%,1.8% 50.9%,2.1% 49.0%,2.4% 47.2%,2.4% 45.3%,2.4% 43.4%,2.3% 41.5%,2.2% 39.6%,2.2% 37.6%,2.1% 35.6%,2.1% 33.5%,2.0% 31.4%,1.9% 29.2%,2.0% 26.9%,2.2% 24.7%,2.5% 22.4%,2.9% 20.2%,3.5% 17.9%,4.2% 15.7%,5.2% 13.6%,6.4% 11.7%,7.8% 9.9%,9.3% 8.3%,11.0% 6.7%,12.6% 5.1%,14.4% 3.7%,16.3% 2.5%,18.4% 1.5%,20.7% 1.0%,23.0% 0.7%,25.4% 0.5%,27.6% 0.3%,29.9% 0.2%,32.0% 0.1%,34.2% 0.0%,36.3% 0.0%,38.4% 0.1%,40.4% 0.1%,42.4% 0.1%,44.4% 0.1%,46.3% 0.2%,48.3% 0.2%,50.3% 0.3%,52.2% 0.4%,54.1% 0.5%,56.1% 0.5%,58.1% 0.7%,60.0% 0.9%,61.9% 1.3%,63.9% 1.8%,65.8% 2.3%,67.7% 2.7%,69.8% 3.0%,71.9% 3.3%,74.0% 3.7%,76.0% 4.3%,77.9% 5.2%,79.7% 6.2%,81.5% 7.3%,83.2% 8.5%,84.9% 9.8%,86.6% 11.1%,88.1% 12.6%,89.5% 14.2%,90.7% 16.0%,91.9% 17.7%,93.0% 19.5%,94.0% 21.4%,94.9% 23.3%,95.6% 25.2%,96.3% 27.2%,96.9% 29.2%,97.5% 31.2%,98.1% 33.1%,98.6% 35.1%,98.9% 37.1%,99.0% 39.2%,99.1% 41.2%,99.1% 43.2%,99.2% 45.2%,99.4% 47.2%,99.7% 49.2%,99.9% 51.2%); }

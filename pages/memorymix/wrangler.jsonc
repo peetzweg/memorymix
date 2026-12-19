@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // A Cloudflare Pages project with two parts (pages/README.md): the landing page in production, memorymix.pages.dev,
+  // and the app's pass-through on the `app` branch, app.memorymix.pages.dev. `pages/deploy.sh` puts each part's files
+  // in ./public before deploying it.
+  "name": "memorymix",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-10-01",
+  // Used only by the `app` branch's _worker.js; the landing page runs no code.
+  "services": [{ "binding": "APP", "service": "memory-mix" }]
+}

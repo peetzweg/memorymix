@@ -1,0 +1,22 @@
+# Cache rules for Cloudflare's static assets (handbook pwa/updates.md; after opencostsplit/public/_headers).
+# Its default for every file is "public, max-age=0, must-revalidate": always asked again, a cheap 304. That's right
+# for what announces a new version (index.html, sw.js, manifest.webmanifest, workbox-*), so those have no rule
+# here. Rules for the same header add up instead of overriding, so there's no catch-all.
+
+# Every page and file: never inside another site's frame, and served as the type it says it is.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+
+# Hashed by the build: the name changes when the content does.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Icons: made by scripts/icons.ts, rarely change.
+/icons/*
+  Cache-Control: public, max-age=3600
+
+# The link preview picture: its address carries its hash (index.html), so it may be kept a day.
+/og.jpg
+  Cache-Control: public, max-age=86400

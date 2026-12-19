@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The app icon</title>
+<!-- mock.css is the design; review.css and review.js are only this comparison sheet. The icons themselves are
+     ../../assets/icons/i1.svg to i24.svg, made by scripts/icon-candidates.ts. The home screens around them are
+     ordinary app icons on a photo, only there as noise, not part of any design. -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="review.css">
+<style>
+  /* ---- A phone's home screen, at real size (390 x 844), so the icon sits among others as it will ---- */
+  .home { position: absolute; inset: 0; background: url(photos/t-cafe.jpg) center / cover; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; }
+  .home .clock { position: absolute; left: 0; right: 0; top: 14px; padding: 0 34px; display: flex; justify-content: space-between; color: #fff; font: 600 17px/1 -apple-system, system-ui, sans-serif; }
+  .home .apps { position: absolute; left: 25px; right: 25px; top: 72px; display: grid; grid-template-columns: repeat(4, 64px); justify-content: space-between; row-gap: 26px; }
+  .home .app { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 12px; line-height: 1; text-shadow: 0 1px 2px rgb(0 0 0 / 0.45); white-space: nowrap; }
+  .home .app i, .home .app img { width: 64px; height: 64px; border-radius: 15px; display: grid; place-items: center; font: 600 30px/1 -apple-system, system-ui, sans-serif; font-style: normal; color: #fff; }
+  .home .dock { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 94px; padding: 0 17px; border-radius: 34px; background: rgb(255 255 255 / 0.32); display: flex; align-items: center; justify-content: space-between; }
+  .home .dock .app span { display: none; }
+
+  /* ---- Under each home screen: the icon large, and at the sizes a browser tab and a list use ---- */
+  .r-sizes { display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: center; margin-top: 12px; padding: 16px; border-radius: 10px; background: #fff; }
+  .r-sizes .r-big { grid-row: span 2; width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 0 0 1px #e4e1dc; }
+  .r-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 12.5px; color: #5e5955; }
+  .r-row img { display: block; flex: none; }
+  .r-tab { display: flex; white-space: nowrap; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 8px 8px 0 0; background: #dfe1e5; color: #202124; font: 12.5px/1 system-ui, sans-serif; }
+  .r-tab.dark { background: #35363a; color: #e8eaed; }
+  .r-px { font: 11.5px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #5e5955; }
+</style>
+</head>
+<body class="mock" data-sheet="icons">
+
+<header class="r-top">
+  <h1>The app icon</h1>
+  <p>Twenty-four icons in the same language as the app, cut by the app's own splot code, so each is uneven the way a person is. Each one is shown on a busy home screen among ordinary apps, large, and at 32 and 16 pixels, the size of a browser tab.</p>
+  <ul>
+    <li><b>Click a home screen</b> to see it large. There, ← → moves between them.</li>
+    <li><b>Click a code</b> to pick it, or write it in the chat: “I3”, “I2 but with blue”.</li>
+  </ul>
+  <p class="r-note">I17 is in the app now: home screen, Apple touch icon, favicon, the link preview. Changing to another is one line, <code>APP_ICON</code> in app.config.ts, and two scripts to make the sizes. Not used: overlapping discs of colour or a two-by-two block of four colours, which are other people's marks.</p>
+</header>
+
+<section class="r-sec" id="ring">
+  <div class="r-head"><span class="r-num">I17</span><div><h2>The ring, with real splots and more overlap</h2><p>What you described: I15's round splots, overlapping like I14 and I16. Five ways.</p></div></div>
+  <div class="r-cells r-phs" style="--ph-cols: 5">
+    <article class="r-cell" data-code="I17" data-sug data-title="The app icon · a ring of splots, mixing" data-icon="i17">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I17">I17</button><span class="r-name">A ring of splots, mixing</span><span class="r-sug">chosen, in the app now</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">I15's real splots, grown until neighbours overlap. Where two meet, the colours mix, as in I14.</p>
+    </article>
+
+    <article class="r-cell" data-code="I18" data-title="The app icon · a ring of splots, cut paper" data-icon="i18">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I18">I18</button><span class="r-name">A ring of splots, cut paper</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The same ring as cut paper, like I16: each splot tucked under the next, a white edge between them. Only our eight colours.</p>
+    </article>
+
+    <article class="r-cell" data-code="I19" data-title="The app icon · a ring of splots, flat" data-icon="i19">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I19">I19</button><span class="r-name">A ring of splots, flat</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The same again with no edge: eight flat colours lying on each other. The plainest of the three.</p>
+    </article>
+
+    <article class="r-cell" data-code="I20" data-title="The app icon · a loose ring" data-icon="i20">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I20">I20</button><span class="r-name">A loose ring</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Everyone a different size and a little out of place, the way people are. Less of a wheel, more of a group. Mixing where they meet.</p>
+    </article>
+
+    <article class="r-cell" data-code="I21" data-title="The app icon · a rosette" data-icon="i21">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I21">I21</button><span class="r-name">A rosette</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The cut-paper ring pulled tight until the middle closes. Fuller and bolder; closer to a flower.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="terrazzo">
+  <div class="r-head"><span class="r-num">I22</span><div><h2>Terrazzo</h2><p>I10 reminded you of terrazzo. Three ways to lean into that.</p></div></div>
+  <div class="r-cells r-phs" style="--ph-cols: 4">
+    <article class="r-cell" data-code="I22" data-title="The app icon · terrazzo" data-icon="i22">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I22">I22</button><span class="r-name">Terrazzo</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">I10 taken all the way: big chips, small chips and specks of all eight colours, edge to edge and cut off by the icon. A pattern more than a picture.</p>
+    </article>
+
+    <article class="r-cell" data-code="I23" data-title="The app icon · terrazzo, mixing" data-icon="i23">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I23">I23</button><span class="r-name">Terrazzo, mixing</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Fewer, bigger chips that overlap and mix, with a few specks between. Halfway between terrazzo and the ring.</p>
+    </article>
+
+    <article class="r-cell" data-code="I24" data-title="The app icon · terrazzo in ink" data-icon="i24">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I24">I24</button><span class="r-name">Terrazzo in ink</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The app's main button, the ink splot, sprinkled with everyone's colours. Dark, so it stands apart from the white icons around it.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="flower">
+  <div class="r-head"><span class="r-num">I13</span><div><h2>The Photos flower, in our shapes</h2><p>All eight colours in a ring, cut as splots. Four ways to do it.</p></div></div>
+  <div class="r-cells r-phs" style="--ph-cols: 4">
+    <article class="r-cell" data-code="I13" data-title="The app icon · eight petals, apart" data-icon="i13">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I13">I13</button><span class="r-name">Eight petals, apart</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">All eight colours as petals round an open middle, each one a splot, none touching. The flattest reading of your idea, and the furthest from Apple's own icon.</p>
+    </article>
+
+    <article class="r-cell" data-code="I14" data-title="The app icon · eight petals, mixing" data-icon="i14">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I14">I14</button><span class="r-name">Eight petals, mixing</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The petals grown until neighbours meet. Where two meet, their colours mix, which is the name. The closest to the Photos icon; next to it on a home screen the two will look related.</p>
+    </article>
+
+    <article class="r-cell" data-code="I15" data-title="The app icon · eight in a circle" data-icon="i15">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I15">I15</button><span class="r-name">Eight in a circle</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The same ring, but round splots instead of petals: eight people sitting in a circle. Less like a flower and less like Photos, a little like a wreath.</p>
+    </article>
+
+    <article class="r-cell" data-code="I16" data-title="The app icon · eight petals, cut paper" data-icon="i16">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I16">I16</button><span class="r-name">Eight petals, cut paper</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The petals overlap like a pinwheel, each tucked under the next, with a white edge between them. Flat like everything else: no colours mix, so only our eight are in it. Fuller than I13, and still clearly its own thing next to Photos.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="more">
+  <div class="r-head"><span class="r-num">I5</span><div><h2>Eight more, a wider range</h2><p>People, a letter, the TV, photos, a field of colour, confetti, play, a little scene.</p></div></div>
+  <div class="r-cells r-phs" style="--ph-cols: 4">
+    <article class="r-cell" data-code="I5" data-title="The app icon · a family" data-icon="i5">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I5">I5</button><span class="r-name">A family</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Three people of three sizes next to each other, not touching. The simplest way to say "people". Quiet, mostly white.</p>
+    </article>
+
+    <article class="r-cell" data-code="I6" data-title="The app icon · the letter" data-icon="i6">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I6">I6</button><span class="r-name">The letter</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Cooper's m in white on one red splot. The typeface is half of the look, so it carries the brand by itself. It only works while the name starts with m.</p>
+    </article>
+
+    <article class="r-cell" data-code="I7" data-title="The app icon · the tv" data-icon="i7">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I7">I7</button><span class="r-name">The TV</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">A dark room, a bright screen, three people in front of it. Dark to the edge, so it stands out among light icons. Says "watch together" most plainly.</p>
+    </article>
+
+    <article class="r-cell" data-code="I8" data-title="The app icon · a few photos" data-icon="i8">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I8">I8</button><span class="r-name">A few photos</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Three hand-cut prints in a loose pile. Says "photos" without being a camera or a flower. Squares instead of splots.</p>
+    </article>
+
+    <article class="r-cell" data-code="I9" data-title="The app icon · one colour" data-icon="i9">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I9">I9</button><span class="r-name">One colour</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">Red to the edge and one white splot: I1 turned inside out. A field of colour like most icons, so it holds its place on a home screen.</p>
+    </article>
+
+    <article class="r-cell" data-code="I10" data-title="The app icon · everyone" data-icon="i10">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I10">I10</button><span class="r-name">Everyone</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">All eight colours scattered like confetti. Cheerful and literally a mix. Busy at 16 px.</p>
+    </article>
+
+    <article class="r-cell" data-code="I11" data-title="The app icon · play" data-icon="i11">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I11">I11</button><span class="r-name">Play</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The sign everyone knows for a show, cut by hand into a yellow splot. Clear at any size; could be any video app.</p>
+    </article>
+
+    <article class="r-cell" data-code="I12" data-title="The app icon · a little world" data-icon="i12">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I12">I12</button><span class="r-name">A little world</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">A hill, a sun and two people out for the day, flat like the game the look comes from. The most charming and the least about photos. Closest to Big Walk.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="r-sec" id="i">
+  <div class="r-head"><span class="r-num">I1</span><div><h2>The first four</h2><p>The home screen's wallpaper is a busy photo on purpose: that is where an icon has to stand out.</p></div></div>
+  <div class="r-cells r-phs" style="--ph-cols: 4">
+
+    <article class="r-cell" data-code="I1" data-title="The app icon · the ink splot" data-icon="i1">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I1">I1</button><span class="r-name">The ink splot</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The app's one main action, the ink splot, and nothing else. The quietest of the four and the most "almost no UI". Very rare on a home screen, and clear at 16 px. It says nothing about photos or people: it is a mark you learn.</p>
+    </article>
+
+    <article class="r-cell" data-code="I2" data-title="The app icon · watching together" data-icon="i2">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I2">I2</button><span class="r-name">Watching together</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The whole idea in one picture: three people, each their own colour and shape, in front of the TV, an ink splot. Colour means a person, as in the app. Each person is cut out of the screen by a white edge, so they never touch. At 16 px it is a dark shape with three dots of colour under it, still unlike anything around it.</p>
+    </article>
+
+    <article class="r-cell" data-code="I3" data-title="The app icon · a picture in a splot" data-icon="i3">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I3">I3</button><span class="r-name">A picture in a splot</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">A photo cut to a person's shape with their colour as the rim, as faces are in the show's opening (R2a). The photo is a flat sky, sun and hill. The friendliest, and the one that says "photos" most, but it has the most colours and is the closest to an ordinary photo-app icon.</p>
+    </article>
+
+    <article class="r-cell" data-code="I4" data-title="The app icon · arriving" data-icon="i4">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick I4">I4</button><span class="r-name">Arriving</span></div>
+      <div class="ph"><div class="s"><div class="home"></div></div></div>
+      <div class="r-sizes"></div>
+      <p class="r-cap">The moment in the opening before everyone gathers: three people coming in from the edges, cut off by the icon, white in the middle. The boldest and the most like Big Walk's screenshots. On Android's round mask they are cut down further, and at 16 px it becomes three corners of colour.</p>
+    </article>
+
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest">Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">← → along the row · P picks · Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous in the row">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next in the row">›</button>
+</dialog>
+
+<script>
+  // Fill every home screen with the same ordinary apps (noise only), the candidate in the second row, and the
+  // size strip under it. Before review.js, which measures the screens.
+  (() => {
+    const NOISE = [
+      ["Messages", "linear-gradient(#6ff07e,#1fbd3a)", "💬"], ["Calendar", "#fff", "<b style='color:#e33;font:600 11px system-ui;display:block;margin-top:-6px'>MON</b><b style='color:#111;font:300 30px system-ui;display:block;margin-top:-4px'>7</b>"],
+      ["Photos", "#fff", "🌸"], ["Camera", "linear-gradient(#ddd,#888)", "📷"],
+      ["Mail", "linear-gradient(#5bc0ff,#1a73e8)", "✉"], ["Weather", "linear-gradient(#4aa8ff,#1d5fd1)", "⛅"],
+      null, ["Maps", "linear-gradient(135deg,#a4e28a,#f6e27a 50%,#7fc4ff)", "➤"],
+      ["Music", "linear-gradient(#ff6a88,#fb2d55)", "♪"], ["Notes", "linear-gradient(#fff 22%,#fde58a 22%)", ""],
+      ["Clock", "#111", "🕒"], ["Settings", "linear-gradient(#bbb,#777)", "⚙"],
+      ["Video", "linear-gradient(#ff3d3d,#c10000)", "▶"], ["Shop", "linear-gradient(#ffb43d,#ff7a00)", "🛍"],
+      ["Bank", "linear-gradient(#123,#2a4a7a)", "€"], ["Chat", "linear-gradient(#27d3ff,#0a84ff)", "✈"],
+      ["News", "linear-gradient(#ff4b5c,#d1001f)", "N"], ["Health", "#fff", "<span style='color:#ff2d55'>♥</span>"],
+      ["Files", "linear-gradient(#4fb3ff,#1574e8)", "▤"], ["Games", "linear-gradient(135deg,#ff5f6d,#7b2ff7)", "★"],
+    ];
+    const DOCK = [["Phone", "linear-gradient(#6ff07e,#1fbd3a)", "✆"], ["Browser", "linear-gradient(#fff,#e9eef5)", "<span style=\"color:#1a73e8\">●</span>"], ["Messages", "linear-gradient(#6ff07e,#1fbd3a)", "💬"], ["Music", "linear-gradient(#ff6a88,#fb2d55)", "♪"]];
+    const app = ([name, bg, glyph]) => `<div class="app"><i style="background:${bg}">${glyph}</i><span>${name}</span></div>`;
+    document.querySelectorAll("[data-icon]").forEach((cell) => {
+      const src = `../../assets/icons/${cell.dataset.icon}.svg`;
+      const ours = `<div class="app"><img src="${src}" alt=""><span>Memory Mix</span></div>`;
+      cell.querySelector(".home").innerHTML =
+        `<div class="clock"><span>9:41</span><span>●●● ▮</span></div>` +
+        `<div class="apps">${NOISE.map((a) => (a ? app(a) : ours)).join("")}</div>` +
+        `<div class="dock">${DOCK.map(app).join("")}</div>`;
+      cell.querySelector(".r-sizes").innerHTML =
+        `<img class="r-big" src="${src}" alt="${cell.dataset.icon.toUpperCase()}, large">` +
+        `<div class="r-row"><img src="${src}" width="32" height="32" alt=""><span class="r-px">32 px</span><img src="${src}" width="16" height="16" alt=""><span class="r-px">16 px</span></div>` +
+        `<div class="r-row"><span class="r-tab"><img src="${src}" width="16" height="16" alt="">Memory Mix</span><span class="r-tab dark"><img src="${src}" width="16" height="16" alt="">Memory Mix</span></div>`;
+    });
+  })();
+</script>
+<script src="review.js"></script>
+</body>
+</html>

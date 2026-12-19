@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four looks, side by side</title>
+<!-- mock.css is the design (inside each screen). review.css and review.js are only this comparison sheet. -->
+<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="review.css">
+</head>
+<body class="mock">
+
+<header class="r-top">
+  <h1>Four looks, side by side</h1>
+  <p>Every screen has a code. The letter is the look, the number is the screen: <b>B1</b> is look B, screen 1. The open questions are <b>Q1</b> to <b>Q4</b>, with answers <b>a</b>, <b>b</b>, <b>c</b>.</p>
+  <ul>
+    <li><b>Click a screen</b> to see it large. There, ← → changes the look and ↑ ↓ the screen.</li>
+    <li><b>Click a code</b> to pick it. Picks collect in the bar at the bottom, ready to copy into the chat.</li>
+    <li>Or skip the clicking and write the codes: “B1 B2 A4 C5, Q1b”. Mixing looks is fine.</li>
+  </ul>
+  <p class="r-note">These are still pictures with stock photos. <a href="round-2.html">Round 2</a> puts your answers together and shows the show in motion.</p>
+  <ul class="r-jump">
+    <li><a href="#s1"><b>1</b> Photo</a></li>
+    <li><a href="#s2"><b>2</b> Opening</a></li>
+    <li><a href="#s3"><b>3</b> Hello</a></li>
+    <li><a href="#s4"><b>4</b> Words</a></li>
+    <li><a href="#s5"><b>5</b> Upright</a></li>
+    <li><a href="#s6"><b>6</b> Joining</a></li>
+    <li><a href="#s7"><b>7</b> Adding</a></li>
+    <li><a href="#q1"><b>Q1</b> Fill or whole</a></li>
+    <li><a href="#q2"><b>Q2</b> People</a></li>
+    <li><a href="#q3"><b>Q3</b> Typeface</a></li>
+    <li><a href="#q4"><b>Q4</b> Colours</a></li>
+    <li><a href="#next"><b>N</b> Not drawn yet</a></li>
+  </ul>
+</header>
+
+<section class="r-looks" aria-label="The four looks">
+  <article class="r-look" data-dir="a"><span class="r-letter">A</span><h3>Just the photo</h3><p>The quietest one. A photo owns the whole screen. Words wait on a white screen of their own.</p><button class="r-hide" type="button" data-hide="a" aria-pressed="false">Hide this look</button></article>
+  <article class="r-look" data-dir="b"><span class="r-letter">B</span><h3>One splot</h3><p>Each person is a hand-cut splot of colour. It is the only thing that ever joins a photo.</p><button class="r-hide" type="button" data-hide="b" aria-pressed="false">Hide this look</button></article>
+  <article class="r-look" data-dir="c"><span class="r-letter">C</span><h3>White wall</h3><p>No photo is ever cropped. Each hangs whole on white, and the white beside it carries the words.</p><button class="r-hide" type="button" data-hide="c" aria-pressed="false">Hide this look</button></article>
+  <article class="r-look" data-dir="d"><span class="r-letter">D</span><h3>Faces first</h3><p>People are their pictures, with their colour as a flat disc behind. A face greets each photo, then leaves.</p><button class="r-hide" type="button" data-hide="d" aria-pressed="false">Hide this look</button></article>
+</section>
+
+<section class="r-sec" id="s1">
+  <div class="r-head"><span class="r-num">1</span><div><h2>A photo on the TV</h2><p>The screen people look at most. What, if anything, joins the photo?</p></div></div>
+  <div class="r-cells r-tvs">
+    <article class="r-cell" data-code="A1" data-dir="a" data-title="Just the photo · A photo on the TV">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A1">A1</button><span class="r-name">Just the photo</span></div>
+      <div class="tv"><div class="s"><img class="fill" src="photos/tram.jpg" alt=""></div></div>
+      <p class="r-cap">Nothing is drawn on it, ever.</p>
+    </article>
+    <article class="r-cell" data-code="B1" data-dir="b" data-sug data-title="One splot · A photo on the TV">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B1">B1</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s"><img class="fill" src="photos/tram.jpg" alt=""><i class="blob abs" style="--who:var(--red);--shape:var(--blob1);left:64px;bottom:64px;width:104px;height:104px"></i></div></div>
+      <p class="r-cap">One small splot in the corner says whose it is. Anna is red.</p>
+    </article>
+    <article class="r-cell" data-code="C1" data-dir="c" data-title="White wall · A photo on the TV">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C1">C1</button><span class="r-name">White wall</span></div>
+      <div class="tv"><div class="s">
+        <img class="abs" style="right:0;top:0;width:1440px;height:1080px" src="photos/tram.jpg" alt="">
+        <div class="abs" style="left:64px;bottom:64px;width:370px">
+          <h1 style="font-size:68px;line-height:1.05">The yellow tram</h1>
+          <p style="font-size:44px;margin-top:12px"><em>Lisbon, in May</em></p>
+          <p class="row" style="font-size:44px;gap:16px;margin-top:40px"><i class="dot" style="--who:var(--red);width:32px;height:32px"></i>Anna</p>
+        </div>
+      </div></div>
+      <p class="r-cap">The whole photo, as tall as the TV. Its words stand in the white next to it.</p>
+    </article>
+    <article class="r-cell" data-code="D1" data-dir="d" data-title="Faces first · A photo on the TV">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D1">D1</button><span class="r-name">Faces first</span></div>
+      <div class="tv"><div class="s"><img class="fill" src="photos/tram.jpg" alt=""><span class="pic disc abs" style="--who:var(--red);--off:16px;left:72px;bottom:88px;width:156px;height:156px;background-image:url(photos/f-woman.jpg)"></span></div></div>
+      <p class="r-cap">Anna's face is there for the first two seconds. After that, only the photo.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s2">
+  <div class="r-head"><span class="r-num">2</span><div><h2>The opening</h2><p>The first screen of the show: the title, and who is in it.</p></div></div>
+  <div class="r-cells r-tvs">
+    <article class="r-cell" data-code="A2" data-dir="a" data-title="Just the photo · The opening">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A2">A2</button><span class="r-name">Just the photo</span></div>
+      <div class="tv"><div class="s"><div class="mid">
+        <h1 style="font-size:270px;line-height:1">Our 2026</h1>
+        <div class="row" style="gap:110px;margin-top:84px;font-size:52px;align-items:flex-start">
+          <div class="mid" style="gap:22px;height:auto"><i class="dot" style="--who:var(--red);width:150px;height:150px"></i>Anna</div>
+          <div class="mid" style="gap:22px;height:auto"><i class="dot" style="--who:var(--blue);width:150px;height:150px"></i>Ben</div>
+          <div class="mid" style="gap:22px;height:auto"><i class="dot" style="--who:var(--yellow);width:150px;height:150px"></i>Grandma Inge</div>
+          <div class="mid" style="gap:22px;height:auto"><i class="dot" style="--who:var(--green);width:150px;height:150px"></i>Mum</div>
+        </div>
+      </div></div></div>
+      <p class="r-cap">The title, and everyone as a dot.</p>
+    </article>
+    <article class="r-cell" data-code="B2" data-dir="b" data-sug data-title="One splot · The opening">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B2">B2</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s">
+        <i class="blob abs" style="--who:var(--red);--shape:var(--blob1);left:-120px;top:-200px;width:620px;height:620px;padding:190px 0 0 120px;font-size:70px">Anna</i>
+        <i class="blob abs" style="--who:var(--yellow);--shape:var(--blob2);right:-100px;top:-120px;width:560px;height:540px;padding:110px 90px 0 0;font-size:58px;line-height:1.05;color:var(--ink)">Grandma<br>Inge</i>
+        <i class="blob abs" style="--who:var(--blue);--shape:var(--blob3);right:140px;bottom:-230px;width:600px;height:580px;padding:0 0 220px;font-size:70px">Ben</i>
+        <i class="blob abs" style="--who:var(--green);--shape:var(--blob4);left:170px;bottom:-200px;width:520px;height:500px;padding:0 0 190px;font-size:70px">Mum</i>
+        <div class="mid"><h1 style="font-size:250px;line-height:1">Our 2026</h1></div>
+      </div></div>
+      <p class="r-cap">Everyone drifts in from the edges as a splot.</p>
+    </article>
+    <article class="r-cell" data-code="C2" data-dir="c" data-title="White wall · The opening">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C2">C2</button><span class="r-name">White wall</span></div>
+      <div class="tv"><div class="s" style="padding:0 140px;display:flex;flex-direction:column;justify-content:center">
+        <h1 style="font-size:290px;line-height:1">Our 2026</h1>
+        <div class="row" style="gap:64px;margin-top:70px;font-size:60px">
+          <span class="row" style="gap:18px"><i class="dot" style="--who:var(--red);width:40px;height:40px"></i>Anna</span>
+          <span class="row" style="gap:18px"><i class="dot" style="--who:var(--blue);width:40px;height:40px"></i>Ben</span>
+          <span class="row" style="gap:18px"><i class="dot" style="--who:var(--yellow);width:40px;height:40px"></i>Grandma Inge</span>
+          <span class="row" style="gap:18px"><i class="dot" style="--who:var(--green);width:40px;height:40px"></i>Mum</span>
+        </div>
+      </div></div>
+      <p class="r-cap">Set like the first page of a book.</p>
+    </article>
+    <article class="r-cell" data-code="D2" data-dir="d" data-title="Faces first · The opening">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D2">D2</button><span class="r-name">Faces first</span></div>
+      <div class="tv"><div class="s"><div class="mid">
+        <h1 style="font-size:190px;line-height:1">Our 2026</h1>
+        <div class="row" style="gap:116px;margin-top:96px;font-size:52px;font-weight:600;align-items:flex-start">
+          <div class="mid" style="gap:44px;height:auto"><span class="pic disc" style="--who:var(--red);--off:20px;width:270px;height:270px;background-image:url(photos/f-woman.jpg)"></span>Anna</div>
+          <div class="mid" style="gap:44px;height:auto"><span class="pic disc" style="--who:var(--blue);--off:20px;width:270px;height:270px;background-image:url(photos/f-cow.jpg)"></span>Ben</div>
+          <div class="mid" style="gap:44px;height:auto"><span class="pic disc" style="--who:var(--yellow);--off:20px;width:270px;height:270px;background-image:url(photos/f-flowers.jpg)"></span>Grandma Inge</div>
+          <div class="mid" style="gap:44px;height:auto"><span class="ini" style="--who:var(--green);width:270px;height:270px;font-size:130px">M</span>Mum</div>
+        </div>
+      </div></div></div>
+      <p class="r-cap">The people are the title page. Mum has no picture, so she is her colour.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s3">
+  <div class="r-head"><span class="r-num">3</span><div><h2>Someone says hello</h2><p>Before a person's photos: their picture, their name, their greeting.</p></div></div>
+  <div class="r-cells r-tvs">
+    <article class="r-cell" data-code="A3" data-dir="a" data-title="Just the photo · Someone says hello">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A3">A3</button><span class="r-name">Just the photo</span></div>
+      <div class="tv"><div class="s"><div class="row" style="height:100%;gap:110px;padding:0 150px">
+        <span class="pic" style="width:580px;height:580px;background-image:url(photos/f-cow.jpg)"></span>
+        <div>
+          <h1 class="row" style="font-size:230px;line-height:1;gap:40px"><i class="dot" style="--who:var(--blue);width:72px;height:72px"></i>Ben</h1>
+          <p style="font-size:80px;line-height:1.18;margin-top:30px;max-width:920px"><em>Merry Christmas everyone, sad I could not make it!</em></p>
+        </div>
+      </div></div></div>
+      <p class="r-cap">His picture, his name, his greeting.</p>
+    </article>
+    <article class="r-cell" data-code="B3" data-dir="b" data-sug data-title="One splot · Someone says hello">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B3">B3</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s">
+        <i class="blob abs" style="--who:var(--blue);--shape:var(--blob3);left:-170px;top:50px;width:1180px;height:1020px"></i>
+        <p class="abs" style="left:120px;top:330px;width:760px;font-size:80px;font-weight:600;line-height:1.14;color:#fff">Merry Christmas everyone, sad I could not make it!</p>
+        <span class="pic cut abs" style="--shape:var(--blob2);left:1010px;top:96px;width:390px;height:376px;background-image:url(photos/f-cow.jpg)"></span>
+        <h1 class="abs" style="left:1100px;top:520px;font-size:240px;line-height:1">Ben</h1>
+        <p class="abs quiet" style="left:1112px;top:786px;font-size:52px"><em>11 photos</em></p>
+      </div></div>
+      <p class="r-cap">The greeting is written into his splot. His picture is cut out the same way.</p>
+    </article>
+    <article class="r-cell" data-code="C3" data-dir="c" data-title="White wall · Someone says hello">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C3">C3</button><span class="r-name">White wall</span></div>
+      <div class="tv"><div class="s">
+        <span class="pic abs" style="left:64px;top:64px;width:300px;height:300px;background-image:url(photos/f-cow.jpg)"></span>
+        <div class="abs" style="left:64px;bottom:64px">
+          <h1 class="row" style="font-size:96px;gap:22px"><i class="dot" style="--who:var(--blue);width:44px;height:44px"></i>Ben</h1>
+          <p class="quiet" style="font-size:44px;margin-top:8px"><em>11 photos</em></p>
+        </div>
+        <p class="abs" style="left:560px;top:0;bottom:0;width:1230px;display:flex;align-items:center;font-size:128px;line-height:1.1"><em>Merry Christmas everyone, sad I could not make it!</em></p>
+      </div></div>
+      <p class="r-cap">The greeting is the picture.</p>
+    </article>
+    <article class="r-cell" data-code="D3" data-dir="d" data-title="Faces first · Someone says hello">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D3">D3</button><span class="r-name">Faces first</span></div>
+      <div class="tv"><div class="s"><div class="row" style="height:100%;gap:130px;padding:0 150px">
+        <span class="pic disc" style="--who:var(--blue);--off:30px;width:580px;height:580px;background-image:url(photos/f-cow.jpg)"></span>
+        <div>
+          <h1 style="font-size:200px;line-height:1">Ben</h1>
+          <div style="position:relative;margin-top:36px;max-width:880px;padding:44px 56px;border-radius:56px;background:var(--blue);color:#fff;font-size:64px;font-weight:600;line-height:1.16">
+            <i class="abs" style="left:-30px;top:58px;border:30px solid transparent;border-left:0;border-right-color:var(--blue)"></i>
+            Merry Christmas everyone, sad I could not make it!
+          </div>
+        </div>
+      </div></div></div>
+      <p class="r-cap">A flat speech bubble in his colour.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s4">
+  <div class="r-head"><span class="r-num">4</span><div><h2>Words</h2><p>A title or a place, when someone wrote one. Most photos will have neither.</p></div></div>
+  <div class="r-cells r-tvs">
+    <article class="r-cell" data-code="A4" data-dir="a" data-title="Just the photo · Words">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A4">A4</button><span class="r-name">Just the photo</span></div>
+      <div class="tv"><div class="s"><div class="mid">
+        <h1 style="font-size:190px;line-height:1.02">The yellow tram</h1>
+        <p style="font-size:72px;margin-top:30px"><em>Lisbon, in May</em></p>
+        <p class="row" style="font-size:52px;gap:20px;margin-top:76px"><i class="dot" style="--who:var(--red);width:40px;height:40px"></i>Anna</p>
+      </div></div></div>
+      <p class="r-cap">A white screen of their own, just before that photo.</p>
+    </article>
+    <article class="r-cell" data-code="B4" data-dir="b" data-sug data-title="One splot · Words">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B4">B4</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s"><div class="row" style="height:100%;justify-content:center;gap:76px">
+        <i class="blob" style="--who:var(--red);--shape:var(--blob1);width:340px;height:340px;font-size:66px">Anna</i>
+        <div>
+          <h1 style="font-size:172px;line-height:1.02">The yellow tram</h1>
+          <p style="font-size:70px;margin-top:22px"><em>Lisbon, in May</em></p>
+        </div>
+      </div></div></div>
+      <p class="r-cap">On white, next to the splot, just before that photo.</p>
+    </article>
+    <article class="r-cell" data-code="C4" data-dir="c" data-title="White wall · Words">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C4">C4</button><span class="r-name">White wall</span></div>
+      <div class="tv"><div class="s">
+        <img class="abs" style="right:0;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+        <div class="abs" style="left:110px;bottom:100px;width:900px">
+          <h1 style="font-size:150px;line-height:1">First day of summer</h1>
+          <p style="font-size:60px;margin-top:26px"><em>at the lake, in June</em></p>
+          <p class="row" style="font-size:48px;gap:18px;margin-top:54px"><i class="dot" style="--who:var(--green);width:36px;height:36px"></i>Mum</p>
+        </div>
+      </div></div>
+      <p class="r-cap">No screen of their own. Words stand beside the photo, as in C1. Beside an upright photo they get big.</p>
+    </article>
+    <article class="r-cell" data-code="D4" data-dir="d" data-title="Faces first · Words">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D4">D4</button><span class="r-name">Faces first</span></div>
+      <div class="tv"><div class="s"><div class="mid">
+        <span class="pic disc" style="--who:var(--red);--off:16px;width:180px;height:180px;background-image:url(photos/f-woman.jpg)"></span>
+        <h1 style="font-size:190px;line-height:1.02;margin-top:64px">The yellow tram</h1>
+        <p style="font-size:72px;margin-top:26px"><em>Lisbon, in May</em></p>
+      </div></div></div>
+      <p class="r-cap">On white, under the face, just before that photo.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s5">
+  <div class="r-head"><span class="r-num">5</span><div><h2>An upright photo</h2><p>A photo taken upright covers less than half a TV. What happens with the rest?</p></div></div>
+  <div class="r-cells r-tvs">
+    <article class="r-cell" data-code="A5" data-dir="a" data-title="Just the photo · An upright photo">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A5">A5</button><span class="r-name">Just the photo</span></div>
+      <div class="tv"><div class="s"><img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt=""></div></div>
+      <p class="r-cap">Whole, on white. Nothing else.</p>
+    </article>
+    <article class="r-cell" data-code="B5" data-dir="b" data-title="One splot · An upright photo">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B5">B5</button><span class="r-name">One splot</span></div>
+      <div class="tv"><div class="s">
+        <i class="blob abs" style="--who:var(--green);--shape:var(--blob4);left:120px;bottom:-150px;width:800px;height:780px"></i>
+        <p class="abs" style="left:262px;bottom:170px;font-size:68px;font-weight:600;color:#fff">Mum</p>
+        <img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+      </div></div>
+      <p class="r-cap">Whole, on white. The person's splot peeks out from behind it.</p>
+    </article>
+    <article class="r-cell" data-code="C5" data-dir="c" data-sug data-title="White wall · An upright photo">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C5">C5</button><span class="r-name">White wall</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s">
+        <img class="abs" style="left:288px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+        <img class="abs" style="left:1110px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-forest.jpg" alt="">
+        <div class="abs" style="left:40px;bottom:64px">
+          <p class="row" style="font-size:54px;gap:18px"><i class="dot" style="--who:var(--green);width:38px;height:38px"></i>Mum</p>
+        </div>
+      </div></div>
+      <p class="r-cap">Two upright photos share the screen. One alone still needs an answer: A5, B5, C4 or D5.</p>
+    </article>
+    <article class="r-cell" data-code="D5" data-dir="d" data-title="Faces first · An upright photo">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D5">D5</button><span class="r-name">Faces first</span></div>
+      <div class="tv"><div class="s">
+        <img class="abs" style="left:555px;top:0;width:810px;height:1080px;object-fit:cover" src="photos/p-woman.jpg" alt="">
+        <div class="abs row" style="left:72px;bottom:88px;gap:40px;font-size:60px;font-weight:600"><span class="ini" style="--who:var(--green);width:156px;height:156px;font-size:76px">M</span>Mum</div>
+      </div></div>
+      <p class="r-cap">Whole, on white. Face and name stay beside it.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s6">
+  <div class="r-head"><span class="r-num">6</span><div><h2>Phone: joining</h2><p>What a guest sees after tapping the invite link.</p></div></div>
+  <div class="r-cells r-phs">
+    <article class="r-cell" data-code="A6" data-dir="a" data-title="Just the photo · Phone: joining">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A6">A6</button><span class="r-name">Just the photo</span></div>
+      <div class="ph"><div class="s" style="padding:84px 28px 0">
+        <h1 style="font-size:54px;line-height:1">Our 2026</h1>
+        <p style="font-size:21px;line-height:1.35;margin-top:14px">Anna invites you to share a few photos. Everyone watches them together later.</p>
+        <p class="label" style="margin-top:40px">Your name</p>
+        <div class="name-line">Ben<i class="caret"></i></div>
+        <p class="label" style="margin-top:34px">Your colour</p>
+        <div class="row" style="gap:11px;margin-top:14px">
+          <i class="dot" style="--who:var(--red);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--orange);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--yellow);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--green);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--blue);width:46px;height:46px"></i>
+          <i class="dot" style="--who:var(--teal);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--plum);width:28px;height:28px"></i>
+          <i class="dot" style="--who:var(--pink);width:28px;height:28px"></i>
+        </div>
+        <div class="go">Join</div>
+      </div></div>
+      <p class="r-cap">A name, a colour, one round button.</p>
+    </article>
+    <article class="r-cell" data-code="B6" data-dir="b" data-sug data-title="One splot · Phone: joining">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B6">B6</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="ph"><div class="s" style="padding:84px 28px 0">
+        <h1 style="font-size:54px;line-height:1">Our 2026</h1>
+        <p style="font-size:21px;line-height:1.35;margin-top:14px">Anna invites you to share a few photos. Everyone watches them together later.</p>
+        <i class="blob" style="--who:var(--blue);--shape:var(--blob3);width:250px;height:240px;margin:44px auto 0;font-size:60px">
+          <span class="row">Ben<i class="caret" style="background:#fff"></i></span>
+        </i>
+        <p class="quiet" style="font-size:17px;text-align:center;margin-top:14px"><em>This is you. Tap it to change the colour.</em></p>
+        <div class="go cut">Join</div>
+      </div></div>
+      <p class="r-cap">You type your name into your own splot. The ink splot is the button.</p>
+    </article>
+    <article class="r-cell" data-code="C6" data-dir="c" data-title="White wall · Phone: joining">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C6">C6</button><span class="r-name">White wall</span></div>
+      <div class="ph"><div class="s" style="padding:84px 28px 0">
+        <h1 style="font-size:54px;line-height:1">Our 2026</h1>
+        <p style="font-size:21px;line-height:1.35;margin-top:14px">Anna invites you to share a few photos. Everyone watches them together later.</p>
+        <p class="label" style="margin-top:40px">Your name</p>
+        <div class="name-line">Ben<i class="caret"></i></div>
+        <p class="row" style="font-size:18px;gap:9px;margin-top:20px"><i class="dot" style="--who:var(--blue);width:18px;height:18px"></i>You are blue.</p>
+        <p style="font-size:46px;margin-top:64px"><span class="word">Join</span></p>
+      </div></div>
+      <p class="r-cap">No shapes at all. The action is an underlined word.</p>
+    </article>
+    <article class="r-cell" data-code="D6" data-dir="d" data-title="Faces first · Phone: joining">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D6">D6</button><span class="r-name">Faces first</span></div>
+      <div class="ph"><div class="s" style="padding:84px 28px 0">
+        <h1 style="font-size:54px;line-height:1">Our 2026</h1>
+        <p style="font-size:21px;line-height:1.35;margin-top:14px">Anna invites you to share a few photos. Everyone watches them together later.</p>
+        <div class="row" style="gap:20px;margin-top:40px">
+          <span class="pic disc" style="--who:var(--blue);--off:8px;width:104px;height:104px;display:grid;place-items:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+          <p style="font-size:18px;line-height:1.35">Add a picture<br><em class="quiet">if you like</em></p>
+        </div>
+        <p class="label" style="margin-top:34px">Your name</p>
+        <div class="name-line">Ben<i class="caret"></i></div>
+        <div class="bar">Join</div>
+      </div></div>
+      <p class="r-cap">A picture if you like, a name, one flat bar.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="s7">
+  <div class="r-head"><span class="r-num">7</span><div><h2>Phone: adding photos</h2><p>Where people spend their time before the show.</p></div></div>
+  <div class="r-cells r-phs">
+    <article class="r-cell" data-code="A7" data-dir="a" data-title="Just the photo · Phone: adding photos">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick A7">A7</button><span class="r-name">Just the photo</span></div>
+      <div class="ph"><div class="s">
+        <div style="padding:60px 24px 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <h1 style="font-size:40px;margin-top:12px">Our 2026</h1>
+          <p class="quiet" style="font-size:17px;margin-top:4px"><em>Disappears in 7 days</em></p>
+        </div>
+        <div class="tiles" style="margin-top:20px">
+          <img src="photos/t-tram.jpg" alt=""><img src="photos/t-beach.jpg" alt=""><img src="photos/t-cow.jpg" alt="">
+          <img src="photos/t-sparkler.jpg" alt=""><img src="photos/t-gondola.jpg" alt="">
+          <div class="add"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add more<small>7 left</small></div>
+        </div>
+        <div style="padding:18px 24px 0">
+          <p style="font-size:20px;line-height:1.35"><b>5 added.</b> You can add 7 more.</p>
+          <p style="font-size:17px;line-height:1.5;margin-top:12px"><i class="dot" style="--who:var(--red);width:13px;height:13px;margin-right:6px"></i>Anna and <i class="dot" style="--who:var(--yellow);width:13px;height:13px;margin-right:6px"></i>Grandma Inge are finished. <i class="dot" style="--who:var(--green);width:13px;height:13px;margin-right:6px"></i>Mum has added 3.</p>
+        </div>
+        <div class="go">I'm<br>finished</div>
+      </div></div>
+      <p class="r-cap">Photos touch the edges. Who is finished is a sentence.</p>
+    </article>
+    <article class="r-cell" data-code="B7" data-dir="b" data-sug data-title="One splot · Phone: adding photos">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick B7">B7</button><span class="r-name">One splot</span><span class="r-sug">suggested</span></div>
+      <div class="ph"><div class="s">
+        <div style="padding:60px 24px 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <h1 style="font-size:40px;margin-top:12px">Our 2026</h1>
+          <p class="quiet" style="font-size:17px;margin-top:4px"><em>Disappears in 7 days</em></p>
+        </div>
+        <div class="tiles" style="margin-top:20px">
+          <img src="photos/t-tram.jpg" alt=""><img src="photos/t-beach.jpg" alt=""><img src="photos/t-cow.jpg" alt="">
+          <img src="photos/t-sparkler.jpg" alt=""><img src="photos/t-gondola.jpg" alt="">
+          <div class="add"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add more<small>7 left</small></div>
+        </div>
+        <div style="padding:18px 24px 0">
+          <p style="font-size:20px;line-height:1.35"><b>5 added.</b> You can add 7 more.</p>
+          <div class="row" style="gap:16px;margin-top:16px;font-size:15px;align-items:flex-start">
+            <div class="mid" style="gap:5px;height:auto"><i class="blob" style="--who:var(--red);--shape:var(--blob1);width:48px;height:48px;font-size:22px">✓</i>Anna</div>
+            <div class="mid" style="gap:5px;height:auto"><i class="blob" style="--who:var(--yellow);--shape:var(--blob2);width:48px;height:46px;font-size:22px;color:var(--ink)">✓</i>Inge</div>
+            <div class="mid" style="gap:5px;height:auto"><i class="blob" style="--who:var(--green);--shape:var(--blob4);width:48px;height:47px;font-size:20px">3</i>Mum</div>
+          </div>
+        </div>
+        <div class="go cut">I'm<br>finished</div>
+      </div></div>
+      <p class="r-cap">A tick in a splot means that person is finished.</p>
+    </article>
+    <article class="r-cell" data-code="C7" data-dir="c" data-title="White wall · Phone: adding photos">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick C7">C7</button><span class="r-name">White wall</span></div>
+      <div class="ph"><div class="s" style="padding:60px 24px 0">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        <h1 style="font-size:40px;margin-top:12px">Our 2026</h1>
+        <p class="quiet" style="font-size:17px;margin-top:4px"><em>Disappears in 7 days</em></p>
+        <div class="cols" style="margin-top:20px">
+          <div><img src="photos/m-tram.jpg" alt=""><img src="photos/p-woman.jpg" alt=""></div>
+          <div><img src="photos/p-forest.jpg" alt=""><img src="photos/m-beach.jpg" alt=""></div>
+        </div>
+        <p style="font-size:20px;line-height:1.35;margin-top:18px"><b>4 added.</b> You can add 8 more.</p>
+        <p class="row" style="font-size:26px;gap:28px;margin-top:22px"><span class="word">Add more</span><span class="word">I'm finished</span></p>
+      </div></div>
+      <p class="r-cap">Photos shown whole, never squared off. Actions are words.</p>
+    </article>
+    <article class="r-cell" data-code="D7" data-dir="d" data-title="Faces first · Phone: adding photos">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick D7">D7</button><span class="r-name">Faces first</span></div>
+      <div class="ph"><div class="s">
+        <div style="padding:60px 24px 0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          <h1 style="font-size:40px;margin-top:12px">Our 2026</h1>
+          <p class="quiet" style="font-size:17px;margin-top:4px"><em>Disappears in 7 days</em></p>
+        </div>
+        <div class="tiles" style="margin-top:20px">
+          <img src="photos/t-tram.jpg" alt=""><img src="photos/t-beach.jpg" alt=""><img src="photos/t-cow.jpg" alt="">
+          <img src="photos/t-sparkler.jpg" alt=""><img src="photos/t-gondola.jpg" alt="">
+          <div class="add"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#201D1D" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add more<small>7 left</small></div>
+        </div>
+        <div style="padding:18px 24px 0">
+          <p style="font-size:20px;line-height:1.35"><b>5 added.</b> You can add 7 more.</p>
+          <div class="row" style="gap:22px;margin-top:18px;font-size:15px;align-items:flex-start">
+            <div class="mid" style="gap:10px;height:auto"><span class="pic disc" style="--who:var(--red);--off:5px;width:52px;height:52px;background-image:url(photos/f-woman.jpg)"></span>Anna ✓</div>
+            <div class="mid" style="gap:10px;height:auto"><span class="pic disc" style="--who:var(--yellow);--off:5px;width:52px;height:52px;background-image:url(photos/f-flowers.jpg)"></span>Inge ✓</div>
+            <div class="mid" style="gap:10px;height:auto"><span class="ini" style="--who:var(--green);width:52px;height:52px;font-size:24px">M</span>Mum, 3</div>
+          </div>
+        </div>
+        <div class="bar">I'm finished</div>
+      </div></div>
+      <p class="r-cap">The family as faces, with a tick when they're finished.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="q1">
+  <div class="r-head"><span class="r-num">Q1</span><div><h2>Does a photo fill the TV?</h2><p>A phone photo is taller than a TV. Filling the screen cuts a strip off the top and one off the bottom, a quarter of the photo in all. Upright photos are never cut in any look; that is screen 5.</p></div></div>
+  <div class="r-cells r-opts">
+    <article class="r-cell" data-code="Q1a" data-one="Q1" data-sug data-title="Q1 · Does a photo fill the TV? · Fill the screen">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q1a">Q1a</button><span class="r-name">Fill the screen</span><span class="r-sug">suggested</span></div>
+      <div class="tv"><div class="s"><img class="fill" src="photos/tram.jpg" alt=""></div></div>
+      <p class="r-cap">Edge to edge. Looks A, B and D do this.</p>
+    </article>
+    <article class="r-cell" data-code="Q1b" data-one="Q1" data-title="Q1 · Does a photo fill the TV? · Always whole">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q1b">Q1b</button><span class="r-name">Always whole</span></div>
+      <div class="tv"><div class="s"><img class="abs" style="left:240px;top:0;width:1440px;height:1080px" src="photos/tram.jpg" alt=""></div></div>
+      <p class="r-cap">Nothing is cut. White on both sides, or on one side with the words, as in C1.</p>
+    </article>
+    <article class="r-cell" data-code="Q1c" data-one="Q1" data-title="Q1 · Does a photo fill the TV? · Fill, and drift">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q1c">Q1c</button><span class="r-name">Fill, and drift</span></div>
+      <div class="tv"><div class="s"><img class="fill drift" src="photos/tram.jpg" alt=""></div></div>
+      <p class="r-cap">Fills the screen and moves slowly, so the cut strips come into view. This one is moving.</p>
+    </article>
+    <article class="r-cell">
+      <div class="r-tag"><span class="r-name">For reference</span></div>
+      <div class="tv"><div class="s">
+        <img class="abs" style="left:240px;top:0;width:1440px;height:1080px" src="photos/tram.jpg" alt="">
+        <i class="abs" style="left:240px;top:0;width:1440px;height:135px;background:rgba(255,255,255,0.74);border-bottom:6px dashed var(--ink)"></i>
+        <i class="abs" style="left:240px;bottom:0;width:1440px;height:135px;background:rgba(255,255,255,0.74);border-top:6px dashed var(--ink)"></i>
+      </div></div>
+      <p class="r-cap">The two pale strips are what Q1a cuts.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="q2">
+  <div class="r-head"><span class="r-num">Q2</span><div><h2>What is a person?</h2><p>Everybody has one colour. This decides how they look everywhere: on the opening, beside their photos, on the phone.</p></div></div>
+  <div class="r-cells r-stack">
+    <article class="r-cell" data-code="Q2a" data-one="Q2" data-title="Q2 · What is a person? · A dot">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q2a">Q2a</button><span class="r-name">A dot</span></div>
+      <div class="strip"><div class="s"><div class="row" style="height:100%;justify-content:center;gap:150px;font-size:56px;align-items:flex-start;padding-top:86px">
+          <div class="mid" style="gap:28px;height:auto"><i class="dot" style="--who:var(--red);width:220px;height:220px"></i>Anna</div>
+          <div class="mid" style="gap:28px;height:auto"><i class="dot" style="--who:var(--blue);width:220px;height:220px"></i>Ben</div>
+          <div class="mid" style="gap:28px;height:auto"><i class="dot" style="--who:var(--yellow);width:220px;height:220px"></i>Grandma Inge</div>
+          <div class="mid" style="gap:28px;height:auto"><i class="dot" style="--who:var(--green);width:220px;height:220px"></i>Mum</div>
+      </div></div></div>
+      <p class="r-cap">A plain round dot. Their picture shows once, when they say hello. Looks A and C.</p>
+    </article>
+    <article class="r-cell" data-code="Q2b" data-one="Q2" data-sug data-title="Q2 · What is a person? · A splot">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q2b">Q2b</button><span class="r-name">A splot</span><span class="r-sug">suggested</span></div>
+      <div class="strip"><div class="s"><div class="row" style="height:100%;justify-content:center;gap:90px">
+          <i class="blob" style="--who:var(--red);--shape:var(--blob1);width:350px;height:350px;font-size:68px">Anna</i>
+          <i class="blob" style="--who:var(--blue);--shape:var(--blob3);width:350px;height:338px;font-size:68px">Ben</i>
+          <i class="blob" style="--who:var(--yellow);--shape:var(--blob2);width:360px;height:348px;font-size:54px;line-height:1.05;color:var(--ink)">Grandma<br>Inge</i>
+          <i class="blob" style="--who:var(--green);--shape:var(--blob4);width:350px;height:336px;font-size:68px">Mum</i>
+      </div></div></div>
+      <p class="r-cap">A hand-cut shape, a different one for everybody, with the name inside. Their picture shows once, cut out the same way. Look B.</p>
+    </article>
+    <article class="r-cell" data-code="Q2c" data-one="Q2" data-title="Q2 · What is a person? · Their face">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q2c">Q2c</button><span class="r-name">Their face</span></div>
+      <div class="strip"><div class="s"><div class="row" style="height:100%;justify-content:center;gap:130px;font-size:52px;align-items:flex-start;padding-top:86px">
+          <div class="mid" style="gap:28px;height:auto;font-weight:600;gap:42px"><span class="pic disc" style="--who:var(--red);--off:18px;width:230px;height:230px;background-image:url(photos/f-woman.jpg)"></span>Anna</div>
+          <div class="mid" style="gap:28px;height:auto;font-weight:600;gap:42px"><span class="pic disc" style="--who:var(--blue);--off:18px;width:230px;height:230px;background-image:url(photos/f-cow.jpg)"></span>Ben</div>
+          <div class="mid" style="gap:28px;height:auto;font-weight:600;gap:42px"><span class="pic disc" style="--who:var(--yellow);--off:18px;width:230px;height:230px;background-image:url(photos/f-flowers.jpg)"></span>Grandma Inge</div>
+          <div class="mid" style="gap:28px;height:auto;font-weight:600;gap:42px"><span class="ini" style="--who:var(--green);width:230px;height:230px;font-size:112px">M</span>Mum</div>
+      </div></div></div>
+      <p class="r-cap">Their picture everywhere, with the colour as a flat disc behind it. No picture means a letter. Look D.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="q3">
+  <div class="r-head"><span class="r-num">Q3</span><div><h2>Which Cooper?</h2><p>Big Walk's site uses Cooper Light and Cooper Medium, a commercial typeface. Their font files are not ours to copy.</p></div></div>
+  <div class="r-cells r-words">
+    <article class="r-cell" data-code="Q3a" data-one="Q3" data-sug>
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q3a">Q3a</button><span class="r-name">Cooper*, the free one</span><span class="r-sug">suggested</span></div>
+      <div class="r-card r-type"><b>Our 2026</b><span>Merry Christmas everyone, <em>sad I could not make it!</em></span></div>
+      <p class="r-cap">An open-licence redrawing of the same typeface. Free to ship. Every screen on this page uses it.</p>
+    </article>
+    <article class="r-cell" data-code="Q3b" data-one="Q3">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q3b">Q3b</button><span class="r-name">Cooper BT Medium, bought</span></div>
+      <p class="r-cap">The exact cut you named. It needs a web licence before we can ship it, and it isn't on this machine, so there is no sample here. Swapping it in later is one file.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="q4">
+  <div class="r-head"><span class="r-num">Q4</span><div><h2>The colours</h2><p>Ink, red, yellow, blue and green are Big Walk's exact values. I added four more so a family of eight doesn't run out. Yellow is faint as a small dot on white (A2, C2) and fine as a big shape (B2).</p></div></div>
+  <div class="r-card r-palette">
+    <div><h3>From Big Walk</h3><div class="r-swatches"><div class="r-sw"><i style="--c:#201D1D"></i>Ink<code>#201D1D</code></div><div class="r-sw"><i style="--c:#BB3102"></i>Red<code>#BB3102</code></div><div class="r-sw"><i style="--c:#F5CC47"></i>Yellow<code>#F5CC47</code></div><div class="r-sw"><i style="--c:#4B72B0"></i>Blue<code>#4B72B0</code></div><div class="r-sw"><i style="--c:#1C9063"></i>Green<code>#1C9063</code></div></div></div>
+    <div><h3>Added by me</h3><div class="r-swatches"><div class="r-sw"><i style="--c:#E2702F"></i>Orange<code>#E2702F</code></div><div class="r-sw"><i style="--c:#2B9A98"></i>Teal<code>#2B9A98</code></div><div class="r-sw"><i style="--c:#8C3A6B"></i>Plum<code>#8C3A6B</code></div><div class="r-sw"><i style="--c:#EFA3B5"></i>Pink<code>#EFA3B5</code></div></div></div>
+  </div>
+  <div class="r-cells r-words">
+    <article class="r-cell" data-code="Q4a" data-one="Q4" data-sug>
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q4a">Q4a</button><span class="r-name">Good as they are</span><span class="r-sug">suggested</span></div>
+      <p class="r-cap">Use all eight.</p>
+    </article>
+    <article class="r-cell" data-code="Q4b" data-one="Q4">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q4b">Q4b</button><span class="r-name">Change the added four</span></div>
+      <p class="r-cap">Keep Big Walk's. Tell me what the others should feel like.</p>
+    </article>
+    <article class="r-cell" data-code="Q4c" data-one="Q4">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick Q4c">Q4c</button><span class="r-name">Move away from Big Walk</span></div>
+      <p class="r-cap">The same idea, every colour shifted a little so it is our own. Worth it if this ever goes public.</p>
+    </article>
+  </div>
+</section>
+
+<section class="r-sec" id="next">
+  <div class="r-head"><span class="r-num">N</span><div><h2>Not drawn yet</h2><p>Screens the app has that aren't drawn in the new look. Pick the ones you want to see before I build.</p></div></div>
+  <div class="r-cells r-words">
+    <article class="r-cell" data-code="N1">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick N1">N1</button><span class="r-name">The phone as the remote</span></div>
+      <p class="r-cap">What you hold while the show runs on the TV.</p>
+    </article>
+    <article class="r-cell" data-code="N2">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick N2">N2</button><span class="r-name">The map</span></div>
+      <p class="r-cap">The trip from one photo's place to the next.</p>
+    </article>
+    <article class="r-cell" data-code="N3">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick N3">N3</button><span class="r-name">The last screen</span></div>
+      <p class="r-cap">Every photo at once, when the show ends.</p>
+    </article>
+    <article class="r-cell" data-code="N4">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick N4">N4</button><span class="r-name">Waiting for everyone</span></div>
+      <p class="r-cap">Who is finished, and the moment the show may start.</p>
+    </article>
+    <article class="r-cell" data-code="N5">
+      <div class="r-tag"><button class="r-code" type="button" aria-pressed="false" aria-label="Pick N5">N5</button><span class="r-name">The TV before the show</span></div>
+      <p class="r-cap">The code you type on your phone to connect.</p>
+    </article>
+  </div>
+</section>
+
+<footer class="r-tray">
+  <b>Your picks</b>
+  <span class="r-list is-empty" id="r-list"></span>
+  <button type="button" id="r-suggest">Take the suggestion</button>
+  <button type="button" id="r-clear">Clear</button>
+  <button type="button" id="r-copy" class="r-main">Copy</button>
+</footer>
+
+<dialog class="r-stage" id="r-stage" aria-label="One screen, large">
+  <div class="r-stage-head">
+    <button class="r-code" type="button" id="r-stage-pick" aria-pressed="false"></button>
+    <div class="r-stage-text"><b id="r-stage-title"></b><span id="r-stage-cap"></span></div>
+    <span class="r-keys">← → look · ↑ ↓ screen · P picks · Esc closes</span>
+    <button class="r-close" type="button" id="r-close">Close</button>
+  </div>
+  <div class="r-stage-body" id="r-stage-body" tabindex="-1"></div>
+  <button class="r-step r-prev" type="button" id="r-prev" aria-label="Previous look">‹</button>
+  <button class="r-step r-next" type="button" id="r-next" aria-label="Next look">›</button>
+</dialog>
+
+<script src="review.js"></script>
+</body>
+</html>

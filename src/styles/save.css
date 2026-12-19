@@ -1,0 +1,43 @@
+/*
+ * "Save the photos" (src/app/Save.tsx): a tray with one ink pebble, a line of honesty, and everyone's names to
+ * narrow it down. Flat like the rest (app.css): ink on white, colour only in a person's splot.
+ */
+/* A dialog (700 px and up) is centred, so opening someone's photos would move its top, and the word just clicked,
+   by half their height. This one changes height: it hangs from the top and only grows down. */
+@media (min-width: 700px) {
+  .scrim:has(.stack.save) { align-items: flex-start; padding-top: max(24px, 8dvh); }
+  .scrim:has(.stack.save) .tray { max-height: calc(100dvh - 2 * max(24px, 8dvh)); }
+}
+.save > .words { margin-top: -6px; }
+
+/* People: a tick, their splot, their name and how many; "Pick" opens their photos under them. */
+.save-people { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.save-person { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.save-person .check { flex: 1; min-width: 0; }
+/* app.css lets a `.check`'s text span grow; the splot is a span too and keeps its size. */
+.save-person .check > .splot { flex: none; }
+.save-who { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+/* A long name is cut at its own end (the left, for Arabic: a <bdi> takes the name's direction); how many never is. */
+.save-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.save-person .check .save-who small { display: inline; flex: none; font-style: normal; font-size: 16px; }
+.save-person .word { flex: none; font-size: 18px; }
+/* Some of a person's photos chosen: a dash in the box. */
+.save input[type="checkbox"]:indeterminate { background: var(--ink); }
+.save input[type="checkbox"]:indeterminate::after { content: ""; width: 12px; height: 2.5px; background: #fff; }
+
+.save-grid { grid-template-columns: repeat(4, 1fr); margin: 6px 0 10px; }
+.save-tile { cursor: pointer; }
+.save-tile img, .save-tile .img-wait { transition: opacity 160ms var(--ease-out); }
+/* Left out: faded, an empty box in the corner. Chosen: the photo as it is, an ink box with a tick. */
+.save-tile:not(.on) img { opacity: 0.35; }
+.save-mark { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; border: 1.5px solid var(--ink); background: var(--bg); color: #fff; }
+.save-tile.on .save-mark { background: var(--ink); }
+.save-mark svg { width: 16px; height: 16px; }
+
+/* How far it is: one line and a bar under it that keep their place. */
+.save-going { position: relative; min-height: 34px; }
+.save-going p { font-size: 20px; }
+.save-bar { margin-top: 8px; height: 3px; background: var(--empty); overflow: hidden; }
+.save-bar span { display: block; width: 100%; height: 100%; background: var(--ink); transform-origin: left; transition: transform 300ms var(--ease-out); }
+.save-stop { align-self: center; }
+.word.inline { display: inline; min-height: 0; font-size: inherit; }

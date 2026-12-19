@@ -1,0 +1,22 @@
+/*
+ * The app's one typeface, Cooper* by indestructible type* (SIL Open Font License, ./fonts/OFL.txt), self-hosted:
+ * Regular for sentences, Italic for asides, SemiBold for names, titles and actions. Vite gives each file a hashed
+ * name and the service worker precaches it (vite.config.ts), so it is there offline from the first visit on.
+ * The two upright files are preloaded (vite.config.ts, preloadFont), so on most first visits nothing swaps.
+ */
+@font-face { font-family: "Cooper"; src: url("./fonts/Cooper-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cooper"; src: url("./fonts/Cooper-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cooper"; src: url("./fonts/Cooper-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+/*
+ * A stand-in with Cooper's measurements, so the page doesn't move when Cooper arrives (a first visit on a slow line).
+ * Until then text is drawn in Georgia, scaled to take the same room: the letters change when the font swaps in,
+ * the lines and the layout don't. Generated, not guessed: widths of the app's own strings in Cooper against
+ * Georgia at each weight and style, and Cooper's ascent 1.25 / descent 0.43 / line gap 0 (the overrides are
+ * divided by size-adjust). Re-measure if the font files change. Where there is no Georgia (Android) the system's
+ * serif stands in unadjusted. Every line in the app has an explicit line-height, so a swap never changes a
+ * line's height either way.
+ */
+@font-face { font-family: "Cooper Fallback"; src: local("Georgia"); font-weight: 100 499; font-style: normal; size-adjust: 92.06%; ascent-override: 135.78%; descent-override: 46.71%; line-gap-override: 0%; }
+@font-face { font-family: "Cooper Fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 500 1000; font-style: normal; size-adjust: 85.60%; ascent-override: 146.03%; descent-override: 50.23%; line-gap-override: 0%; }
+@font-face { font-family: "Cooper Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-weight: 100 1000; font-style: italic; size-adjust: 83.82%; ascent-override: 149.13%; descent-override: 51.30%; line-gap-override: 0%; }

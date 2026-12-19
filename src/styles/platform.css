@@ -1,0 +1,169 @@
+/*
+ * The platform layer: the few lines that make the app feel installed on a phone instead of a website in a
+ * browser (handbook pwa/ios-standalone.md, design/principles.md "Controls are never text" and "Never leave a
+ * colour for the browser or the system to choose"). The show carries its own copy of what it needs in
+ * src/show/show.css, because /demo/show loads it without this file.
+ */
+
+/* The page never bounces or pulls to refresh as a whole (a tray, the show's swipes and the photo grid have
+   their own scrolling), and a double tap anywhere doesn't zoom it: the next tap then lands on whatever grew
+   under the finger. Pinching to zoom still works. */
+html,
+body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Never a colour the browser or the system picks: the caret, a checkbox's tick, selected words in a field
+   and a field the browser filled in stay black and white like the rest. */
+:root {
+  caret-color: var(--fg);
+  accent-color: var(--fg);
+}
+::selection {
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+input:autofill,
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--fg);
+  transition: background-color 0s 100000s;
+}
+
+/* On a phone, a long press doesn't select plain text, as in an app (iOS draws that selection in its own blue
+   whatever the page says). Fields stay selectable, and the invite link is in a field. */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+/* A control's words are never text to select, on a phone or a computer, and a long press on one opens no
+   callout ("Open in new tab", "Save to Photos"). By what an element is, so a new control is covered from the
+   start. Every link in the app is a control (a button, a row, "back"). */
+:where(button, select, label, summary, a, [role="button"], [role="radio"], [role="checkbox"], [role="switch"], [role="tab"], [role="option"], [role="menuitem"]) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+:where(button, a, label) :is(img, svg, video) {
+  -webkit-user-drag: none;
+}
+input:not([type="checkbox"], [type="radio"]),
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* Pictures you tap to aim (where a photo is cropped, where your face is) aren't pictures to save. */
+.preview,
+.face-crop {
+  -webkit-touch-callout: none;
+}
+.preview :is(img, video),
+.face-crop img {
+  -webkit-user-drag: none;
+}
+
+/* A press shows the moment the finger lands, not when it lifts: the browser's grey flash is gone (above), so
+   this is the only feedback a tap gets. It lands fast and lets go on the curve (the handbook's press: 0.97 and
+   a little opacity, 140 ms). Zero specificity: anything with a press of its own keeps it. A mix's row on the
+   home screen is a link that is a control, and gets it too. The screen's main action (`.go`, a button or a link)
+   has its own press, the ink giving under the thumb (app.css), and is left out here so the two don't add up. */
+:where(button:not(.go), .button, a.mix-row) {
+  transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+:where(button:not(.go), .button, a.mix-row):active:not(:disabled) {
+  transform: scale(0.97);
+  opacity: 0.88;
+  transition-duration: 60ms;
+}
+
+/* ---- Trays ---- */
+
+/* The page behind an open tray stays where it is: a drag on the dim part doesn't scroll it. */
+html:has(.scrim) {
+  overflow: hidden;
+}
+/* A tray scrolls on its own; a double tap in it doesn't zoom either (touch-action stops at a scroller). */
+.tray {
+  touch-action: manipulation;
+}
+/* With the keyboard up, the tray sits in the part of the screen that can still be seen (src/viewport.ts):
+   above the keyboard and Safari's bar over it, so its field and its button aren't hidden under them. Its
+   bottom padding was for the home bar, which the keyboard covers. */
+.keyboard-up .scrim {
+  bottom: auto;
+  top: var(--overlay-top, 0px);
+  height: var(--overlay-height, 100dvh);
+  /* The dim still covers the whole page: iOS's bar over the keyboard is glass, and the page behind showed
+     through it undimmed. */
+  box-shadow: 0 0 0 100vmax var(--scrim);
+}
+.keyboard-up .tray {
+  /* Below the clock too: installed, the page reaches under the status bar, and the tray's title sat under it. */
+  max-height: calc(var(--overlay-height, 100dvh) - max(12px, env(safe-area-inset-top, 0px)));
+  padding-bottom: 16px;
+}
+/* A tray is often taller than what the keyboard leaves (New mix: name, colours, how long, how many), and its
+   button was below the fold: after typing your name, "Make the mix" was nowhere to be seen, and a tap where it
+   had been landed on the keyboard (iOS 27 simulator). While typing, the tray's one main button stays at the
+   bottom of what can be seen, on a full-width flat white band (like .pick-bar) so what scrolls under it is
+   cleanly hidden edge-to-edge instead of clipped by a white box around the pebble. */
+.keyboard-up .tray:has(> form:last-child .tray-foot) {
+  padding-bottom: 0;
+}
+.keyboard-up .tray .tray-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--bg);
+  margin: 0 calc(-1 * max(env(safe-area-inset-right), var(--gutter))) 0 calc(-1 * max(env(safe-area-inset-left), var(--gutter)));
+  padding: 12px max(env(safe-area-inset-right), var(--gutter)) 14px max(env(safe-area-inset-left), var(--gutter));
+}
+.keyboard-up .tray .tray-foot .go {
+  margin-top: 0;
+}
+/* The field with the caret is brought into view above that band, never under it (src/viewport.ts scrolls
+   it there; this keeps the button's height plus its band clear). */
+.keyboard-up .tray {
+  scroll-padding-bottom: 140px;
+}
+/* A tray with a quiet "More" under its fields (a photo's details, "You"): the field with the caret leaves room
+   for that line too, so the pinned band doesn't sit on it while typing. */
+.keyboard-up .tray form:has(.quiet-more) :is(input, textarea) {
+  scroll-margin-bottom: 52px;
+}
+
+/* One caret at a time: a centred field's placeholder ("K7M 2RP") steps aside while it has the caret, which
+   otherwise blinks in the middle of it. */
+.code-input:focus::placeholder {
+  color: transparent;
+}
+
+/* ---- Pages that are light whatever the phone's theme ---- */
+
+/* Safari tints its toolbars, and the strip behind the clock, from the page's background: the show's and the TV
+   pages' true white, the same as the theme-color the show sets (src/bars.ts). */
+html:has(.show-root, .tv, .waiting),
+html:has(.show-root, .tv, .waiting) body {
+  background: #fff;
+}
+
+/* ---- Installed on an iPhone ---- */
+
+/* iOS 26 (WebKit bug 301108): a page no taller than the viewport loses the strip under the status bar. */
+@media (display-mode: standalone) {
+  html {
+    min-height: min(100lvh, calc(100% + env(safe-area-inset-top)));
+  }
+}
+/* iOS sometimes reports a viewport shorter than the screen and leaves a strip at the bottom: there the app
+   takes the screen's own height (src/viewport.ts sets it only then). */
+.standalone .screen {
+  min-height: var(--app-height, 100dvh);
+}
+.standalone .show-root {
+  height: var(--app-height, 100dvh);
+}

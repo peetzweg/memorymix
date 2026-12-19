@@ -1,0 +1,550 @@
+/*
+ * The phone's look (docs/mockups, look B, "One splot"). It is about what people add, not the app: true white,
+ * ink, Cooper, and one flat splot of colour per person. Flat: no shadows, gradients, blur, cards, pills, badges or
+ * decorative borders. An action is either the screen's one ink pebble with a word in it (`.go`: cut like a splot,
+ * but as wide as its word, so it never reads as a person) or a plain underlined word (`.word`). Hairlines only
+ * where a text field needs one. Colour always means a person (their splot); never a button, a link or a status.
+ * Light only.
+ */
+:root {
+  /* Motion tokens (the handbook's): almost everything, and big moves like a tray. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --bg: #ffffff;
+  --ink: #201d1d;
+  --fg: var(--ink);
+  /* Ink at 62% on white, as a solid colour: asides and counts. 5.1:1 on white. */
+  --quiet: #6e6b6b;
+  /* An empty place for a photo, and a picture on its way. */
+  --empty: #f3f2f2;
+  --scrim: rgb(32 29 29 / 0.4);
+  --gutter: 24px;
+  --font: "Cooper", "Cooper Fallback", Georgia, serif;
+  color-scheme: light;
+  font-family: var(--font);
+  font-weight: 400;
+  /* Cooper comes in 400 and 600 (and an italic 400): never a bolder or slanted copy made up by the browser. */
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.005em; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 600; }
+p { line-height: 1.35; }
+b, strong { font-weight: 600; }
+em { font-style: italic; }
+.quiet { color: var(--quiet); }
+/* An error says what happened and what to do, in ink like everything else: words, not a red box. */
+.warn { font-weight: 600; }
+h1, h2, h3, p, li, button, a, label, .who, bdi { overflow-wrap: anywhere; }
+.small { font-size: 16px; }
+/* A long mix name (up to 60 letters) steps down, so the screen's one action still fits on the first screen. */
+.screen > h1.long { font-size: 30px; line-height: 1.08; }
+/* A code read off the TV stays in one piece. */
+.nowrap { white-space: nowrap; overflow-wrap: normal; }
+.aside { font-style: italic; color: var(--quiet); font-size: 17px; line-height: 1.35; }
+.tnum { font-variant-numeric: tabular-nums; }
+/* For a screen reader only. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---- A screen ---- */
+.screen {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), var(--gutter)) calc(env(safe-area-inset-bottom) + 32px) max(env(safe-area-inset-left), var(--gutter));
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+  line-height: 1.35;
+}
+@media (max-width: 359px) { .screen { --gutter: 18px; } }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin: 0 -10px; }
+.brand { font-weight: 600; font-size: 20px; padding: 0 10px; }
+.back, .icon { display: inline-grid; place-items: center; min-width: 48px; min-height: 48px; color: inherit; background: none; border: 0; padding: 0; text-decoration: none; cursor: pointer; }
+.back svg, .icon svg { display: block; }
+.screen > h1 { margin-top: 12px; }
+.lede { font-size: 21px; line-height: 1.35; margin-top: 14px; text-wrap: pretty; }
+.gap { flex: 1; min-height: 24px; }
+
+/* ---- Actions ---- */
+button, .button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+/* A plain underlined word: everything that isn't the screen's one main action. */
+.word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-align: left;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.word:disabled { color: var(--quiet); }
+/* A finger is wider than a short word ("Pick", "Hide", "Back") and the tight lines keep theirs 40 px tall: the
+   part you can tap reaches a little past the word, without moving anything. */
+.word { position: relative; }
+.word::after { content: ""; position: absolute; inset: -4px -8px; }
+/* Two labels in one place: the button keeps the width of the longer one. */
+.swap { display: inline-grid; }
+.swap > span { grid-area: 1 / 1; }
+.swap > [aria-hidden="true"] { visibility: hidden; }
+a.word { transition: opacity 140ms var(--ease-out); }
+a.word:active { opacity: 0.55; transition-duration: 60ms; }
+.words { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+.words.center { justify-content: center; }
+.stack-words { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+
+/* The ink pebble: one per screen, the word in it white (src/app/ui.tsx, Go). Its edge is cut like a person's splot
+   (src/app/splot.ts, Pebble), but it is wide where a person is round. Its size comes from here and from the word,
+   the same on every screen and in a tray, never from the drawing, which follows the box: 84 px tall, at least 1.45
+   times as wide, 24 px either side of the word. Past 160 px the word goes to two balanced lines and the pebble
+   grows a little taller, 21 px above and below them (Go narrows the word's box to its longer line). */
+.go {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: calc(84px * 1.45);
+  min-height: 84px;
+  padding: 21px 24px;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  align-self: center;
+}
+.go > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transform-origin: 50% 50%; }
+.go-ink { fill: var(--ink); }
+.go:disabled .go-ink { fill: var(--quiet); }
+.go-in { position: relative; display: block; max-width: 160px; text-wrap: balance; }
+/* The keyboard's ring: the pebble's own outline twice behind the ink, so it shows 3 px of white, then 3 px of ink. */
+.go-ring-out, .go-ring-gap { display: none; fill: none; stroke-linejoin: round; }
+.go-ring-out { stroke: var(--ink); stroke-width: 12px; }
+.go-ring-gap { stroke: var(--bg); stroke-width: 6px; }
+/* At the end of a screen, centred, with room under it. */
+.end { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: auto; padding-top: 28px; }
+/* The main action before the show: straight under your photos, not pushed to the bottom, and the people come after it. */
+.end.first { margin-top: 0; padding-top: 20px; padding-bottom: 8px; }
+
+/* ---- People ---- */
+.splot { position: relative; display: inline-grid; place-items: center; flex: none; vertical-align: top; font-weight: 600; line-height: 1; text-align: center; }
+.splot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.splot-in { position: relative; display: grid; place-items: center; max-width: 76%; }
+.splot-in svg { width: 1em; height: 1em; }
+.splot-pic { animation: fade 200ms var(--ease-out); }
+/* You, at the top of a mix, like a profile: your splot or picture, your name and your hello. It opens "You". */
+.mix-head { display: flex; flex-direction: column; }
+.you { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; margin-top: 16px; text-align: left; }
+.you > .splot { font-size: 22px; }
+/* Its box is square whatever its shape (a shape is 0.8 to 1.25 as tall as wide, and can arrive a moment after the
+   page), the shape drawn to fit inside: the row never changes height under you. */
+.you > .splot { height: 60px; aspect-ratio: auto; }
+.you-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.you-name { font-size: 22px; font-weight: 600; line-height: 1.15; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
+.you-say { font-size: 17px; line-height: 1.3; font-style: italic; color: var(--quiet); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+/* Nothing said yet: what you can do here, as a word. */
+.you-ask { -webkit-line-clamp: 2; font-style: normal; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* Who's in: small splots in one row, "Invite" first, a tick for finished, a number for how many so far; the name
+   under it. The row scrolls sideways and never grows down, so what comes after it stays put however many are in. */
+.who-in { margin-top: 12px; }
+.people { list-style: none; margin: 0 -8px; padding: 8px; display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.people::-webkit-scrollbar { display: none; }
+/* It scrolls, so it cuts off what's outside it: the room around the splots (taken back by the negative margin)
+   keeps a keyboard's focus ring whole. On a phone it runs to the screen's edges, like the photos. */
+@media (max-width: 559px) {
+  .people { margin: 0 calc(-1 * max(env(safe-area-inset-left), var(--gutter))); padding-inline: max(env(safe-area-inset-left), var(--gutter)); scroll-padding-inline: max(env(safe-area-inset-left), var(--gutter)); }
+}
+.people li { flex: none; display: grid; grid-template-rows: 54px auto; justify-items: center; align-items: center; gap: 4px; width: 72px; font-size: 15px; line-height: 1.15; text-align: center; }
+.people .splot { font-size: 24px; font-variant-numeric: tabular-nums; }
+.people .who { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; overflow-wrap: normal; }
+/* With a mouse, a row that scrolls sideways (its scrollbar hidden) can't be reached: there it wraps instead. It
+   grows down by a row for every seven or so people, which on a laptop's first screen there is room for. */
+@media (min-width: 560px) and (pointer: fine), (min-width: 1000px) {
+  .people { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+}
+/* Your own splot is a button: a real box (not `display: contents`, which has no press and drops out of some
+   screen readers), laid out like the others. */
+.people li > button { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; justify-items: center; align-items: center; gap: inherit; width: 100%; font: inherit; line-height: inherit; text-align: center; cursor: pointer; }
+/* Someone who is in but not listed yet (the list comes a moment after you join): their place, kept empty. */
+.people .person-wait { visibility: hidden; }
+/* Always there for a member, at the height of a word in it, so a line coming or going (finished, the list arriving)
+   moves nothing under it. */
+.people-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 2px; min-height: 40px; font-size: 17px; line-height: 1.35; }
+.people-line .word { font-size: 17px; min-height: 40px; }
+
+/* Your photos: a quiet heading, "Preview yours" across from it. */
+.mine-sec { margin-top: 10px; }
+.photos-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
+.photos-head h2 { font-size: 17px; line-height: 1.3; }
+.photos-head .word { font-size: 17px; min-height: 40px; }
+.photos-words { display: flex; align-items: center; gap: 0 18px; }
+/* The narrowest phones: "Your photos", "Cancel" and "Preview yours" on one line inside the gutters. */
+@media (max-width: 359px) { .photos-head { gap: 8px; } .photos-words { gap: 0 10px; } }
+.mine-sec .fold .grid { margin-top: 4px; }
+.mine-sec .fold .words { margin-top: 4px; }
+.mine-foot { display: flex; flex-direction: column; }
+.mine-say { min-width: 0; }
+
+/* Something that folds out of the page (src/app/ui.tsx, Fold): its height goes to nothing and what's under it
+   follows. It reaches the screen's edges, as the photos in it do, and cuts off what's folded. */
+.fold { display: grid; grid-template-rows: 0fr; opacity: 0; margin: 0 calc(-1 * max(env(safe-area-inset-left), var(--gutter))); }
+.fold.on { grid-template-rows: 1fr; opacity: 1; }
+.fold-in { min-height: 0; overflow: hidden; }
+/* The room around what's folded is inside the part that folds: a 0fr row can't take back its own padding, and the
+   page would jump the last 4 px when the folded part is taken out. */
+.fold-pad { padding: 0 max(env(safe-area-inset-left), var(--gutter)) 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fold { transition: grid-template-rows 280ms var(--ease-out), opacity 200ms var(--ease-out); }
+  /* Asked to unfold, it takes its time; folding away it gets out of the way faster. */
+  .fold:not(.on) { transition-duration: 200ms, 140ms; }
+}
+
+/* ---- Photos ---- */
+/* Three across, touching the screen's edges, 2 px apart. */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 20px calc(-1 * max(env(safe-area-inset-left), var(--gutter))) 0; }
+@media (min-width: 560px) { .grid { margin-left: 0; margin-right: 0; } }
+/* Your own places: four across, so all twelve and "I'm finished" fit on one phone screen. */
+.grid.mine { grid-template-columns: repeat(4, 1fr); }
+.grid.mine .tile.empty { font-size: 16px; }
+.tile { position: relative; display: block; aspect-ratio: 1; width: 100%; padding: 0; border: 0; overflow: hidden; background: var(--empty); min-height: 0; }
+.tile img, .tile .img-wait { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile img { animation: fade 200ms var(--ease-out); }
+/* An empty place: what's still missing. The first carries the plus and "Add". */
+.tile.empty { display: grid; place-items: center; align-content: center; gap: 2px; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.1; cursor: pointer; }
+.tile.empty svg { display: block; }
+.tile.empty small { font-size: 14px; font-weight: 400; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.tile-wait { display: block; }
+/* Picking several to remove: a ring to tick in the corner (white with an ink edge, so it shows on any picture, like
+   the aim in a photo's tray), your splot with a tick once ticked, and the picture a little quieter. All of it over
+   the picture: no tile changes size. */
+.tile .tick { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid #fff; outline: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; }
+.tile.picked .tick { border: 0; outline: 0; border-radius: 0; }
+.tile .tick .splot { font-size: 17px; }
+.tile.picking img { transition: opacity 140ms var(--ease-out); }
+.tile.picked img { opacity: 0.6; }
+.grid.picking .tile.empty, .grid.picking .tile-wait { opacity: 0.35; }
+.grid .tile.empty { transition: opacity 200ms var(--ease-out); }
+/* What's under the photos steps out of sight (keeping its place) rather than peeking out over the bar. */
+.picking .mine-foot { visibility: hidden; }
+/* The bar while picking: flat white over the page's foot, from the bottom edge. It comes up by its own height and
+   goes down faster; under reduced motion it's just there. */
+.pick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--bg); padding: 10px max(env(safe-area-inset-right), var(--gutter)) calc(env(safe-area-inset-bottom) + 10px) max(env(safe-area-inset-left), var(--gutter)); transform: translateY(100%); visibility: hidden; }
+.pick-bar.on { transform: none; visibility: visible; }
+.pick-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: calc(560px - 2 * var(--gutter)); margin: 0 auto; }
+.pick-bar .go { margin: 0; }
+.pick-say { font-size: 18px; font-weight: 600; line-height: 1.3; min-width: 0; text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) {
+  .pick-bar { transition: transform 200ms var(--ease-out), visibility 0s linear 200ms; }
+  .pick-bar.on { transition: transform 320ms var(--ease-sheet), visibility 0s; }
+}
+/* The page can scroll its last photos up above the bar. Room at the very end only: nothing above it moves. */
+.screen.picking { padding-bottom: calc(env(safe-area-inset-bottom) + 32px + 104px); }
+@media (prefers-reduced-motion: no-preference) { .tile-wait { animation: breathe 1.2s ease-in-out infinite alternate; } }
+@keyframes breathe { to { opacity: 0.5; } }
+/* A video: a small flat mark with its length, in the corner. */
+.clip-mark { position: absolute; left: 0; bottom: 0; padding: 3px 6px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; pointer-events: none; font-variant-numeric: tabular-nums; }
+.count { margin-top: 18px; font-size: 20px; line-height: 1.35; min-height: 27px; font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.count-line { margin-top: 6px; }
+/* "Adding 2 of 5…" takes the count's place, with a thin line that fills. */
+/* The same height as the count it stands in for: the bar hangs in the gap under the line, so nothing below moves
+   when the last photo lands and the count comes back. */
+.adding { position: relative; margin-top: 18px; min-height: 27px; }
+.adding p { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.adding .bar { position: absolute; left: 0; right: 0; top: calc(100% + 2px); height: 3px; background: var(--empty); overflow: hidden; }
+/* The fill grows by transform, never by width: nothing is laid out again while photos upload. */
+.adding .bar span { display: block; width: 100%; height: 100%; background: var(--ink); transform-origin: left; transition: transform 300ms var(--ease-out); }
+.say { margin-top: 12px; font-size: 18px; line-height: 1.35; }
+.say .word { font-size: 18px; min-height: 0; margin-left: 6px; }
+.section { margin-top: 28px; }
+.section h2 { display: flex; align-items: center; gap: 10px; }
+.section h2 bdi { min-width: 0; }
+
+/* A short phone (an iPhone SE is 667 px tall): the same screen, closer together, so the one action still shows. */
+@media (max-height: 760px) {
+  .screen > h1 { margin-top: 4px; }
+  .screen > h1:not(.long) { font-size: 36px; }
+  .grid { margin-top: 14px; }
+  .count, .adding { margin-top: 12px; }
+  .you { margin-top: 8px; }
+  .who-in { margin-top: 6px; }
+  .mine-sec { margin-top: 4px; }
+  .end { padding-top: 16px; }
+}
+
+/* ---- A wider window: more room for the photos ---- */
+/* One wider column, the same order as on a phone: more photos to a row, and on a laptop you and who's in side by
+   side. Text keeps a measure you can read. */
+@media (min-width: 700px) {
+  .screen { max-width: 768px; --gutter: 32px; }
+  .pick-bar-in { max-width: calc(768px - 2 * var(--gutter)); }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+  .grid.mine { grid-template-columns: repeat(6, 1fr); }
+  .lede { max-width: 32em; }
+}
+@media (min-width: 1000px) {
+  .screen { max-width: 1080px; --gutter: 40px; }
+  .pick-bar-in { max-width: calc(1080px - 2 * var(--gutter)); }
+  .grid { grid-template-columns: repeat(6, 1fr); }
+  .mix-head { flex-direction: row; align-items: center; gap: 48px; margin-top: 8px; }
+  .mix-head > .you { flex: 0 1 360px; width: auto; margin-top: 0; }
+  .mix-head > .who-in { flex: 1; min-width: 0; margin-top: 0; }
+  .mix-head > .end { flex: 1; }
+  /* The main action beside the count, not under it: with all twelve it still shows on a laptop's first screen. */
+  .mine-foot { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 32px; }
+  .mine-say { flex: 1; }
+  .mine-foot > .end.first { flex: none; padding-top: 18px; }
+  /* After the show has started: the splot beside you, and what else you can do in a column beside it, all from the
+     left, so it reads as one row with you instead of floating in the space on the right. */
+  .opened .mix-head > .end.first { flex: 1; flex-direction: row; justify-content: flex-start; align-items: center; gap: 32px; padding: 0; }
+  .opened .mix-head > .end.first > .go { align-self: center; }
+  .opened .mix-head > .end .words { flex-direction: column; align-items: flex-start; gap: 0; }
+}
+/* A laptop with little height (1024 x 768): a little closer together, so "I'm finished" shows with all twelve. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .screen > h1 { margin-top: 0; }
+  .mine-foot > .end.first { padding-top: 12px; }
+  .mixes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+}
+
+/* Home */
+.mixes { list-style: none; padding: 0; margin: 20px 0 0; }
+.mix-row { display: flex; gap: 14px; align-items: center; padding: 12px 0; color: inherit; text-decoration: none; min-height: 76px; }
+.mix-thumbs { display: flex; flex: none; width: 108px; height: 56px; gap: 2px; }
+.mix-thumbs img, .mix-thumbs .img-wait { display: block; flex: none; width: 34.6px; height: 56px; object-fit: cover; background: var(--empty); }
+.mix-thumbs img { animation: fade 200ms var(--ease-out); }
+.mix-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.mix-text strong { font-size: 22px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mix-text span { font-size: 17px; line-height: 1.3; color: var(--quiet); font-style: italic; }
+
+/* ---- Fields: a hairline under what you type ---- */
+input, textarea { background: none; border: 0; border-radius: 0; color: var(--ink); font-size: 20px; line-height: 1.3; width: 100%; padding: 8px 0; min-height: 48px; border-bottom: 1.5px solid var(--ink); -webkit-appearance: none; appearance: none; }
+input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; font-style: italic; }
+input:focus, textarea:focus { outline: none; }
+textarea { resize: none; min-height: 0; }
+.field { display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: 600; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field legend { padding: 0; margin-bottom: 4px; }
+input[type="checkbox"] { width: 26px; height: 26px; min-height: 0; padding: 0; flex: none; border: 1.5px solid var(--ink); background: var(--bg); display: grid; place-items: center; }
+input[type="checkbox"]:checked { background: var(--ink); }
+input[type="checkbox"]:checked::after { content: ""; width: 12px; height: 7px; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+input[type="range"] { -webkit-appearance: auto; appearance: auto; border: 0; padding: 0; accent-color: var(--ink); min-height: 44px; }
+/* A choice of a few: words in a row, the chosen one underlined. */
+.choices { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.choices button { min-height: 44px; font-size: 20px; font-weight: 400; color: var(--quiet); }
+.choices button.on { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.check { display: flex; gap: 14px; align-items: center; min-height: 48px; font-size: 18px; line-height: 1.3; cursor: pointer; }
+.check > span { flex: 1; }
+.check small { display: block; font-size: 15px; color: var(--quiet); font-style: italic; }
+
+.stack { display: flex; flex-direction: column; gap: 18px; }
+/* Two things that take turns in one place (a photo's details, and "Remove this photo?"): the place is as big as the
+   bigger one, so changing over moves nothing. */
+.in-turn { display: grid; }
+.in-turn > * { grid-area: 1 / 1; min-width: 0; align-self: start; }
+.in-turn > [aria-hidden="true"] { visibility: hidden; }
+/* A photo's words: the tray's main thing, a big warm question and room to answer. */
+.say-field { font-size: 22px; line-height: 1.2; gap: 6px; }
+/* Room for the longest (80 letters, the widest of them) whole, so nothing written scrolls out of sight: three
+   lines, four on the smallest phones. */
+.say-field textarea { font-size: 20px; line-height: 1.3; }
+@media (max-width: 359px) { .say-field textarea { height: calc(4 * 1.3em + 16px); } }
+.say-field .aside { font-size: 16px; font-weight: 400; }
+.preview { position: relative; width: 100%; max-height: 50dvh; overflow: hidden; background: var(--empty); margin: 0 auto; }
+.preview img, .preview video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.preview img { animation: fade 200ms var(--ease-out); }
+.preview.aiming { cursor: crosshair; }
+/* A short phone: the picture leaves room under it for the words, or for "Remove it" and "Keep it". */
+@media (max-height: 700px) { .tray .preview { max-height: 40dvh; } }
+.focus { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 3px solid #fff; outline: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; }
+.qr { display: block; width: 200px; height: 200px; align-self: center; background: #fff; }
+.qr-wait { display: block; background: var(--empty); }
+
+/* ---- Trays: a sheet from the bottom on a phone, a dialog from 700 px. Flat white on a dimmed page. ---- */
+.scrim { position: fixed; inset: 0; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; z-index: 10; animation: fade 200ms var(--ease-out); }
+.tray {
+  background: var(--bg);
+  width: 100%;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 10px max(env(safe-area-inset-right), var(--gutter)) calc(env(safe-area-inset-bottom) + 28px) max(env(safe-area-inset-left), var(--gutter));
+  font-size: 20px;
+  line-height: 1.35;
+  /* Reduced motion comes first: a fade. The rise is added below for those who haven't asked for less. */
+  animation: fade 160ms var(--ease-out);
+  overscroll-behavior: contain;
+}
+.tray-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin: 0 -10px 10px 0; }
+.tray-head h2 { font-size: 26px; padding-top: 10px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-variant-numeric: tabular-nums; }
+.tray-head .icon { flex: none; }
+.tray-head h2 { min-width: 0; }
+/* A word in the head, beside Close (a photo's Remove). */
+.tray-head .tray-word { margin-left: auto; align-self: center; font-size: 18px; flex: none; }
+.tray:focus, .tray:focus-visible { outline: none; }
+.tray .go { margin-top: 8px; }
+.tray-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+@media (min-width: 700px) {
+  .scrim { align-items: center; }
+  .tray { max-width: 460px; padding-bottom: 28px; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+/* A tray is a sheet on a phone: it comes up by its own height on the sheet curve, and leaves faster than it
+   came. From 700 px it is a dialog: a short fade from just under its size, centred. Closing with a tap plays
+   the way out (src/app/ui.tsx); Escape and a finished action close it at once. */
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+@keyframes dialog-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes dialog-out { to { opacity: 0; transform: scale(0.98); } }
+.scrim.leaving { animation: fade-out 160ms var(--ease-out) both; pointer-events: none; }
+.scrim.leaving .tray { animation: fade-out 120ms var(--ease-out) both; }
+@media (prefers-reduced-motion: no-preference) {
+  .tray { animation: sheet-in 380ms var(--ease-sheet); }
+  .scrim.leaving .tray { animation: sheet-out 220ms var(--ease-out) both; }
+  @media (min-width: 700px) {
+    .tray { animation: dialog-in 180ms var(--ease-out); }
+    .scrim.leaving .tray { animation: dialog-out 120ms var(--ease-out) both; }
+  }
+}
+
+/* "You": your picture, cut to your own splot. */
+.me-face { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.me-face > .splot, .face-crop { font-size: 52px; }
+.face-crop { cursor: pointer; }
+.colors { display: flex; flex-wrap: wrap; gap: 10px; }
+.colors button { display: grid; min-width: 48px; min-height: 48px; }
+.colors .splot { font-size: 22px; }
+
+/* ---- Joining (mockup B6): you type your name into your own splot ---- */
+/* The screen is the part of the phone that can be seen, keyboard or not (src/viewport.ts): the splot with the name
+   and Join both stay above the keyboard, and everything in it scales with the room it has (container units). */
+.join {
+  position: relative;
+  height: var(--overlay-height, 100dvh);
+  min-height: 0;
+  padding-top: max(env(safe-area-inset-top), clamp(16px, 7dvh, 72px));
+  padding-bottom: calc(env(safe-area-inset-bottom) + clamp(12px, 4dvh, 40px));
+  container-type: size;
+  overflow: hidden;
+}
+.standalone .join { height: var(--overlay-height, var(--app-height, 100dvh)); }
+/* With the keyboard up the page itself may be panned (iOS): the screen follows what can be seen. */
+.keyboard-up .join { position: fixed; left: 0; right: 0; top: var(--overlay-top, 0px); padding-top: 14px; padding-bottom: 12px; }
+.join-form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.join h1 { font-size: clamp(30px, 8cqh, 54px); line-height: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; flex: none; }
+.join .lede { font-size: clamp(17px, 3.6cqh, 21px); margin-top: clamp(6px, 2cqh, 14px); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; flex: none; }
+.join-you { flex: 1; min-height: 0; container-type: size; padding-top: clamp(8px, 2.5cqh, 32px); }
+.join-stage { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 1.6cqh, 14px); }
+/* The splot takes what the title and the sentence leave, after the line under it, Join (84 px) and the line for an
+   error. */
+.join-stage { --sw: min(250px, 66cqw, calc(100cqh - 84px - 110px)); }
+.join-splot { cursor: text; }
+.name-in { font-size: max(16px, calc(var(--sw) * var(--k, 0.2))); }
+.join-under { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 14px; font-size: 17px; line-height: 1.3; }
+.join-under .word { font-size: 17px; min-height: 40px; }
+.join .say { min-height: 1.35em; margin: 4px 0 0; text-align: center; font-size: 17px; }
+.join .go { margin-top: clamp(4px, 1.5cqh, 16px); }
+/* Short (the keyboard is up, or a small phone): Join sits beside your splot, so both stay big enough to use. Join
+   keeps its own size (137 px wide, as wide as "Joining…", which takes the same place) in a column a little wider
+   than that, so the stand-in font, 2 px wider, moves nothing when Cooper arrives. The splot takes the rest, and
+   never less than Join's height, which their row has anyway. With very little room (a 320 px phone with the
+   keyboard up) it may use the room left above and below it, and what still doesn't fit goes under the keyboard
+   rather than over the title. */
+@container (max-height: 400px) {
+  .join-stage { --sw: min(230px, calc(100cqw - 153px), max(84px, calc(100cqh - 80px))); display: grid; grid-template-columns: auto minmax(140px, max-content); grid-template-areas: "you go" "under under" "say say"; justify-content: center; align-content: center; align-content: safe center; align-items: center; gap: 2px 12px; height: calc(100% + 20px); margin: -8px 0 -12px; }
+  .join-splot { grid-area: you; }
+  .join-under { grid-area: under; }
+  .join .say { grid-area: say; }
+  .join .go { grid-area: go; justify-self: center; margin: 0; }
+}
+@container (max-height: 520px) {
+  .join h1 { font-size: clamp(28px, 7cqh, 40px); -webkit-line-clamp: 2; }
+  .join .lede { font-size: 17px; -webkit-line-clamp: 3; }
+}
+
+/* The name field inside the splot: it grows to two lines (then three for the very longest), centred; the font
+   steps down with the length (src/app/App.tsx). A hidden copy of the text sizes the box, so it wraps like text. */
+.name-in { display: grid; width: 100%; max-height: 100%; font-weight: 600; line-height: 1.08; }
+.name-in::after { content: attr(data-value) " "; visibility: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.name-in textarea, .name-in::after { grid-area: 1 / 1; font: inherit; line-height: inherit; text-align: center; padding: 0; margin: 0; border: 0; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.name-in textarea { color: inherit; caret-color: currentColor; overflow: hidden; min-height: 0; height: 100%; background: none; -webkit-text-fill-color: currentColor; }
+.name-in textarea::placeholder { color: inherit; opacity: 0.7; -webkit-text-fill-color: currentColor; font-style: italic; font-weight: 400; }
+.join-splot .splot-in { max-width: 74%; width: 74%; }
+
+/* ---- The TV pages: true white, ink, people's colours the only colour; read from the couch ---- */
+.tv, .waiting { position: fixed; inset: 0; background: #fff; color: var(--ink); color-scheme: light; overflow: hidden; cursor: none; }
+.tv { padding: 7vh 7vw; display: flex; flex-direction: column; }
+.tv-name { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.6rem); font-weight: 600; }
+.tv-body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6vw; }
+.tv-text { min-width: 0; }
+.tv-say { margin: 0 0 4vh; font-size: clamp(1.4rem, 2.6vw, 3rem); line-height: 1.2; max-width: 22ch; }
+.tv-code { margin: 0; font-size: clamp(4rem, 13vw, 16rem); font-weight: 600; letter-spacing: 0.04em; line-height: 0.9; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tv-qr { flex: none; display: flex; flex-direction: column; align-items: center; gap: 1.5vh; }
+.tv-qr .qr { width: clamp(160px, 22vh, 300px); height: clamp(160px, 22vh, 300px); }
+.tv-qr p { margin: 0; font-size: clamp(1rem, 1.6vw, 1.6rem); font-style: italic; }
+@media (orientation: portrait) { .tv-body { flex-direction: column; align-items: flex-start; justify-content: center; } }
+/* The big screen before the show: the mix's name, who's in as splots, who's finished. */
+.waiting { display: flex; flex-direction: column; justify-content: flex-start; padding: 8vh 7vw; gap: 5vh; }
+.waiting h1 { font-size: clamp(3rem, 8vw, 9rem); line-height: 0.95; margin: 0; }
+.waiting ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4vh 4vw; }
+.waiting li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4vh; font-size: clamp(1.4rem, 2.2vw, 2.4rem); font-weight: 600; line-height: 1.1; }
+.waiting li .who { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
+/* Every person the same width: a long name wraps under its splot instead of pushing the others along. */
+.waiting li { width: calc(var(--s) * 1.9); }
+.waiting li .sub { font-size: 0.75em; font-weight: 400; font-style: italic; font-variant-numeric: tabular-nums; }
+.waiting .face-wrap { position: relative; display: inline-block; }
+.waiting .tick { position: absolute; right: -4%; bottom: -4%; width: 40%; min-width: 30px; font-size: clamp(1rem, 2vw, 2.4rem); color: #fff; }
+.waiting > p { margin-top: auto; font-size: clamp(1.3rem, 2vw, 2.2rem); font-variant-numeric: tabular-nums; }
+.waiting-long h1 { font-size: clamp(2.4rem, 5.4vw, 6.4rem); }
+.waiting-many { gap: 3.5vh; }
+.waiting-many li { font-size: clamp(1.1rem, 1.6vw, 1.8rem); }
+.waiting-crowd { gap: 3vh; }
+.waiting-crowd ul { gap: 1.4vh 2.6vw; }
+.waiting-crowd li { font-size: clamp(1rem, 1.25vw, 1.5rem); }
+
+/* "Put it on the TV" */
+.code-input { font-size: 34px; font-weight: 600; letter-spacing: 0.12em; text-align: center; min-height: 64px; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.code-input::placeholder { color: var(--quiet); opacity: 0.45; font-style: normal; }
+.code-input:focus::placeholder { color: transparent; }
+.quiet-head { font-size: 17px; font-weight: 600; margin-top: 32px; margin-bottom: 8px; }
+.ways { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.4; color: var(--quiet); }
+.said { margin: 0; min-height: 2.7em; font-size: 18px; }
+
+/* ---- Craft: what a control does the moment it's touched ---- */
+.back { transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out); }
+.back:active, .icon:active:not(:disabled) { transform: scale(0.88); opacity: 0.7; transition-duration: 60ms; }
+/* A ring only for someone on a keyboard, in ink. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+input:focus-visible, textarea:focus-visible { outline: none; }
+.tile:focus-visible { outline-offset: -3px; }
+/* The main action's ring follows its cut edge instead (above, `.go-ring-out`). */
+.go:focus-visible { outline: none; }
+.go:focus-visible :is(.go-ring-out, .go-ring-gap) { display: inline; }
+/* The main action's press: the ink gives under the thumb, a little wider and flatter, from its middle, and the word
+   only shrinks a touch (platform.css's general press leaves `.go` out, so the two don't add up). It lands in 70 ms
+   and lets go in 200, transforms only. */
+.go > svg, .go-in { transition: transform 200ms var(--ease-out); }
+.go:active:not(:disabled) > svg { transform: scale(1.03, 0.93); transition-duration: 70ms; }
+.go:active:not(:disabled) .go-in { transform: scale(0.98); transition-duration: 70ms; }
+/* The phone screens grow past the window as a mix catches up: where scrollbars take room (Windows), keep it
+   from the start so the page doesn't move sideways when one appears. */
+html:has(.screen:not(.join)) { scrollbar-gutter: stable; }
+.byline { display: flex; gap: 10px; align-items: center; margin-top: 14px; font-size: 18px; }
+.quiet-more { align-self: flex-start; }

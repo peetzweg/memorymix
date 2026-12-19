@@ -1,0 +1,12 @@
+/* The show inside the video's canvas: placed in its box, not on the screen (src/export/film.ts). */
+.film-canvas { display: block; }
+.film-host { position: relative; overflow: hidden; background: #fff; }
+.film-host .show-root { position: absolute; height: 100%; z-index: auto; }
+/*
+ * Chrome draws a <canvas> inside the drawn element at the corner of its nearest transformed (or `contain: paint`)
+ * box, losing its own offset in that box, unless the canvas has a transform of its own (Chrome 159). The closing map
+ * came out 64 px left and 160 px up and cut off, and a place map that had finished zooming was off by half its zoom.
+ * A translate of nothing gives every canvas its own transform and leaves its look alone; `translate` adds to any
+ * `transform` the show sets (the place map's zoom) rather than replacing it. <img> and <video> are not affected.
+ */
+.film-host canvas { translate: 0 0; }
